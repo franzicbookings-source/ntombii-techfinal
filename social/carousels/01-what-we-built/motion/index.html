@@ -1,0 +1,202 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"slide","type":"number","label":"Slide (0 = cover, 1–7 = projects, 8 = WhatsApp)","default":1,"min":0,"max":8}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      /* One slide of the "What we built" carousel as a 6-second loop, 1080 x 1350 (4:5). Same layout as ../index.html. */
+      @font-face { font-family: "Aeonik"; src: url("assets/fonts/aeonik-regular.woff") format("woff"); }
+      :root { --navy: #202c36; --ink: #f0f2f4; --soft: #b4c6d2; --ice: #c4e1f5; --wa: #25d366; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--navy); }
+      #root { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: "Aeonik", Arial, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased;
+        background: radial-gradient(ellipse 60% 45% at 50% 0%, #2a3a47, transparent 70%), var(--navy); }
+      .glow { position: absolute; left: 90px; top: 520px; width: 900px; height: 820px; border-radius: 50%; filter: blur(70px); opacity: .34; }
+      .w { display: inline-block; }
+
+      .copy { position: absolute; left: 84px; top: 96px; width: 900px; z-index: 3; }
+      .name { font-size: 76px; line-height: 1.02; letter-spacing: -.05em; }
+      .line { margin-top: 22px; font-size: 32px; line-height: 1.38; letter-spacing: -.012em; color: var(--soft); max-width: 860px; }
+      .domain { margin-top: 18px; font-size: 26px; color: var(--ice); display: flex; align-items: center; gap: 10px; }
+      .domain svg { width: 22px; height: 22px; }
+
+      .browser { position: absolute; left: 84px; top: 450px; width: 900px; border-radius: 18px; overflow: hidden; background: #0f171d; z-index: 2; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 40px 90px rgba(6,12,17,.55); }
+      .bar { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 18px; background: #16212a; }
+      .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a4a56; }
+      .bar span { margin-left: 18px; flex: 1; height: 26px; border-radius: 13px; background: #0f171d; color: #8aa0ae; font-size: 14px; line-height: 26px; padding-left: 14px; }
+      .view { position: relative; width: 900px; height: 563px; overflow: hidden; }
+      .view img { position: absolute; left: 0; top: 0; width: 900px; }
+      .phone { position: absolute; left: 716px; top: 676px; width: 300px; height: 630px; border-radius: 46px; background: #0b1217; padding: 10px; z-index: 4; box-shadow: 0 0 0 1.5px rgba(255,255,255,.12), 0 40px 80px rgba(6,12,17,.6); }
+      .scr { position: relative; overflow: hidden; }
+      .phone .scr { width: 280px; height: 610px; border-radius: 37px; }
+      .phone .scr img { position: absolute; left: 0; top: 34px; width: 280px; }
+      .status { position: absolute; left: 0; right: 0; top: 0; height: 34px; z-index: 1; }
+      .island { position: absolute; left: 50%; border-radius: 12px; background: #000; z-index: 2; }
+      .phone .island { top: 9px; width: 80px; height: 22px; margin-left: -40px; }
+
+      .dots { position: absolute; left: 84px; bottom: 54px; display: flex; gap: 10px; z-index: 5; }
+      .dots b { width: 9px; height: 9px; border-radius: 5px; background: rgba(196,225,245,.28); }
+      .dots b.on { width: 30px; background: var(--ice); }
+      #thread { position: absolute; left: 0; top: 0; z-index: 1; }
+
+      /* Cover */
+      .wordmark { position: absolute; left: 84px; top: 92px; width: 230px; opacity: .95; z-index: 5; }
+      .swipe { position: absolute; right: 84px; top: 96px; font-size: 26px; color: var(--ice); display: flex; align-items: center; gap: 12px; z-index: 5; }
+      .swipe svg { width: 34px; height: 34px; }
+      .big { position: absolute; left: 84px; top: 232px; font-size: 116px; line-height: 1; letter-spacing: -.055em; z-index: 5; }
+      .shine { color: transparent; background: linear-gradient(100deg, var(--ice) 0%, var(--ice) 42%, #ffffff 50%, var(--ice) 58%, var(--ice) 100%); background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; }
+      .cover-line { position: absolute; left: 84px; top: 618px; font-size: 34px; color: var(--soft); letter-spacing: -.012em; z-index: 5; }
+      .fan-wrap { position: absolute; width: 250px; height: 540px; transform-origin: 50% 100%; }
+      .fan { position: absolute; inset: 0; border-radius: 40px; background: #0b1217; padding: 9px; box-shadow: 0 0 0 1.5px rgba(255,255,255,.12), 0 34px 70px rgba(6,12,17,.6); }
+      .fan .scr { width: 232px; height: 522px; border-radius: 32px; }
+      .fan .scr img { position: absolute; left: 0; top: 30px; width: 232px; }
+      .fan .status { height: 30px; }
+      .fan .island { top: 8px; width: 68px; height: 19px; margin-left: -34px; }
+
+      /* WhatsApp slide */
+      .end-big { position: absolute; left: 84px; top: 232px; font-size: 116px; line-height: 1; letter-spacing: -.055em; z-index: 5; }
+      .end-line { position: absolute; left: 84px; top: 500px; font-size: 34px; color: var(--soft); letter-spacing: -.012em; z-index: 5; }
+      .cta { position: absolute; left: 84px; top: 600px; height: 108px; padding: 0 46px 0 36px; border-radius: 54px; background: var(--wa); color: #06281a; font-size: 42px; letter-spacing: -.02em; display: flex; align-items: center; gap: 18px; z-index: 5; box-shadow: 0 22px 50px rgba(37,211,102,.3); }
+      .ring { position: absolute; left: 84px; top: 600px; height: 108px; border-radius: 54px; border: 3px solid var(--wa); z-index: 4; opacity: 0; }
+      .site { position: absolute; left: 84px; top: 752px; font-size: 34px; color: var(--ice); z-index: 5; }
+      .award { position: absolute; left: 84px; top: 880px; display: flex; align-items: center; gap: 30px; z-index: 5; }
+      .award img { width: 220px; }
+      .award p { font-size: 30px; line-height: 1.35; color: var(--soft); max-width: 520px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1350"></div>
+    <script>
+      const projects = [
+        { id: "la-raza", top: "#0a0a0a", dh: 1351, mh: 1943, name: "La Raza", line: "A launch page for a new restaurant and cocktail lounge in Newcastle, with a countdown, sign-ups and hiring.", domain: "laraza.co.za", accent: "#c8a35f" },
+        { id: "moyandi-scents", top: "#faf8f6", dh: 4500, mh: 6330, name: "Moyandi Scents", line: "An online shop for a Durban home-fragrance brand, with a gift box builder and guest checkout.", domain: "moyandiscents.co.za", accent: "#d29a5c" },
+        { id: "keep-newcastle-alive", top: "#ffffff", dh: 3313, mh: 4989, name: "Keep Newcastle Alive", line: "A community website where residents can ask for help and supporters can volunteer or donate.", domain: "keepnnalive.org.za", accent: "#f5a11c" },
+        { id: "friday-consulting", top: "#113b31", dh: 4500, mh: 6330, name: "Friday Consulting", line: "A business website that explains six service areas and helps clients send a clear brief.", domain: "friday-consulting.vercel.app", accent: "#46a679" },
+        { id: "fezile-security", top: "#0d1630", dh: 4500, mh: 6330, name: "Fezile Security Services", line: "Service pages and branch contacts, so clients can request a quote from the right office.", domain: "fezile-security-services.vercel.app", accent: "#3d7fe0" },
+        { id: "legend-black-jesus", top: "#050505", dh: 4500, mh: 6330, name: "Legend Black Jesus", line: "A clothing store where shoppers pick a size and colour, then finish their order on WhatsApp.", domain: "legendblackjesus.co.za", accent: "#d8cdb8" },
+        { id: "snesenzo-security", top: "#14283c", dh: 4500, mh: 6330, name: "Snesenzo Security Group", line: "A website that explains its protection services across three provinces and takes quote requests.", domain: "snesenzosecuritygroup.co.za", accent: "#e0393f" },
+      ];
+      const TOTAL = projects.length + 2, Y = 400;
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables()) || {};
+      const fromUrl = new URLSearchParams(location.search).get("slide");
+      const SLIDE = Math.max(0, Math.min(TOTAL - 1, Number(vars.slide ?? fromUrl ?? 1)));
+      const CAP = "assets/captures/";
+      const root = document.getElementById("root");
+      const words = text => text.split(" ").map(w => `<span class="w">${w}</span>`).join(" ");
+      const dots = i => `<div class="dots">${Array.from({ length: TOTAL }, (_, k) => `<b class="${k === i ? "on" : ""}"></b>`).join("")}</div>`;
+      const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>`;
+      const hidden = "opacity:0";
+
+      // This slide's piece of the line that runs through the whole carousel (it crosses each seam at y = 400).
+      const segment = SLIDE === 0 ? `M 540 1100 C 760 1000, 1000 ${Y + 160}, 1080 ${Y}`
+        : SLIDE === TOTAL - 1 ? `M 0 ${Y} C 40 ${Y}, 30 654, 84 654`
+        : `M 0 ${Y} C 260 ${Y}, 300 860, 540 860 C 780 860, 820 ${Y}, 1080 ${Y}`;
+      const thread = `<svg id="thread" width="1080" height="1350" viewBox="0 0 1080 1350"><defs><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" /></filter></defs>
+        <path d="${segment}" fill="none" stroke="#c4e1f5" stroke-opacity=".38" stroke-width="2.5" stroke-linecap="round" />
+        <path id="pulse" d="${segment}" fill="none" stroke="#e6f4ff" stroke-width="5" stroke-linecap="round" filter="url(#soft)" />
+        <path id="pulse-core" d="${segment}" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" /></svg>`;
+
+      let html = thread;
+      if (SLIDE === 0) {
+        const fanIds = ["la-raza", "moyandi-scents", "keep-newcastle-alive", "legend-black-jesus", "snesenzo-security"];
+        const fanPos = [[86, 812, -13], [262, 752, -6.5], [415, 722, 0], [568, 752, 6.5], [744, 812, 13]];
+        const fanZ = [2, 3, 4, 3, 2];
+        html += `<div class="glow" id="glow" style="background: radial-gradient(closest-side, #506f82, transparent); top: 640px; opacity: .5"></div>
+          <img class="wordmark" src="assets/brand/wordmark-white.png" alt="" />
+          <div class="swipe">Swipe<svg id="swipe-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+          <div class="big">We went quiet.<br /><span class="shine" id="shine-1">Here’s what</span><br /><span class="shine" id="shine-2">we built.</span></div>
+          <div class="cover-line">Seven websites for South African businesses.</div>
+          ${fanIds.map((id, k) => { const p = projects.find(q => q.id === id); return `<div class="fan-wrap" style="left:${fanPos[k][0]}px; top:${fanPos[k][1]}px; transform: rotate(${fanPos[k][2]}deg); z-index:${fanZ[k]}"><div class="fan" id="fan-${k}"><div class="scr" style="background:${p.top}"><div class="status" style="background:${p.top}"></div><div class="island"></div><img id="fan-img-${k}" src="${CAP}${id}-mobile.webp" alt="" /></div></div></div>`; }).join("")}`;
+      } else if (SLIDE === TOTAL - 1) {
+        html += `<img class="wordmark" src="assets/brand/wordmark-white.png" alt="" />
+          <div class="end-big" id="end-big">${words("Your business")}<br /><span style="color:var(--ice)">${words("could be next.")}</span></div>
+          <div class="end-line" id="end-line" style="${hidden}">Business websites and online shops, from R2,500.</div>
+          <div class="ring" id="ring"></div>
+          <div class="cta" id="cta" style="${hidden}"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M12 2.5A9.5 9.5 0 0 0 3.8 16.8L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="none" stroke="#06281a" stroke-width="2" stroke-linejoin="round" /><path d="M8.6 7.9c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.3 0 .5-.1.7l-.5.6c-.2.2-.2.4 0 .7.6 1 1.7 2.1 2.8 2.6.3.1.5.1.7-.1l.7-.8c.2-.3.4-.3.7-.2l1.8.9c.3.1.5.3.5.5 0 .6-.2 1.3-.7 1.6-.5.4-1.4.7-2.6.4-1.6-.4-3.8-1.7-5.2-3.6-1.2-1.6-1.5-3.1-1.2-4.1Z" fill="#06281a" /></svg>WhatsApp 081 236 0230</div>
+          <div class="site" id="site" style="${hidden}">ntombii.tech</div>
+          <div class="award" id="award" style="${hidden}"><img src="assets/brand/award-2026.png" alt="" /><p>Our own website won a 2026 Web Design Award.</p></div>
+          ${dots(SLIDE)}`;
+      } else {
+        const p = projects[SLIDE - 1];
+        html += `<div class="glow" id="glow" style="background: radial-gradient(closest-side, ${p.accent}, transparent)"></div>
+          <div class="copy" id="copy"><div class="name" id="name">${words(p.name)}</div><div class="line" id="line" style="${hidden}">${p.line}</div><div class="domain" id="domain" style="${hidden}">${p.domain}${arrow}</div></div>
+          <div class="browser" id="browser" style="${hidden}"><div class="bar"><i></i><i></i><i></i><span>${p.domain}</span></div><div class="view"><img id="desk" src="${CAP}${p.id}-desktop.webp" alt="" /></div></div>
+          <div class="phone" id="phone" style="${hidden}"><div class="scr" style="background:${p.top}"><div class="status" style="background:${p.top}"></div><div class="island"></div><img id="mob" src="${CAP}${p.id}-mobile.webp" alt="" /></div></div>
+          ${dots(SLIDE)}`;
+      }
+      root.innerHTML = html;
+      if (SLIDE !== 0) root.querySelectorAll(".w").forEach(el => { el.style.opacity = "0"; });
+
+      // ---------- Timeline (6 s, loops) ----------
+      const tl = gsap.timeline({ paused: true });
+      const T = (sel, from, to, at) => tl.fromTo(sel, from, { ...to, immediateRender: false }, at);
+      const pulseLen = document.getElementById("pulse").getTotalLength();
+      const runPulse = (at, dur) => ["#pulse", "#pulse-core"].forEach(sel => {
+        const el = document.querySelector(sel);
+        el.setAttribute("stroke-dasharray", `110 ${pulseLen + 200}`);
+        el.setAttribute("stroke-dashoffset", "110");
+        T(el, { strokeDashoffset: 110 }, { strokeDashoffset: -pulseLen, duration: dur, ease: "power1.inOut" }, at);
+      });
+
+      if (SLIDE === 0) {
+        // Everything is on screen from the first frame (it is the post's thumbnail); the motion loops seamlessly.
+        const bob = [[-10, 0], [12, 1], [-8, 0], [10, 1], [-12, 0]];
+        bob.forEach(([a, flip], k) => T(`#fan-${k}`, { y: 0 }, { y: a, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0));
+        const scroll = [[460, 0], [520, 1], [600, 0], [560, 1], [480, 0]];
+        scroll.forEach(([d, startLow], k) => {
+          const a = startLow ? -d : 0, b = startLow ? 0 : -d;
+          T(`#fan-img-${k}`, { y: a }, { y: b, duration: 3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+        });
+        ["#shine-1", "#shine-2"].forEach((sel, k) => {
+          T(sel, { backgroundPosition: "100% 0%" }, { backgroundPosition: "0% 0%", duration: 1.1, ease: "power2.inOut" }, 0.7 + k * 0.12);
+          tl.set(sel, { backgroundPosition: "100% 0%" }, 2.2);
+          T(sel, { backgroundPosition: "100% 0%" }, { backgroundPosition: "0% 0%", duration: 1.1, ease: "power2.inOut" }, 3.7 + k * 0.12);
+          tl.set(sel, { backgroundPosition: "100% 0%" }, 5.2);
+        });
+        T("#swipe-arrow", { x: 0 }, { x: 9, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 11 }, 0);
+        T("#glow", { scale: 1, opacity: 0.5 }, { scale: 1.12, opacity: 0.62, duration: 3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+        runPulse(1.2, 2.2);
+        runPulse(4.0, 1.9);
+      } else if (SLIDE === TOTAL - 1) {
+        gsap.utils.toArray("#end-big .w").forEach((el, i) => T(el, { opacity: 0, y: 50, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.1 + i * 0.08));
+        T("#end-line", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.6);
+        runPulse(0.35, 0.75);
+        T("#cta", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.8)", transformOrigin: "0% 50%" }, 1.0);
+        T("#site", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 1.3);
+        T("#award", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, 1.55);
+        const ringW = document.getElementById("cta").offsetWidth;
+        document.getElementById("ring").style.width = `${ringW}px`;
+        [2.0, 3.3, 4.6].forEach(at => T("#ring", { opacity: 0.8, scale: 1 }, { opacity: 0, scale: 1.22, duration: 1.0, ease: "power2.out", transformOrigin: "50% 50%" }, at));
+        [2.0, 3.3, 4.6].forEach(at => T("#cta", { scale: 1 }, { scale: 1.04, duration: 0.16, ease: "power2.out", yoyo: true, repeat: 1, transformOrigin: "0% 50%" }, at - 0.02));
+        tl.to(["#end-big", "#end-line", "#cta", "#site", "#award"], { opacity: 0, duration: 0.35, ease: "power2.in" }, 5.6);
+      } else {
+        const p = projects[SLIDE - 1];
+        gsap.utils.toArray("#name .w").forEach((el, i) => T(el, { opacity: 0, y: 46, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.05 + i * 0.07));
+        T("#line", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 0.3);
+        T("#domain", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.42);
+        T("#browser", { opacity: 0, y: 110, rotationX: 16, scale: 0.94, transformPerspective: 1400, transformOrigin: "50% 100%" }, { opacity: 1, y: 0, rotationX: 0, scale: 1, transformPerspective: 1400, duration: 0.95, ease: "expo.out" }, 0.12);
+        T("#phone", { opacity: 0, x: 170, y: 40, rotation: 8 }, { opacity: 1, x: 0, y: 0, rotation: 0, duration: 0.95, ease: "expo.out" }, 0.38);
+        // Both screens scroll down the real site in two moves, then flick back to the top.
+        const dd = Math.min(1400, p.dh * 900 / 1440 - 563), md = Math.min(1500, p.mh * 280 / 585 - 576);
+        T("#desk", { y: 0 }, { y: -dd * 0.45, duration: 1.2, ease: "power2.inOut" }, 1.15);
+        T("#desk", { y: -dd * 0.45 }, { y: -dd, duration: 1.3, ease: "power2.inOut" }, 2.75);
+        T("#mob", { y: 0 }, { y: -md * 0.45, duration: 1.2, ease: "power2.inOut" }, 1.3);
+        T("#mob", { y: -md * 0.45 }, { y: -md, duration: 1.3, ease: "power2.inOut" }, 2.9);
+        T("#desk", { y: -dd }, { y: 0, duration: 0.75, ease: "expo.inOut" }, 4.5);
+        T("#mob", { y: -md }, { y: 0, duration: 0.75, ease: "expo.inOut" }, 4.6);
+        T("#glow", { opacity: 0.3, scale: 1 }, { opacity: 0.46, scale: 1.08, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.4);
+        runPulse(0.2, 4.9);
+        tl.to(["#copy", "#browser", "#phone"], { opacity: 0, y: "-=18", duration: 0.35, ease: "power2.in" }, 5.6);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
