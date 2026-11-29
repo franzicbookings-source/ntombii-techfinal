@@ -1,7 +1,7 @@
 // Render the animated "What we built" carousel: nine 6-second 1080 x 1350 loops with music.
 // Usage (from the repository root): node social/carousels/01-what-we-built/motion/render.cjs [slide ...] [--draft]
 // Needs the HyperFrames CLI (npm install -g hyperframes) and FFmpeg.
-const { execFileSync } = require("node:child_process");
+const { execFileSync, spawnSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -30,7 +30,7 @@ fs.mkdirSync(out, { recursive: true });
 const music = path.join(repo, "social/facebook-launch/assets/audio/music.mp3");
 const level = path.join(renders, "music-level.wav");
 if (!fs.existsSync(level)) {
-  const stats = execFileSync("ffmpeg", ["-hide_banner", "-i", music, "-af", "loudnorm=I=-14.5:TP=-2:LRA=11:print_format=json", "-f", "null", "-"], { stdio: ["ignore", "ignore", "pipe"] }).toString();
+  const stats = spawnSync("ffmpeg", ["-hide_banner", "-i", music, "-af", "loudnorm=I=-14.5:TP=-2:LRA=11:print_format=json", "-f", "null", "-"]).stderr.toString();
   const m = JSON.parse(stats.slice(stats.lastIndexOf("{")));
   run("ffmpeg", ["-y", "-loglevel", "error", "-i", music, "-af",
     `loudnorm=I=-14.5:TP=-2:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true,alimiter=limit=0.84:level=false`,
