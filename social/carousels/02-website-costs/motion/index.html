@@ -1,0 +1,310 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"slide","type":"number","label":"Slide (0 = cover, 1–3 = packages, 4 = once-off, 5 = included, 6 = WhatsApp)","default":1,"min":0,"max":6}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      /* Carousel 02, "What a website costs": one slide as a 6-second loop, 1080 x 1350. Prices come from components/website-packages.ts. */
+      @font-face { font-family: "Aeonik"; src: url("assets/fonts/aeonik-regular.woff") format("woff"); }
+      :root { --navy: #202c36; --ink: #f0f2f4; --soft: #b4c6d2; --ice: #c4e1f5; --wa: #25d366; --paper: #f4f6f8; --block: #dfe5ea; --line: #cfd8df; --mark: #354f61; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--navy); }
+      #root { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: "Aeonik", Arial, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased;
+        background: radial-gradient(ellipse 60% 45% at 50% 0%, #2a3a47, transparent 70%), var(--navy); }
+      .w { display: inline-block; }
+      .glow { position: absolute; left: 90px; top: 480px; width: 900px; height: 800px; border-radius: 50%; filter: blur(80px); opacity: .32; background: radial-gradient(closest-side, #506f82, transparent); }
+      #thread { position: absolute; left: 0; top: 0; z-index: 1; }
+      .dots { position: absolute; left: 84px; bottom: 54px; display: flex; gap: 10px; z-index: 5; }
+      .dots b { width: 9px; height: 9px; border-radius: 5px; background: rgba(196,225,245,.28); }
+      .dots b.on { width: 30px; background: var(--ice); }
+      .wordmark { position: absolute; left: 84px; top: 92px; width: 230px; opacity: .95; z-index: 5; }
+      .swipe { position: absolute; right: 84px; top: 96px; font-size: 26px; color: var(--ice); display: flex; align-items: center; gap: 12px; z-index: 5; }
+      .swipe svg { width: 34px; height: 34px; }
+      .big { position: absolute; left: 84px; top: 232px; font-size: 116px; line-height: 1; letter-spacing: -.055em; z-index: 5; }
+      .shine { color: transparent; background: linear-gradient(100deg, var(--ice) 0%, var(--ice) 42%, #ffffff 50%, var(--ice) 58%, var(--ice) 100%); background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; }
+      .sub { position: absolute; left: 84px; font-size: 34px; color: var(--soft); letter-spacing: -.012em; z-index: 5; }
+
+      /* Cover price cards */
+      .card-wrap { position: absolute; width: 310px; height: 400px; transform-origin: 50% 100%; }
+      .card { position: absolute; inset: 0; border-radius: 30px; background: var(--paper); color: #1f2a33; padding: 34px 30px; box-shadow: 0 34px 70px rgba(6,12,17,.5); }
+      .card .k { font-size: 28px; letter-spacing: -.02em; color: #4d5f6c; }
+      .card .f { margin-top: 26px; font-size: 24px; color: #6b7b87; }
+      .card .p { font-size: 78px; letter-spacing: -.055em; line-height: 1; margin-top: 4px; }
+      .card .mini { position: absolute; left: 30px; right: 30px; bottom: 30px; height: 118px; border-radius: 14px; background: #e6ebef; overflow: hidden; }
+      .mini i { position: absolute; border-radius: 5px; background: #cfd8df; }
+
+      /* Package slides */
+      .pname { position: absolute; left: 84px; top: 96px; font-size: 56px; letter-spacing: -.045em; z-index: 5; }
+      .price { position: absolute; left: 84px; top: 168px; display: flex; align-items: baseline; gap: 18px; z-index: 5; }
+      .price .from { font-size: 34px; color: var(--soft); }
+      .price .amt { font-size: 150px; line-height: 1; letter-spacing: -.06em; color: #fff; font-variant-numeric: tabular-nums; display: inline-flex; }
+      .dg { position: relative; display: inline-block; overflow: hidden; height: 150px; }
+      .dg .ph { visibility: hidden; }
+      .dg .strip { position: absolute; left: 0; top: 0; width: 100%; text-align: center; }
+      .dg .strip b { display: block; height: 150px; font-weight: 400; }
+      .note { position: absolute; left: 84px; top: 352px; width: 900px; font-size: 32px; line-height: 1.38; color: var(--soft); letter-spacing: -.012em; z-index: 5; }
+      .browser { position: absolute; left: 90px; top: 498px; width: 900px; height: 450px; border-radius: 18px; overflow: hidden; background: #0f171d; z-index: 2; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 40px 90px rgba(6,12,17,.55); }
+      .bar { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 18px; background: #16212a; }
+      .bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a4a56; }
+      .bar span { margin-left: 18px; flex: 1; height: 22px; border-radius: 11px; background: #0f171d; }
+      .page { position: relative; height: 410px; background: var(--paper); overflow: hidden; }
+      .page .b { position: absolute; border-radius: 8px; background: var(--block); opacity: 0; }
+      .page .t { position: absolute; height: 12px; border-radius: 6px; background: var(--line); opacity: 0; }
+      .page .nav { position: absolute; top: 22px; height: 10px; width: 54px; border-radius: 5px; background: #c3ccd3; opacity: 0; }
+      .page .logo { position: absolute; left: 30px; top: 16px; width: 22px; height: 22px; border-radius: 7px; background: var(--mark); opacity: 0; }
+      .page .btn { position: absolute; height: 34px; border-radius: 17px; background: var(--mark); opacity: 0; }
+      .wa { position: absolute; width: 58px; height: 58px; border-radius: 50%; background: var(--wa); opacity: 0; box-shadow: 0 10px 24px rgba(37,211,102,.4); display: flex; align-items: center; justify-content: center; }
+      .tile { background: linear-gradient(135deg, #c4e1f5, #9fb8c9) !important; }
+      .tile.warm { background: linear-gradient(135deg, #e8d6bd, #c7a983) !important; }
+      .tile.green { background: linear-gradient(135deg, #cfe6d6, #93bda2) !important; }
+      .cursor { position: absolute; width: 34px; height: 34px; opacity: 0; z-index: 3; }
+      .chip { position: absolute; height: 30px; padding: 0 14px; border-radius: 15px; background: #1f2a33; color: #fff; font-size: 16px; line-height: 30px; opacity: 0; }
+      .badge { position: absolute; width: 22px; height: 22px; border-radius: 11px; background: #e0393f; color: #fff; font-size: 14px; line-height: 22px; text-align: center; font-family: Arial, sans-serif; }
+      .ticks { position: absolute; left: 84px; top: 1008px; width: 912px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 36px; z-index: 5; }
+      .tick { display: flex; align-items: center; gap: 16px; font-size: 29px; line-height: 1.2; letter-spacing: -.015em; opacity: 0; }
+      .tick svg { flex: 0 0 40px; width: 40px; height: 40px; }
+
+      /* Once-off and included */
+      .title { position: absolute; left: 84px; top: 96px; width: 912px; font-size: 76px; line-height: 1.02; letter-spacing: -.05em; z-index: 5; }
+      .panel { position: absolute; left: 84px; width: 912px; border-radius: 26px; padding: 36px 40px; z-index: 3; opacity: 0; }
+      .panel.light { background: var(--paper); color: #1f2a33; }
+      .panel.dark { background: #2a3945; box-shadow: inset 0 0 0 1.5px rgba(196,225,245,.18); }
+      .panel h3 { font-weight: 400; font-size: 40px; letter-spacing: -.035em; }
+      .panel p { margin-top: 12px; font-size: 29px; line-height: 1.4; color: inherit; opacity: .8; }
+      .panel ul { list-style: none; margin-top: 18px; display: grid; gap: 14px; }
+      .panel li { font-size: 29px; line-height: 1.3; display: flex; gap: 14px; align-items: baseline; opacity: 0; }
+      .panel li:before { content: ""; flex: 0 0 10px; height: 10px; border-radius: 5px; background: var(--ice); transform: translateY(-4px); }
+      .inc { position: absolute; left: 84px; width: 912px; display: flex; align-items: center; gap: 30px; z-index: 3; opacity: 0; }
+      .inc .ic { flex: 0 0 120px; height: 120px; border-radius: 30px; background: #2a3945; box-shadow: inset 0 0 0 1.5px rgba(196,225,245,.2); display: flex; align-items: center; justify-content: center; }
+      .inc .ic svg { width: 62px; height: 62px; }
+      .inc .tx { font-size: 44px; line-height: 1.12; letter-spacing: -.04em; }
+      .inc .tx small { display: block; margin-top: 8px; font-size: 28px; letter-spacing: -.01em; color: var(--soft); }
+
+      /* WhatsApp slide */
+      .chips { position: absolute; left: 84px; top: 520px; display: flex; gap: 14px; z-index: 5; }
+      .pc { padding: 16px 22px; border-radius: 18px; background: #2a3945; box-shadow: inset 0 0 0 1.5px rgba(196,225,245,.18); opacity: 0; }
+      .pc span { display: block; font-size: 22px; color: var(--soft); }
+      .pc b { display: block; font-weight: 400; font-size: 44px; letter-spacing: -.045em; margin-top: 2px; }
+      .cta { position: absolute; left: 84px; top: 700px; height: 108px; padding: 0 46px 0 36px; border-radius: 54px; background: var(--wa); color: #06281a; font-size: 42px; letter-spacing: -.02em; display: flex; align-items: center; gap: 18px; z-index: 5; box-shadow: 0 22px 50px rgba(37,211,102,.3); opacity: 0; }
+      .ring { position: absolute; left: 84px; top: 700px; height: 108px; border-radius: 54px; border: 3px solid var(--wa); z-index: 4; opacity: 0; }
+      .site { position: absolute; left: 84px; top: 852px; font-size: 34px; color: var(--ice); z-index: 5; opacity: 0; }
+      .save { position: absolute; left: 84px; top: 1060px; display: flex; align-items: center; gap: 16px; font-size: 32px; color: var(--soft); z-index: 5; opacity: 0; }
+      .save svg { width: 40px; height: 40px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1350"></div>
+    <script>
+      const packages = [
+        { key: "Portfolio", name: "Portfolio website", price: 2500, note: "A simple website to introduce yourself and show your work.", ticks: ["Up to 3 pages", "Works on phones and computers", "A gallery of your work", "WhatsApp button and contact form"], kind: "portfolio" },
+        { key: "Business", name: "Business website", price: 3500, note: "Show your services and projects, and update the content yourself.", ticks: ["Up to 6 pages", "Services and project pages", "An editor to change your content", "Training when we hand over"], kind: "business" },
+        { key: "Online shop", name: "Shopify online shop", price: 5000, note: "Sell your products online with a Shopify e-commerce website.", ticks: ["We customise a Shopify theme", "Up to 10 products to start", "Online payments", "Training for products, stock and orders"], kind: "shop" },
+      ];
+      const TOTAL = 7, Y = 470;
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables()) || {};
+      const qs = new URLSearchParams(location.search);
+      const SLIDE = Math.max(0, Math.min(TOTAL - 1, Number(vars.slide ?? qs.get("slide") ?? 1)));
+      const root = document.getElementById("root");
+      const rands = n => `R${n.toLocaleString("en-ZA").replace(/\s| /g, ",")}`;
+      const words = text => text.split(" ").map(w => `<span class="w">${w}</span>`).join(" ");
+      const dots = i => `<div class="dots">${Array.from({ length: TOTAL }, (_, k) => `<b class="${k === i ? "on" : ""}"></b>`).join("")}</div>`;
+      const check = `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#c4e1f5" stroke-opacity=".35" stroke-width="2"/><path class="ck" d="M12 20.5l5.5 5.5L28.5 15" fill="none" stroke="#c4e1f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      const waIcon = (size, color) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><path d="M12 2.5A9.5 9.5 0 0 0 3.8 16.8L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" /><path d="M8.6 7.9c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.3 0 .5-.1.7l-.5.6c-.2.2-.2.4 0 .7.6 1 1.7 2.1 2.8 2.6.3.1.5.1.7-.1l.7-.8c.2-.3.4-.3.7-.2l1.8.9c.3.1.5.3.5.5 0 .6-.2 1.3-.7 1.6-.5.4-1.4.7-2.6.4-1.6-.4-3.8-1.7-5.2-3.6-1.2-1.6-1.5-3.1-1.2-4.1Z" fill="${color}" /></svg>`;
+      const cursor = `<svg class="cursor" id="cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#1f2a33" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+
+      // This slide's piece of the line that runs across the carousel (it crosses each seam at y = 470).
+      const segment = SLIDE === 0 ? `M 540 1060 C 760 1000, 1000 ${Y + 140}, 1080 ${Y}`
+        : SLIDE === TOTAL - 1 ? `M 0 ${Y} C 50 ${Y}, 30 754, 84 754`
+        : `M 0 ${Y} C 260 ${Y}, 300 760, 540 760 C 780 760, 820 ${Y}, 1080 ${Y}`;
+      const edgesOnly = SLIDE === 4 || SLIDE === 5;
+      let html = `<svg id="thread" width="1080" height="1350" viewBox="0 0 1080 1350"><defs><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" /></filter>
+        <linearGradient id="edge-fade" x1="0" x2="1080" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" /><stop offset=".07" stop-color="#000" /><stop offset=".93" stop-color="#000" /><stop offset="1" stop-color="#fff" /></linearGradient>
+        <mask id="edges"><rect width="1080" height="1350" fill="url(#edge-fade)" /></mask></defs>
+        <g ${edgesOnly ? `mask="url(#edges)"` : ""}>
+        <path d="${segment}" fill="none" stroke="#c4e1f5" stroke-opacity=".38" stroke-width="2.5" stroke-linecap="round" />
+        <path id="pulse" d="${segment}" fill="none" stroke="#e6f4ff" stroke-width="5" stroke-linecap="round" filter="url(#soft)" />
+        <path id="pulse-core" d="${segment}" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" /></g></svg>`;
+
+      // A small website wireframe for each package; every piece starts hidden and is built on the timeline.
+      const wire = kind => {
+        let h = `<div class="logo"></div>`;
+        const navCount = kind === "portfolio" ? 3 : 6;
+        for (let i = 0; i < navCount; i++) h += `<div class="nav" style="left:${870 - 30 - (navCount - i) * 66}px"></div>`;
+        if (kind === "shop") h += `<svg id="cart" style="position:absolute;left:836px;top:12px;width:30px;height:30px;opacity:0" viewBox="0 0 24 24"><path d="M3 4h2l2.4 10.2h10.8L20 7H6.2" fill="none" stroke="#354f61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="#354f61"/><circle cx="17" cy="19" r="1.6" fill="#354f61"/></svg><div class="badge" id="badge" style="left:852px;top:6px;opacity:0"><span id="badge-n">1</span></div>`;
+        if (kind === "portfolio") {
+          h += `<div class="t" style="left:30px;top:78px;width:300px;height:26px;border-radius:9px;background:#aab7c1"></div><div class="t" style="left:30px;top:118px;width:240px"></div><div class="t" style="left:30px;top:140px;width:200px"></div><div class="btn" style="left:30px;top:168px;width:130px"></div>`;
+          const tiles = [[400, 70], [560, 70], [720, 70], [400, 200], [560, 200], [720, 200]];
+          tiles.forEach(([x, y], k) => h += `<div class="b tile ${k % 3 === 1 ? "warm" : k % 3 === 2 ? "green" : ""} gal" style="left:${x}px;top:${y}px;width:150px;height:120px"></div>`);
+          h += `<div class="t" style="left:30px;top:350px;width:180px"></div><div class="t" style="left:400px;top:350px;width:260px"></div>`;
+          h += `<div class="wa" id="wa" style="left:812px;top:332px">${waIcon(30, "#fff")}</div>`;
+        } else if (kind === "business") {
+          h += `<div class="b tile" style="left:0;top:58px;width:870px;height:130px;border-radius:0"></div><div class="t" style="left:30px;top:92px;width:320px;height:24px;border-radius:9px;background:#fff;opacity:0"></div><div class="t" style="left:30px;top:128px;width:220px;background:#eef4f8"></div>`;
+          [[30, "a"], [305, "b"], [580, "c"]].forEach(([x, id]) => h += `<div class="b svc" id="svc-${id}" style="left:${x}px;top:210px;width:260px;height:150px;background:#fff;box-shadow:0 0 0 1.5px #dfe5ea"><div style="position:absolute;left:20px;top:20px;width:44px;height:44px;border-radius:12px;background:#c4e1f5"></div><div style="position:absolute;left:20px;top:80px;width:150px;height:12px;border-radius:6px;background:#aab7c1"></div><div style="position:absolute;left:20px;top:104px;width:200px;height:10px;border-radius:5px;background:#dfe5ea"></div></div>`);
+          h += `<div class="b" id="svc-new" style="left:580px;top:210px;width:260px;height:150px;background:#fff;box-shadow:0 0 0 2.5px #25d366"><div style="position:absolute;left:20px;top:20px;width:44px;height:44px;border-radius:12px;background:#cfe6d6"></div><div id="typing" style="position:absolute;left:20px;top:74px;font-size:19px;color:#1f2a33;white-space:nowrap;overflow:hidden;width:0">New project added</div><div style="position:absolute;left:20px;top:104px;width:200px;height:10px;border-radius:5px;background:#dfe5ea"></div></div>`;
+          h += `<div class="chip" id="edit" style="left:700px;top:166px">Edit</div><div class="chip" id="saved" style="left:722px;top:372px;background:#25d366;color:#06281a">Saved</div>`;
+        } else {
+          const prods = [[30, "warm"], [240, ""], [450, "green"], [660, "warm"]];
+          prods.forEach(([x, c], k) => h += `<div class="b prod" style="left:${x}px;top:62px;width:180px;height:300px;background:#fff;box-shadow:0 0 0 1.5px #dfe5ea"><div class="tile ${c}" style="position:absolute;left:12px;top:12px;width:156px;height:150px;border-radius:8px"></div><div style="position:absolute;left:14px;top:178px;width:110px;height:11px;border-radius:5px;background:#aab7c1"></div><div style="position:absolute;left:14px;top:200px;width:60px;height:11px;border-radius:5px;background:#dfe5ea"></div><div class="add" id="add-${k}" style="position:absolute;left:14px;top:236px;width:152px;height:40px;border-radius:20px;background:#354f61;color:#fff;font-size:17px;line-height:40px;text-align:center">Add to cart</div></div>`);
+          h += `<div class="b" id="pay" style="left:30px;top:316px;width:810px;height:80px;background:#1f2a33;border-radius:16px"><div style="position:absolute;left:24px;top:14px;color:#fff;font-size:20px">Checkout</div><div style="position:absolute;left:24px;top:44px;color:#9fb0bc;font-size:16px">2 items</div><div style="position:absolute;left:330px;top:28px;display:flex;gap:8px">${["#1a1f71", "#eb001b", "#f79e1b", "#2b6f3e"].map(c => `<i style="display:block;width:38px;height:22px;border-radius:5px;background:${c}"></i>`).join("")}</div><div style="position:absolute;right:20px;top:20px;height:40px;padding:0 20px;border-radius:20px;background:#25d366;color:#06281a;font-size:18px;line-height:40px">Pay securely</div></div>`;
+        }
+        return h;
+      };
+
+      if (SLIDE === 0) {
+        const card = (p, k) => {
+          const pos = [[96, 800, -9], [385, 744, 0], [674, 800, 9]][k];
+          const z = [2, 3, 2][k];
+          const minis = { portfolio: `<i style="left:10px;top:10px;width:70px;height:10px"></i><i style="left:10px;top:30px;width:60px;height:60px;background:#c4e1f5"></i><i style="left:76px;top:30px;width:60px;height:60px;background:#e8d6bd"></i><i style="left:142px;top:30px;width:60px;height:60px;background:#cfe6d6"></i>`,
+            business: `<i style="left:0;top:0;width:250px;height:44px;border-radius:0;background:#c4e1f5"></i><i style="left:10px;top:56px;width:70px;height:50px;background:#fff"></i><i style="left:88px;top:56px;width:70px;height:50px;background:#fff"></i><i style="left:166px;top:56px;width:70px;height:50px;background:#fff"></i>`,
+            shop: `<i style="left:10px;top:10px;width:52px;height:68px;background:#e8d6bd"></i><i style="left:70px;top:10px;width:52px;height:68px;background:#c4e1f5"></i><i style="left:130px;top:10px;width:52px;height:68px;background:#cfe6d6"></i><i style="left:10px;top:86px;width:172px;height:20px;background:#25d366"></i>` }[p.kind];
+          return `<div class="card-wrap" style="left:${pos[0]}px;top:${pos[1]}px;transform:rotate(${pos[2]}deg);z-index:${z}"><div class="card" id="card-${k}"><div class="k">${p.key}</div><div class="f">from</div><div class="p">${rands(p.price)}</div><div class="mini">${minis}</div></div></div>`;
+        };
+        html += `<div class="glow" id="glow" style="top:620px"></div>
+          <img class="wordmark" src="assets/brand/wordmark-white.png" alt="" />
+          <div class="swipe">Swipe<svg id="swipe-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+          <div class="big">What does a<br /><span class="shine" id="shine-1">website cost?</span></div>
+          <div class="sub" style="top:500px">Our prices, with nothing hidden.</div>
+          ${packages.map(card).join("")}`;
+      } else if (SLIDE <= 3) {
+        const p = packages[SLIDE - 1];
+        html += `<div class="glow" id="glow"></div>
+          <div class="pname" id="pname">${words(p.name)}</div>
+          <div class="price"><span class="from" id="from" style="opacity:0">from</span><span class="amt" id="amt" style="opacity:0">${[...rands(p.price)].map(c => /\d/.test(c) ? `<span class="dg"><span class="ph">${c}</span><span class="strip" data-d="${c}">${Array.from({ length: 20 }, (_, n) => `<b>${n % 10}</b>`).join("")}</span></span>` : c).join("")}</span></div>
+          <div class="note" id="note" style="opacity:0">${p.note}</div>
+          <div class="browser" id="browser" style="opacity:0"><div class="bar"><i></i><i></i><i></i><span></span></div><div class="page" id="page">${wire(p.kind)}${cursor}</div></div>
+          <div class="ticks">${p.ticks.map(t => `<div class="tick">${check}<span>${t}</span></div>`).join("")}</div>`;
+      } else if (SLIDE === 4) {
+        html += `<div class="title" id="title">${words("Our prices are once-off.")}</div>
+          <div class="panel light" id="panel-a" style="top:300px"><h3>Paid once, to us</h3><p>Design and setup of your website. Your final quote confirms the pages, content and features.</p></div>
+          <div class="panel dark" id="panel-b" style="top:640px"><h3>For online shops, you also pay</h3><ul><li>The Shopify subscription, which includes hosting</li><li>Your domain name</li><li>Paid themes, apps and payment fees, where they apply</li></ul></div>`;
+      } else if (SLIDE === 5) {
+        const items = [
+          [`<svg viewBox="0 0 24 24" fill="none" stroke="#c4e1f5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg>`, "Two rounds of changes", "at each stage"],
+          [`<svg viewBox="0 0 24 24" fill="none" stroke="#c4e1f5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/></svg>`, "14 days of support", "after your website goes live"],
+          [`<svg viewBox="0 0 24 24" fill="none" stroke="#c4e1f5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>`, "Basic SEO setup", "so Google can find you"],
+        ];
+        html += `<div class="title" id="title">${words("Every package includes")}</div>
+          ${items.map(([ic, a, b], k) => `<div class="inc" id="inc-${k}" style="top:${330 + k * 230}px"><div class="ic">${ic}</div><div class="tx">${a}<small>${b}</small></div></div>`).join("")}`;
+      } else {
+        html += `<img class="wordmark" src="assets/brand/wordmark-white.png" alt="" />
+          <div class="big" id="end-big" style="top:232px; font-size:104px">${words("Which one fits")}<br /><span style="color:var(--ice)">${words("your business?")}</span></div>
+          <div class="chips">${packages.map(p => `<div class="pc"><span>${p.key}</span><b>${rands(p.price)}</b></div>`).join("")}</div>
+          <div class="ring" id="ring"></div>
+          <div class="cta" id="cta">${waIcon(54, "#06281a")}WhatsApp 081 236 0230</div>
+          <div class="site" id="site">ntombii.tech</div>
+          <div class="save" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="#b4c6d2" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg>Save this for when you need it.</div>`;
+      }
+      html += SLIDE === 0 ? "" : dots(SLIDE);
+      root.innerHTML = html;
+      if (SLIDE !== 0) root.querySelectorAll(".w").forEach(el => { el.style.opacity = "0"; });
+
+      // ---------- Timeline (6 s, loops) ----------
+      const tl = gsap.timeline({ paused: true });
+      const T = (sel, from, to, at) => tl.fromTo(sel, from, { ...to, immediateRender: false }, at);
+      const pulseLen = document.getElementById("pulse").getTotalLength();
+      const runPulse = (at, dur) => ["#pulse", "#pulse-core"].forEach(sel => {
+        const el = document.querySelector(sel);
+        el.setAttribute("stroke-dasharray", `110 ${pulseLen + 200}`);
+        el.setAttribute("stroke-dashoffset", "110");
+        T(el, { strokeDashoffset: 110 }, { strokeDashoffset: -pulseLen, duration: dur, ease: "power1.inOut" }, at);
+      });
+      const wordsIn = (sel, at, gap = 0.07) => gsap.utils.toArray(`${sel} .w`).forEach((el, i) => T(el, { opacity: 0, y: 46, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, at + i * gap));
+      const fadeUp = (sel, at, y = 20) => T(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, at);
+      const pop = (sel, at) => T(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, at);
+      const exitAll = sels => tl.to(sels, { opacity: 0, duration: 0.35, ease: "power2.in" }, 5.6);
+
+      if (SLIDE === 0) {
+        // Complete from the first frame (it is the thumbnail); the motion loops seamlessly.
+        [[-12, 0], [10, 1], [-9, 0]].forEach(([a], k) => T(`#card-${k}`, { y: 0 }, { y: a, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0));
+        T("#shine-1", { backgroundPosition: "100% 0%" }, { backgroundPosition: "0% 0%", duration: 1.1, ease: "power2.inOut" }, 0.7);
+        tl.set("#shine-1", { backgroundPosition: "100% 0%" }, 2.2);
+        T("#shine-1", { backgroundPosition: "100% 0%" }, { backgroundPosition: "0% 0%", duration: 1.1, ease: "power2.inOut" }, 3.7);
+        tl.set("#shine-1", { backgroundPosition: "100% 0%" }, 5.2);
+        T("#swipe-arrow", { x: 0 }, { x: 9, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 11 }, 0);
+        T("#glow", { scale: 1, opacity: 0.32 }, { scale: 1.12, opacity: 0.46, duration: 3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+        runPulse(1.2, 2.2); runPulse(4.0, 1.9);
+      } else if (SLIDE <= 3) {
+        const p = packages[SLIDE - 1];
+        wordsIn("#pname", 0.05);
+        fadeUp("#from", 0.2, 14);
+        T("#amt", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.25);
+        // The price rolls into place, digit by digit, like a meter.
+        gsap.utils.toArray("#amt .strip").forEach((el, i) => T(el, { y: 0 }, { y: -(10 + Number(el.dataset.d)) * 150, duration: 1.0, ease: "power3.out" }, 0.25 + i * 0.06));
+        fadeUp("#note", 0.45);
+        T("#browser", { opacity: 0, y: 100, rotationX: 14, scale: 0.95, transformPerspective: 1400, transformOrigin: "50% 100%" }, { opacity: 1, y: 0, rotationX: 0, scale: 1, transformPerspective: 1400, duration: 0.9, ease: "expo.out" }, 0.35);
+        // The website builds itself, piece by piece.
+        const pieces = gsap.utils.toArray("#page .logo, #page .nav, #page .b:not(#svc-new):not(#pay), #page .t, #page .btn, #cart");
+        pieces.forEach((el, i) => T(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 0.95 + i * 0.07));
+        gsap.utils.toArray(".tick").forEach((el, i) => T(el, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 1.7 + i * 0.16));
+        gsap.utils.toArray(".tick .ck").forEach((el, i) => { el.setAttribute("stroke-dasharray", "30"); T(el, { strokeDashoffset: 30 }, { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 1.85 + i * 0.16); });
+        const cur = "#cursor", at = (x, y) => ({ x, y });
+        if (p.kind === "portfolio") {
+          pop("#wa", 3.1);
+          [3.6, 4.3].forEach(t => T("#wa", { scale: 1 }, { scale: 1.15, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, t));
+          T(cur, { opacity: 0, ...at(600, 300) }, { opacity: 1, ...at(832, 352), duration: 0.8, ease: "power2.inOut" }, 3.3);
+          tl.to(cur, { opacity: 0, duration: 0.3 }, 4.9);
+        } else if (p.kind === "business") {
+          T(cur, { opacity: 0, ...at(500, 340) }, { opacity: 1, ...at(726, 176), duration: 0.7, ease: "power2.inOut" }, 2.9);
+          pop("#edit", 2.75);
+          T(cur, { scale: 1 }, { scale: 0.85, duration: 0.1, yoyo: true, repeat: 1 }, 3.62);
+          tl.to("#svc-c", { opacity: 0, scale: 0.9, duration: 0.25 }, 3.7);
+          T("#svc-new", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 3.85);
+          T("#typing", { width: 0 }, { width: 190, duration: 0.7, ease: "steps(17)" }, 4.05);
+          tl.to("#edit", { opacity: 0, duration: 0.2 }, 4.1);
+          pop("#saved", 4.8);
+          tl.to(cur, { opacity: 0, duration: 0.3 }, 4.9);
+        } else {
+          T(cur, { opacity: 0, ...at(300, 380) }, { opacity: 1, ...at(110, 316), duration: 0.6, ease: "power2.inOut" }, 2.7);
+          T(cur, { scale: 1 }, { scale: 0.85, duration: 0.1, yoyo: true, repeat: 1 }, 3.32);
+          pop("#badge", 3.4);
+          T(cur, { ...at(110, 316) }, { ...at(530, 316), duration: 0.45, ease: "power2.inOut" }, 3.6);
+          T(cur, { scale: 1 }, { scale: 0.85, duration: 0.1, yoyo: true, repeat: 1 }, 4.08);
+          tl.set("#badge-n", { textContent: "2" }, 4.16);
+          T("#badge", { scale: 1 }, { scale: 1.35, duration: 0.14, ease: "power2.out", yoyo: true, repeat: 1 }, 4.16);
+          T("#pay", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 4.35);
+          tl.to(cur, { opacity: 0, duration: 0.3 }, 4.6);
+        }
+        T("#glow", { opacity: 0.28, scale: 1 }, { opacity: 0.42, scale: 1.08, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.4);
+        runPulse(0.2, 4.9);
+        exitAll(["#pname", ".price", "#note", "#browser", ".ticks"]);
+      } else if (SLIDE === 4) {
+        wordsIn("#title", 0.05);
+        T("#panel-a", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.5);
+        T("#panel-b", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 1.1);
+        gsap.utils.toArray("#panel-b li").forEach((el, i) => T(el, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 1.55 + i * 0.25));
+        runPulse(0.2, 4.9);
+        exitAll(["#title", "#panel-a", "#panel-b"]);
+      } else if (SLIDE === 5) {
+        wordsIn("#title", 0.05);
+        [0, 1, 2].forEach(k => {
+          T(`#inc-${k}`, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.65, ease: "expo.out" }, 0.55 + k * 0.45);
+          T(`#inc-${k} .ic`, { scale: 0.6, rotation: -12 }, { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2)" }, 0.6 + k * 0.45);
+        });
+        runPulse(0.2, 4.9);
+        exitAll(["#title", "#inc-0", "#inc-1", "#inc-2"]);
+      } else {
+        wordsIn("#end-big", 0.1, 0.08);
+        gsap.utils.toArray(".pc").forEach((el, i) => T(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.6 + i * 0.1));
+        runPulse(0.4, 0.8);
+        T("#cta", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.8)", transformOrigin: "0% 50%" }, 1.1);
+        fadeUp("#site", 1.4, 16);
+        fadeUp("#save", 1.7, 16);
+        document.getElementById("ring").style.width = `${document.getElementById("cta").offsetWidth}px`;
+        [2.2, 3.5, 4.8].forEach(t => T("#ring", { opacity: 0.8, scale: 1 }, { opacity: 0, scale: 1.22, duration: 1.0, ease: "power2.out", transformOrigin: "50% 50%" }, t));
+        [2.2, 3.5, 4.8].forEach(t => T("#cta", { scale: 1 }, { scale: 1.04, duration: 0.16, ease: "power2.out", yoyo: true, repeat: 1, transformOrigin: "0% 50%" }, t - 0.02));
+        exitAll(["#end-big", ".chips", "#cta", "#site", "#save"]);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      // Still images: ?slide=N&still=SECONDS shows that moment (used by render.cjs for the photo version).
+      if (qs.get("still")) tl.seek(Number(qs.get("still")));
+    </script>
+  </body>
+</html>

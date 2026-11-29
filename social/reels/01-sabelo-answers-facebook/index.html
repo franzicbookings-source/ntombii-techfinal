@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      /* Sabelo answers, episode 1: "Is your Facebook page enough?" 26 s, 1080 x 1920. Captions carry the story (most people watch muted);
+         Sabelo's voice can be laid over later without changing the picture. Text stays inside 288–1248 px down and 120–888 px across. */
+      @font-face { font-family: "Aeonik"; src: url("assets/fonts/aeonik-regular.woff") format("woff"); }
+      :root { --navy: #202c36; --ink: #f0f2f4; --soft: #b4c6d2; --ice: #c4e1f5; --wa: #25d366; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Aeonik", Arial, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased;
+        background: radial-gradient(ellipse 70% 40% at 50% 0%, #2c3d4b, transparent 70%), var(--navy); }
+      .w { display: inline-block; }
+      .glow { position: absolute; left: 140px; top: 900px; width: 800px; height: 900px; border-radius: 50%; filter: blur(90px); opacity: .35; background: radial-gradient(closest-side, #506f82, transparent); }
+
+      /* Series tag */
+      #tag { position: absolute; left: 120px; top: 300px; display: flex; align-items: center; gap: 18px; z-index: 6; }
+      #tag img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--ice); }
+      #tag span { font-size: 34px; letter-spacing: -.02em; color: var(--ice); }
+
+      /* Captions */
+      .cap { position: absolute; left: 120px; top: 420px; width: 768px; font-size: 92px; line-height: 1.02; letter-spacing: -.05em; z-index: 6; }
+      .cap .w { opacity: 0; }
+      .cap em { font-style: normal; color: var(--ice); }
+      .cap.small { font-size: 76px; }
+      #cap-1 .w { opacity: 1; }
+
+      /* Phones */
+      .phone { position: absolute; left: 260px; top: 860px; width: 560px; height: 1150px; border-radius: 70px; background: #0b1217; padding: 14px; z-index: 3; box-shadow: 0 0 0 2px rgba(255,255,255,.12), 0 50px 100px rgba(6,12,17,.6); }
+      .screen { position: relative; width: 532px; height: 1122px; border-radius: 57px; overflow: hidden; background: #f0f2f5; }
+      .island { position: absolute; left: 50%; top: 16px; width: 124px; height: 36px; margin-left: -62px; border-radius: 18px; background: #000; z-index: 9; }
+      .view { position: absolute; inset: 0; opacity: 0; }
+
+      /* A generic social page (no real platform's logo) */
+      .fb-cover { position: absolute; left: 0; top: 0; width: 532px; height: 250px; background: linear-gradient(135deg, #2f4a63, #56789a); }
+      .fb-head { position: absolute; left: 0; top: 0; right: 0; height: 66px; }
+      .fb-avatar { position: absolute; left: 32px; top: 190px; width: 128px; height: 128px; border-radius: 50%; background: #e8d6bd; border: 6px solid #f0f2f5; display: flex; align-items: center; justify-content: center; font-size: 44px; color: #6b4e2e; }
+      .fb-name { position: absolute; left: 32px; top: 336px; font-size: 36px; letter-spacing: -.03em; color: #1c1e21; }
+      .fb-meta { position: absolute; left: 32px; top: 382px; width: 220px; height: 14px; border-radius: 7px; background: #c9cdd3; }
+      .fb-btn { position: absolute; top: 420px; height: 58px; border-radius: 12px; font-size: 24px; line-height: 58px; text-align: center; }
+      .post { position: absolute; left: 0; width: 532px; height: 400px; background: #fff; }
+      .post .pa { position: absolute; left: 24px; top: 22px; width: 54px; height: 54px; border-radius: 50%; background: #e8d6bd; }
+      .post .pl { position: absolute; left: 92px; top: 30px; width: 180px; height: 14px; border-radius: 7px; background: #c9cdd3; }
+      .post .pl2 { position: absolute; left: 92px; top: 56px; width: 110px; height: 12px; border-radius: 6px; background: #dfe2e6; }
+      .post .pi { position: absolute; left: 0; top: 96px; width: 532px; height: 240px; }
+      .post .pb { position: absolute; left: 24px; top: 356px; width: 300px; height: 14px; border-radius: 7px; background: #dfe2e6; }
+      .label { position: absolute; left: 0; right: 0; top: 70px; text-align: center; font-size: 24px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.35); letter-spacing: .02em; z-index: 2; }
+
+      /* Search */
+      #v-search { background: #fff; }
+      .sbar { position: absolute; left: 28px; top: 96px; width: 476px; height: 76px; border-radius: 38px; box-shadow: 0 0 0 2px #dfe5ea, 0 6px 20px rgba(0,0,0,.06); }
+      .sbar svg { position: absolute; left: 26px; top: 22px; width: 32px; height: 32px; }
+      #typed { position: absolute; left: 74px; top: 21px; font-size: 30px; color: #1f2a33; white-space: nowrap; overflow: hidden; width: 0; }
+      .caret { position: absolute; top: 20px; width: 3px; height: 36px; background: #354f61; }
+      .res { position: absolute; left: 28px; width: 476px; opacity: 0; }
+      .res .u { font-size: 21px; color: #5f6b74; }
+      .res .t { font-size: 31px; color: #1f3d73; letter-spacing: -.02em; margin-top: 6px; }
+      .res .l { margin-top: 12px; height: 12px; border-radius: 6px; background: #e4e8ec; }
+      .tapdot { position: absolute; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; background: rgba(53,79,97,.25); box-shadow: 0 0 0 3px rgba(53,79,97,.5); opacity: 0; }
+
+      /* The website */
+      #site-img { position: absolute; left: 0; top: 56px; width: 532px; }
+      .status { position: absolute; left: 0; right: 0; top: 0; height: 56px; background: #faf8f6; z-index: 2; }
+      .chip { position: absolute; left: 120px; height: 82px; padding: 0 30px 0 22px; border-radius: 41px; background: #f4f6f8; color: #1f2a33; font-size: 34px; letter-spacing: -.02em; display: flex; align-items: center; gap: 14px; z-index: 6; opacity: 0; box-shadow: 0 20px 44px rgba(6,12,17,.45); }
+      .chip i { width: 40px; height: 40px; border-radius: 50%; background: var(--wa); display: flex; align-items: center; justify-content: center; }
+      .chip i svg { width: 24px; height: 24px; }
+
+      /* Keep both */
+      .both { position: absolute; top: 704px; width: 300px; margin-left: -150px; text-align: center; font-size: 52px; line-height: 1.05; letter-spacing: -.04em; z-index: 6; opacity: 0; }
+      .both small { display: block; margin-top: 6px; font-size: 32px; letter-spacing: -.02em; color: var(--ice); }
+
+      /* Ask */
+      #ask { position: absolute; left: 120px; top: 740px; width: 660px; z-index: 6; opacity: 0; }
+      .cbox { display: flex; align-items: center; gap: 18px; padding: 22px 24px; border-radius: 28px; background: #f4f6f8; color: #1f2a33; box-shadow: 0 24px 50px rgba(6,12,17,.45); }
+      .cbox .av { flex: 0 0 64px; height: 64px; border-radius: 50%; background: #c4e1f5; }
+      .cbox .in { flex: 1; font-size: 30px; color: #8696a2; position: relative; height: 40px; overflow: hidden; }
+      #q { position: absolute; left: 0; top: 0; height: 40px; color: #1f2a33; background: #f4f6f8; white-space: nowrap; overflow: hidden; width: 0; }
+      .cbox .send { flex: 0 0 60px; height: 60px; border-radius: 50%; background: #354f61; display: flex; align-items: center; justify-content: center; }
+      #end { position: absolute; left: 120px; top: 1010px; z-index: 6; opacity: 0; }
+      #end img { width: 280px; }
+      #end p { margin-top: 18px; font-size: 34px; color: var(--soft); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="26" data-width="1080" data-height="1920">
+      <div class="glow" id="glow"></div>
+      <div id="tag"><img src="assets/brand/sabelo.webp" alt="" /><span>Sabelo answers</span></div>
+
+      <div class="cap" id="cap-1"><span class="w">Is</span> <span class="w">your</span> <span class="w">Facebook</span> <span class="w">page</span> <em class="w">enough?</em></div>
+      <div class="cap small" id="cap-2"><span class="w">Honest</span> <span class="w">answer:</span> <span class="w">it’s</span> <span class="w">a</span> <span class="w">good</span> <span class="w">start.</span></div>
+      <div class="cap" id="cap-3"><span class="w">But</span> <span class="w">it’s</span> <em class="w">not</em> <em class="w">yours.</em></div>
+      <div class="cap small" id="cap-4"><span class="w">Facebook</span> <span class="w">decides</span> <span class="w">who</span> <span class="w">sees</span> <span class="w">your</span> <span class="w">posts.</span></div>
+      <div class="cap small" id="cap-5"><span class="w">People</span> <span class="w">search</span> <span class="w">for</span> <span class="w">you</span> <span class="w">before</span> <span class="w">they</span> <span class="w">buy.</span></div>
+      <div class="cap small" id="cap-6"><span class="w">Send</span> <span class="w">them</span> <span class="w">somewhere</span> <span class="w">that’s</span> <em class="w">all</em> <em class="w">yours.</em></div>
+      <div class="cap" id="cap-7"><span class="w">Keep</span> <em class="w">both.</em></div>
+      <div class="cap small" id="cap-8"><span class="w">Got</span> <span class="w">a</span> <span class="w">question</span> <span class="w">about</span> <span class="w">websites?</span></div>
+
+      <!-- Phone A: the social page, then search, then the website -->
+      <div class="phone" id="phone-a">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="view" id="v-fb" style="opacity:1">
+            <div class="fb-cover"></div><div class="label">Your Facebook page</div>
+            <div class="fb-avatar">YB</div><div class="fb-name">Your Business</div><div class="fb-meta"></div>
+            <div class="fb-btn" style="left:32px;width:220px;background:#3b5b7a;color:#fff">Follow</div>
+            <div class="fb-btn" style="left:268px;width:232px;background:#e4e6eb;color:#1c1e21">Message</div>
+            <div class="post" id="post-1" style="top:500px"><div class="pa"></div><div class="pl"></div><div class="pl2"></div><div class="pi" style="background:linear-gradient(135deg,#e8d6bd,#c7a983)"></div><div class="pb"></div></div>
+            <div class="post" id="post-2" style="top:912px"><div class="pa"></div><div class="pl"></div><div class="pl2"></div><div class="pi" style="background:linear-gradient(135deg,#c4e1f5,#9fb8c9)"></div><div class="pb"></div></div>
+          </div>
+          <div class="view" id="v-search">
+            <div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6b74" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg><div id="typed">moyandi scents</div><div class="caret" id="caret" style="left:76px"></div></div>
+            <div class="res" id="res-1" style="top:220px"><div class="u">moyandiscents.co.za</div><div class="t">Moyandi Scents</div><div class="l" style="width:420px"></div><div class="l" style="width:330px"></div></div>
+            <div class="res" id="res-2" style="top:410px"><div class="u" style="width:220px;height:14px;border-radius:7px;background:#e4e8ec"></div><div class="l" style="width:360px;height:22px;background:#d8dee3"></div><div class="l" style="width:420px"></div></div>
+            <div class="res" id="res-3" style="top:560px"><div class="u" style="width:180px;height:14px;border-radius:7px;background:#e4e8ec"></div><div class="l" style="width:300px;height:22px;background:#d8dee3"></div><div class="l" style="width:400px"></div></div>
+            <div class="tapdot" id="tap-res" style="left:150px;top:282px"></div>
+          </div>
+          <div class="view" id="v-site"><div class="status"></div><img id="site-img" src="assets/captures/moyandi-scents-mobile.webp" alt="" /></div>
+        </div>
+      </div>
+
+      <!-- Phone B: the social page again, for "keep both" -->
+      <div class="phone" id="phone-b" style="opacity:0">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="view" style="opacity:1">
+            <div class="fb-cover"></div><div class="label">Your Facebook page</div>
+            <div class="fb-avatar">YB</div><div class="fb-name">Your Business</div><div class="fb-meta"></div>
+            <div class="fb-btn" style="left:32px;width:220px;background:#3b5b7a;color:#fff">Follow</div>
+            <div class="fb-btn" style="left:268px;width:232px;background:#e4e6eb;color:#1c1e21">Message</div>
+            <div class="post" style="top:500px"><div class="pa"></div><div class="pl"></div><div class="pl2"></div><div class="pi" style="background:linear-gradient(135deg,#e8d6bd,#c7a983)"></div><div class="pb"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="both" id="both-a" style="left:304px">Facebook<small>to be seen</small></div>
+      <div class="both" id="both-b" style="left:736px">Website<small>to be chosen</small></div>
+
+      <div class="chip" id="chip-1" style="top:900px">Your prices</div>
+      <div class="chip" id="chip-2" style="top:1010px">Your work</div>
+      <div class="chip" id="chip-3" style="top:1120px"><i><svg viewBox="0 0 24 24"><path d="M12 2.5A9.5 9.5 0 0 0 3.8 16.8L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="#fff" /></svg></i>Your WhatsApp button</div>
+
+      <div id="ask">
+        <div class="cbox"><div class="av"></div><div class="in">Write a comment…<div id="q">How much is a shop?</div></div><div class="send"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div></div>
+      </div>
+      <div id="end"><img src="assets/brand/wordmark-white.png" alt="" /><p>Ask it in the comments. ntombii.tech</p></div>
+
+      <audio id="music" src="assets/audio/music.mp3" data-start="0" data-duration="26" data-volume="0.8" data-fade-out="1.2" data-track-index="5"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const T = (sel, from, to, at) => tl.fromTo(sel, from, { ...to, immediateRender: false }, at);
+      const wordsIn = (sel, at, gap = 0.06) => gsap.utils.toArray(`${sel} .w`).forEach((el, i) => T(el, { opacity: 0, y: 50, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, at + i * gap));
+      const wordsOut = (sel, at) => tl.to(`${sel} .w`, { opacity: 0, y: -40, filter: "blur(8px)", duration: 0.22, stagger: 0.025, ease: "power2.in" }, at);
+      const show = (sel, at, d = 0.35) => T(sel, { opacity: 0 }, { opacity: 1, duration: d, ease: "power1.out" }, at);
+      const hide = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, duration: d, ease: "power1.in" }, at);
+      const tap = (sel, at) => { T(sel, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out" }, at - 0.15); tl.to(sel, { opacity: 0, scale: 2.2, duration: 0.4, ease: "power2.out" }, at + 0.05); };
+
+      // 0–2: the question (on screen from the first frame: it is the cover).
+      wordsOut("#cap-1", 1.75);
+      T("#phone-a", { y: 0 }, { y: -14, duration: 1, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+      // 2–4: a good start.
+      wordsIn("#cap-2", 2.0); wordsOut("#cap-2", 3.75);
+      // 4–6: but it's not yours.
+      wordsIn("#cap-3", 4.0, 0.09); wordsOut("#cap-3", 5.75);
+      T("#phone-a", { rotation: 0 }, { rotation: -3, duration: 0.5, ease: "back.out(2)" }, 4.05);
+      // 6–8.5: the platform decides who sees the posts: they fade away.
+      wordsIn("#cap-4", 6.0); wordsOut("#cap-4", 8.2);
+      T("#post-1", { opacity: 1 }, { opacity: 0.18, duration: 0.6, ease: "power2.inOut" }, 6.5);
+      T("#post-2", { opacity: 1 }, { opacity: 0.18, duration: 0.6, ease: "power2.inOut" }, 7.0);
+      T("#phone-a", { rotation: -3 }, { rotation: 0, duration: 0.6, ease: "power2.inOut" }, 7.8);
+      // 8.5–12: someone searches for the business and taps the website.
+      wordsIn("#cap-5", 8.5); wordsOut("#cap-5", 11.75);
+      tl.set("#v-search", { opacity: 1 }, 8.45); tl.set("#v-fb", { opacity: 0 }, 8.5);
+      T("#typed", { width: 0 }, { width: 220, duration: 1.0, ease: "steps(14)" }, 8.7);
+      T("#caret", { x: 0 }, { x: 222, duration: 1.0, ease: "steps(14)" }, 8.7);
+      ["#res-1", "#res-2", "#res-3"].forEach((s, i) => T(s, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 9.9 + i * 0.12));
+      tap("#tap-res", 11.2);
+      // 12–16: the website: prices, work, a WhatsApp button.
+      wordsIn("#cap-6", 12.0); wordsOut("#cap-6", 15.75);
+      T("#v-site", { opacity: 0, x: 532 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 11.4);
+      tl.set("#v-search", { opacity: 0 }, 11.95);
+      T("#site-img", { y: 0 }, { y: -900, duration: 3.6, ease: "power1.inOut" }, 12.0);
+      [["#chip-1", 12.9], ["#chip-2", 13.6], ["#chip-3", 14.3]].forEach(([s, t]) => T(s, { opacity: 0, x: -60, scale: 0.9 }, { opacity: 1, x: 0, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, t));
+      hide(["#chip-1", "#chip-2", "#chip-3"], 15.6);
+      // 16–20 (the drop): keep both. Facebook to be seen, the website to be chosen.
+      wordsIn("#cap-7", 16.0, 0.12); wordsOut("#cap-7", 19.75);
+      T("#phone-a", { x: 0, scale: 1 }, { x: 236, scale: 0.72, duration: 0.6, ease: "expo.inOut", transformOrigin: "50% 0%" }, 16.0);
+      T("#phone-b", { opacity: 0, x: -700, scale: 0.72, transformOrigin: "50% 0%" }, { opacity: 1, x: -236, scale: 0.72, duration: 0.6, ease: "expo.out", transformOrigin: "50% 0%" }, 16.15);
+      T("#both-a", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 16.9);
+      T("#both-b", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 17.8);
+      hide(["#both-a", "#both-b"], 19.7);
+      // 20–24: ask a question.
+      tl.to(["#phone-a", "#phone-b"], { y: 1100, duration: 0.6, ease: "power3.in" }, 19.75);
+      wordsIn("#cap-8", 20.0);
+      T("#ask", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 20.5);
+      T("#q", { width: 0 }, { width: 290, duration: 1.2, ease: "steps(18)" }, 21.1);
+      T("#end", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 21.8);
+      // 24–26: back to the question, so the loop runs straight into the start.
+      wordsOut("#cap-8", 24.0); hide(["#ask", "#end"], 24.0);
+      tl.set(["#v-fb"], { opacity: 1 }, 24.3); tl.set(["#v-search", "#v-site"], { opacity: 0 }, 24.3);
+      tl.set(["#post-1", "#post-2"], { opacity: 1 }, 24.3);
+      tl.set("#phone-a", { x: 0, scale: 1, rotation: 0 }, 24.3);
+      T("#phone-a", { y: 1100 }, { y: 0, duration: 0.9, ease: "expo.out" }, 24.35);
+      gsap.utils.toArray("#cap-1 .w").forEach((el, i) => T(el, { opacity: 0, y: 50, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 24.6 + i * 0.07));
+      T("#glow", { opacity: 0.3, scale: 1 }, { opacity: 0.45, scale: 1.1, duration: 6.5, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
