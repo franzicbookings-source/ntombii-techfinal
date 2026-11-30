@@ -20,7 +20,7 @@ export type PortfolioProject = {
  */
 export function projectMotion(id: string) {
   const base = `/videos/work/${id}`;
-  const revision = "?cut=3";
+  const revision = id === "friday-consulting" ? "?cut=4" : "?cut=3";
   return {
     src: `${base}.mp4${revision}`,
     poster: `${base}-poster.webp${revision}`,
@@ -94,11 +94,11 @@ export const portfolioProjects: readonly PortfolioProject[] = [
       "Explore selected project experience.",
       "Prepare a clear project brief."
     ],
-    "url": "https://friday-consulting.vercel.app/",
+    "url": "https://www.fridayconsulting.co.za/",
     "desktop": {
       "src": "/images/work-new/friday-consulting-desktop.webp",
       "alt": "Friday Consulting homepage introducing consulting and project support",
-      "label": "friday-consulting.vercel.app"
+      "label": "fridayconsulting.co.za"
     },
     "detail": {
       "src": "/images/work-new/friday-consulting-detail.webp",
