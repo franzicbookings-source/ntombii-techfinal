@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Poster 5: The chat</title>
+    <link rel="stylesheet" href="posters.css" />
+    <style>
+      /* A chat-style introduction: Sabelo's own messages (no other person's words). */
+      body { background: #0b141a; color: #e9edef; }
+      .wall { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.035) 1.5px, transparent 1.6px); background-size: 34px 34px; }
+      .head { position: absolute; left: 0; right: 0; top: 0; height: 150px; background: #1f2c34; display: flex; align-items: center; padding: 30px 40px 0; gap: 22px; }
+      .head svg { width: 40px; height: 40px; }
+      .head img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; }
+      .head .n { font-size: 36px; letter-spacing: -.02em; }
+      .head .s { font-size: 24px; color: #8696a0; margin-top: 2px; }
+      .day { position: absolute; left: 50%; top: 186px; transform: translateX(-50%); padding: 8px 20px; border-radius: 12px; background: #182229; color: #8696a0; font-size: 22px; letter-spacing: .02em; }
+      .thread { position: absolute; right: 40px; top: 248px; width: 860px; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+      .b { position: relative; max-width: 860px; padding: 16px 22px 12px; border-radius: 22px 6px 22px 22px; background: #005c4b; font-size: 32px; line-height: 1.3; letter-spacing: -.012em; box-shadow: 0 2px 2px rgba(0,0,0,.25); }
+      .b .t { float: right; margin: 14px 0 0 18px; font-size: 20px; line-height: 1; color: rgba(233,237,239,.65); }
+      .b .t svg { width: 26px; height: 16px; vertical-align: -2px; margin-left: 4px; }
+      .b a { color: #53bdeb; text-decoration: none; }
+      .prev { margin: 0 0 14px; border-radius: 14px; overflow: hidden; background: #025144; }
+      .prev .img { position: relative; height: 300px; overflow: hidden; }
+      .prev .img img { position: absolute; left: 0; top: -10px; width: 816px; }
+      .prev .tx { padding: 16px 20px 18px; }
+      .prev .tx b { display: block; font-weight: 400; font-size: 32px; }
+      .prev .tx span { display: block; margin-top: 4px; font-size: 24px; color: rgba(233,237,239,.7); }
+      .prev .tx i { display: block; margin-top: 8px; font-style: normal; font-size: 22px; color: rgba(233,237,239,.55); }
+      .inp { position: absolute; left: 30px; right: 30px; bottom: 34px; height: 92px; display: flex; gap: 16px; }
+      .inp .f { flex: 1; border-radius: 46px; background: #1f2c34; color: #8696a0; font-size: 30px; line-height: 92px; padding-left: 36px; }
+      .inp .m { flex: 0 0 92px; border-radius: 50%; background: #00a884; display: flex; align-items: center; justify-content: center; }
+      .inp .m svg { width: 40px; height: 40px; }
+    </style>
+  </head>
+  <body>
+    <div class="wall"></div>
+    <div class="head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#e9edef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      <img src="../../../public/images/sabelo-portrait.webp" alt="" />
+      <div><div class="n">Sabelo · Ntombii Tech</div><div class="s">Web design, Newcastle and Pretoria</div></div>
+    </div>
+    <div class="day">TODAY</div>
+
+    <div class="thread">
+    <div class="b">Sawubona everyone, I’m Sabelo from Ntombii Tech.<span class="t">09:41<svg viewBox="0 0 26 16"><path d="M1 8.5l4 4 8-9M9 12.5l1 1 8-10" fill="none" stroke="#53bdeb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="b">We build websites and online shops for businesses.<span class="t">09:41<svg viewBox="0 0 26 16"><path d="M1 8.5l4 4 8-9M9 12.5l1 1 8-10" fill="none" stroke="#53bdeb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="b" style="width:860px">
+      <div class="prev"><div class="img"><img src="../../../scripts/motion/films/assets/captures/moyandi-scents-desktop.webp" alt="" /></div><div class="tx"><b>Moyandi Scents</b><span>Candles, diffusers and gift boxes, online</span><i>moyandiscents.co.za</i></div></div>
+      Our latest work: an online shop with a gift box builder and secure online payments.<span class="t">09:42<svg viewBox="0 0 26 16"><path d="M1 8.5l4 4 8-9M9 12.5l1 1 8-10" fill="none" stroke="#53bdeb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="b">Need one for your business? WhatsApp me on <a>081 236 0230</a> or visit <a>ntombii.tech</a><span class="t">09:42<svg viewBox="0 0 26 16"><path d="M1 8.5l4 4 8-9M9 12.5l1 1 8-10" fill="none" stroke="#53bdeb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    </div>
+
+    <div class="inp"><div class="f">Message</div><div class="m"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div></div>
+  </body>
+</html>

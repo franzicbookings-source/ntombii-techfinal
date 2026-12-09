@@ -1,0 +1,38 @@
+/* Shared pieces for the Moyandi Scents community posters (1080 x 1350, rendered at 2x by render.cjs). */
+@font-face { font-family: "Aeonik"; src: url("../../../public/fonts/aeonik-regular.woff") format("woff"); }
+:root {
+  --navy: #202c36; --navy-2: #2a3945; --ink: #f0f2f4; --soft: #b4c6d2; --ice: #c4e1f5; --blue: #506f82; --muted: #63717b; --pale: #edf0f3;
+  --wa: #25d366; --espresso: #2a1f18; --cream: #f3ece2; --sand: #d9c3a5; --amber: #d29a5c;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+body { position: relative; font-family: "Aeonik", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.abs { position: absolute; }
+
+/* Logo: the white wordmark, or tinted with a mask on light backgrounds */
+.wordmark { position: absolute; width: 210px; }
+.wordmark-ink { position: absolute; width: 210px; height: 40px; background: var(--navy); -webkit-mask: url("../../facebook-launch/assets/brand/wordmark-white.png") left center / contain no-repeat; mask: url("../../facebook-launch/assets/brand/wordmark-white.png") left center / contain no-repeat; }
+
+/* Phone: set --w, --h; the screen image is positioned with --y (CSS px of the 390-wide capture to start from) */
+.phone { position: absolute; width: var(--w); height: var(--h); border-radius: calc(var(--w) * .15); background: #0b1217; padding: calc(var(--w) * .032); box-shadow: 0 0 0 1.5px rgba(255,255,255,.14), 0 40px 80px rgba(6,12,17,.45); }
+.phone .scr { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--w) * .12); background: #faf8f6; }
+.phone .sb { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--w) * .1); background: #faf8f6; z-index: 1; }
+.phone .island { position: absolute; left: 50%; top: calc(var(--w) * .03); width: calc(var(--w) * .28); height: calc(var(--w) * .08); transform: translateX(-50%); border-radius: 99px; background: #000; z-index: 2; }
+.phone .scr img { position: absolute; left: 0; width: 100%; top: calc(var(--w) * .1 - var(--y, 0) * (var(--w) - var(--w) * .064) / 390); }
+
+/* Browser window */
+.browser { position: absolute; border-radius: 16px; overflow: hidden; background: #0f171d; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 40px 90px rgba(6,12,17,.5); }
+.browser .bar { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #16212a; }
+.browser .bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a4a56; }
+.browser .bar span { margin-left: 16px; flex: 1; height: 24px; border-radius: 12px; background: #0f171d; color: #8aa0ae; font-size: 14px; line-height: 24px; padding-left: 14px; }
+.browser .view { position: relative; overflow: hidden; }
+.browser .view img { position: absolute; left: 0; top: 0; width: 100%; }
+
+/* WhatsApp button */
+.cta { position: absolute; height: 88px; padding: 0 36px 0 28px; border-radius: 44px; background: var(--wa); color: #06281a; font-size: 34px; letter-spacing: -.02em; display: flex; align-items: center; gap: 14px; box-shadow: 0 18px 40px rgba(37,211,102,.28); white-space: nowrap; }
+.cta svg { width: 44px; height: 44px; }
+
+/* Mobile browser address bar at the bottom of a phone (set --ub to its height) */
+.phone .ub { position: absolute; left: 0; right: 0; bottom: 0; height: var(--ub, 0px); background: #f4f4f5; border-top: 1px solid #e3e3e6; z-index: 1; }
+.phone .ub span { position: absolute; left: 7%; right: 7%; top: 14%; height: 40%; border-radius: 99px; background: #e4e4e8; color: #4f5b64; font-size: calc(var(--w) * .052); display: flex; align-items: center; justify-content: center; }
+.phone .ub:after { content: ""; position: absolute; left: 34%; right: 34%; bottom: 12%; height: calc(var(--w) * .016); border-radius: 99px; background: #1f2a33; }
