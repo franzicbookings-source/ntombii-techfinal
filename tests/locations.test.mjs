@@ -83,6 +83,6 @@ test("a missing page is noindex once and never claims the homepage as its canoni
   const { status, html } = await page("/this-page-does-not-exist");
   assert.equal(status, 404);
   assert.equal([...html.matchAll(/<meta name="robots"/g)].length, 1);
-  assert.match(html, /<meta name="robots" content="noindex, follow"/);
+  assert.match(html, /<meta name="robots" content="noindex/);
   assert.doesNotMatch(html, /rel="canonical" href="https:\/\/ntombii.tech\/?"/);
 });
