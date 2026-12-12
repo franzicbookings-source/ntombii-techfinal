@@ -82,7 +82,10 @@ test("the Newcastle landing page leads with Newcastle and links real Newcastle p
 test("a missing page is noindex once and never claims the homepage as its canonical", async () => {
   const { status, html } = await page("/this-page-does-not-exist");
   assert.equal(status, 404);
-  assert.equal([...html.matchAll(/<meta name="robots"/g)].length, 1);
-  assert.match(html, /<meta name="robots" content="noindex/);
-  assert.doesNotMatch(html, /rel="canonical" href="https:\/\/ntombii.tech\/?"/);
+  const robots = [...html.matchAll(/<meta[^>]*name="robots"[^>]*>/g)].map(match => match[0]);
+  assert.equal(robots.length, 1);
+  assert.match(robots[0], /noindex/);
+  assert.doesNotMatch(html, /rel="canonical"/);
+  const { html: home } = await page("/");
+  assert.match(home, /rel="canonical" href="https:\/\/ntombii.tech\/?"/);
 });

@@ -3,8 +3,7 @@ import { InnerPage } from "@/components/inner-pages";
 import { ContentIllustration } from "@/components/content-illustration";
 import type { Metadata } from "next";
 
-// A missing page must not point search engines at the homepage as its canonical.
-export const metadata: Metadata = { title: "Page not found", robots: { index: false, follow: true }, alternates: { canonical: null } };
+export const metadata: Metadata = { title: "Page not found", robots: { index: false, follow: true } };
 
 export default function NotFound() {
   return <InnerPage><section className="not-found-page wrap">
