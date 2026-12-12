@@ -3,8 +3,9 @@ import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } fr
 import handler from "vinext/server/app-router-entry";
 import { validHtmlResponse } from "./document-stream";
 
-// Old-site URLs seen in Search Console. Keep only routes with a relevant
-// replacement; retired services and broad town pages can return a real 404.
+// Old-site URLs seen in Search Console or still listed by search engines.
+// Old town and article pages point to the closest current page, so the
+// links and trust they built up pass to a live page instead of a 404.
 const legacyRedirects: Record<string, string> = {
   "/index.html": "/",
   "/services/web-design": "/services/websites",
@@ -76,6 +77,37 @@ const legacyRedirects: Record<string, string> = {
   "/services.html": "/services",
   "/pricing.html": "/pricing",
   "/work.html": "/work",
+  "/process": "/services/websites",
+  "/blog": "/articles",
+  "/areas": "/website-design-kzn",
+  "/areas/newcastle": "/website-design-kzn",
+  "/areas/osizweni": "/website-design-kzn",
+  "/areas/madadeni": "/website-design-kzn",
+  "/areas/dannhauser": "/website-design-kzn",
+  "/areas/dundee": "/website-design-kzn",
+  "/areas/utrecht": "/website-design-kzn",
+  "/areas/glencoe": "/website-design-kzn",
+  "/areas/ladysmith": "/website-design-kzn",
+  "/areas/vryheid": "/website-design-kzn",
+  "/areas/pretoria": "/website-design-pretoria",
+  "/newcastle": "/website-design-kzn",
+  "/osizweni": "/website-design-kzn",
+  "/madadeni": "/website-design-kzn",
+  "/dannhauser": "/website-design-kzn",
+  "/dundee": "/website-design-kzn",
+  "/utrecht": "/website-design-kzn",
+  "/glencoe": "/website-design-kzn",
+  "/ladysmith": "/website-design-kzn",
+  "/vryheid": "/website-design-kzn",
+  "/nongoma": "/website-design-kzn",
+  "/winterton": "/website-design-kzn",
+  "/pretoria": "/website-design-pretoria",
+  "/centurion": "/website-design-pretoria",
+  "/work/events": "/work",
+  "/work/umzilikazi": "/work",
+  "/what-a-website-really-costs-small-business-kzn": "/pricing",
+  "/google-business-profile-free-tool-kzn": "/articles/get-found-google-ai-search",
+  "/register-your-business-before-you-grow-cipc-sars": "/services/business-setup",
 };
 
 interface Env {

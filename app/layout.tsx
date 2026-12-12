@@ -15,7 +15,6 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/site.webmanifest",
-  robots: { index: true, follow: true },
   verification: { google: "B06mCRBoqWCGnFg93jN7ghc3dO-6hQvvoDtp2ulNBNs" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#253744" };

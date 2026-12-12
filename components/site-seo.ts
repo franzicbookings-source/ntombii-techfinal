@@ -32,6 +32,8 @@ export const businessSchema = {
       telephone: "+27812360230", email: "hello@ntombii.tech",
       description: "Website design and development, e-commerce development and local SEO from Newcastle, KwaZulu-Natal, and Pretoria, Gauteng. Serving businesses across KZN, Pretoria and Centurion, and online throughout South Africa. Printing, signage, printer supplies and business support are available on request in KZN.",
       address: { "@type": "PostalAddress", addressLocality: "Newcastle", addressRegion: "KwaZulu-Natal", addressCountry: "ZA" },
+      openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "17:00" }],
+      priceRange: "From R2,500",
       areaServed: [
         { "@type": "City", name: "Newcastle", containedInPlace: { "@type": "AdministrativeArea", name: "KwaZulu-Natal" } },
         { "@type": "Place", name: "Osizweni", containedInPlace: { "@type": "City", name: "Newcastle" } },
