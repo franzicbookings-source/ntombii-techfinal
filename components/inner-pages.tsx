@@ -22,7 +22,7 @@ const whatsapp = (message = "Hi Ntombii Tech, I'd like to discuss a website proj
 export const services = [
   {
     slug: "websites", name: "Web development", short: "Websites", image: "/images/web-demo-shop.jpg",
-    title: "Website design in Newcastle and Pretoria.", intro: "Business websites, e-commerce websites and redesigns for Newcastle, KZN, Pretoria and Centurion. We help customers find your services, see your work and contact you. We also work online across South Africa.",
+    title: "Business and e-commerce websites in Newcastle and Pretoria.", intro: "Business websites, e-commerce websites and redesigns for Newcastle, KZN, Pretoria and Centurion. We help customers find your services, see your work and contact you. We also work online across South Africa.",
     offering: ["Portfolio and business websites", "Shopify e-commerce websites (online shops)", "Content management systems (CMS) so you can edit a Business website yourself", "Responsive web design that works on phones and computers", "Search engine optimisation (SEO), including local search", "Website maintenance and support after launch"],
     steps: ["Tell us what your business does and what the site needs to do.", "We agree on pages, content, features, price and timing.", "We design, build and review the site with you before launch."],
     price: `${packagePriceSummary} Custom development is quoted per project.`,

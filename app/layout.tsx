@@ -7,7 +7,7 @@ import { businessSchema, pageMetadata } from "../components/site-seo";
 import { StructuredData } from "../components/structured-data";
 // The root holds the shared defaults only. Each page sets its own canonical,
 // so a missing page never inherits the homepage's canonical.
-const { alternates: _homeAlternates, ...siteDefaults } = pageMetadata({ title: "Website Design in Newcastle & Pretoria", description: "Business and e-commerce website development from Newcastle, KZN, and Pretoria, Gauteng. Serving Pretoria, Centurion and KZN, with remote support across South Africa.", path: "/" });
+const { alternates: _homeAlternates, ...siteDefaults } = pageMetadata({ title: "Website Design in Newcastle & Pretoria", description: "Business and e-commerce websites from Newcastle, KZN, and Pretoria. Serving KZN, Pretoria and Centurion, with remote support across South Africa.", path: "/" });
 export const metadata: Metadata = {
   ...siteDefaults,
   metadataBase: new URL("https://ntombii.tech"),

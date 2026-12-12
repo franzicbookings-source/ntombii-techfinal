@@ -8,8 +8,8 @@ import { projectById } from "@/components/portfolio-projects";
 import { InnerPage } from "@/components/inner-pages";
 
 export const metadata = pageMetadata({
-  title: "Website Design in Newcastle, KZN | Osizweni & Madadeni",
-  description: "Business and e-commerce websites built in Newcastle, KZN, for Newcastle, Osizweni, Madadeni and the rest of KwaZulu-Natal. See our Newcastle projects, prices and how we work.",
+  title: "Website Design in Newcastle, KZN",
+  description: "Business and e-commerce websites built in Newcastle for Osizweni, Madadeni and the rest of KwaZulu-Natal. See our Newcastle projects, prices and process.",
   path: "/website-design-kzn",
 });
 
