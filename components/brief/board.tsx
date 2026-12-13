@@ -87,6 +87,6 @@ export function MoodBoard({ flow, steps, answers }: { flow: Flow; steps: Step[];
       {pins.map((pin, index) => <li key={pin.key} data-kind={pin.kind} style={tilt(index)}>
         {pin.src ? <><img src={pin.src} alt="" loading="lazy" /><span>{pin.text}</span></> : pin.text}
       </li>)}
-    </ul> : <p className="mood-empty">Pick, love and react, and your board fills up here.</p>}
+    </ul> : <p className="mood-empty">Your choices show up here as you answer.</p>}
   </div>;
 }

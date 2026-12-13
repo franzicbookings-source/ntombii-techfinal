@@ -289,7 +289,7 @@ export function ProjectBrief({ flowId = "general" }: { flowId?: string }) {
         <span>{phase === "review" ? "Ready to send" : `${percent}% · about ${left} min left`}</span>
       </p>
       {flow.board && phase !== "review" && <button type="button" className="brief-board-pill" onClick={() => setBoardOpen(true)} aria-haspopup="dialog">
-        <span aria-hidden="true">✦</span> {flow.board.title} <b key={pins} aria-label={`${pins} pinned`}>{pins}</b>
+        {flow.board.title} <b key={pins} aria-label={`${pins} pinned`}>{pins}</b>
       </button>}
     </div>}
 
