@@ -85,7 +85,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ w
     </div>
     {tests.length > 0 && <details className="bx-tests">
       <summary><span>Your tests</span><small>{tests.length} · tap to show</small></summary>
-      <p className="bx-tests-note">Any brief with “test” in the name or the notes goes here, so it never mixes with real answers.</p>
+      <p className="bx-tests-note">Anything sent with your name, your numbers, an Ntombii email or “test” in it lands here, so it never mixes with real answers.</p>
       <div className="bx-list">{tests.map(brief => <Brief key={brief.id} brief={brief} open={false} test />)}</div>
     </details>}
   </main>;
@@ -94,7 +94,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ w
 /** A brief counts as a test when its name or notes say "test". */
 function isTest(brief: StoredBrief) {
   const text = ["name", "business", "notes", "anything"].map(key => String(brief.answers[key] ?? "")).join(" ");
-  return /\btest(ing)?\b/i.test(text);
+  if (/\btest(ing)?\b/i.test(text)) return true;
+  // Sabelo's own runs: his name, an Ntombii name, or the studio's own phone or email.
+  const name = String(brief.answers.name ?? "").trim();
+  if (/^(sabelo|ntombii)\b/i.test(name)) return true;
+  let digits = String(brief.answers.phone ?? "").replace(/\D/g, "");
+  if (digits.startsWith("27")) digits = "0" + digits.slice(2);
+  if (["0812360230", "0643204303", "0820000000"].includes(digits)) return true;
+  return /@ntombii\.tech$/i.test(String(brief.answers.email ?? "").trim());
 }
 
 function optionFor(step: Step, value: string): Option | undefined {
