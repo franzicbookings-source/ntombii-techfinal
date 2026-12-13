@@ -363,8 +363,10 @@ export const mkhosomuhleFlow: Flow = {
     // Last bits
     { id: "contact", label: "Contact", section: "finish", kind: "contact", question: "Where can I reach you?" },
     {
-      id: "notes", label: "Notes", section: "finish", kind: "longtext", optional: true,
-      question: "Anything else you want me to know?", placeholder: "Ideas, worries, a colour you don’t like",
+      id: "notes", label: "What nobody has asked", section: "finish", kind: "longtext", optional: true,
+      question: "Last one. Is there anything you’ve always wanted to say about your brand that nobody has asked you?",
+      aside: "Big or small, it’s all welcome. Or anything else you want me to know.",
+      placeholder: "The story behind the name, who I make clothes for, a colour I never want to see",
     },
   ],
   board: {
