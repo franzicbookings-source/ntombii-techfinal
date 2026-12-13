@@ -151,7 +151,7 @@ export const articles: readonly Article[] = [
   {
     "slug": "moyandi-scents-ecommerce-website-durban",
     "title": "Building an online shop for a Durban candle brand: Moyandi Scents",
-    "seoTitle": "E-commerce Website for a Durban Candle Brand | Moyandi",
+    "seoTitle": "Durban Candle Brand E-commerce Website | Moyandi",
     "description": "How we built the Moyandi Scents e-commerce website in Durban: shopping by scent, a gift box builder, two-step guest checkout, courier delivery and a private store dashboard.",
     "category": "E-commerce",
     "summary": "Moyandi Scents sells candles, reed diffusers, linen sprays and car diffusers from Durban. Here’s what went into its online shop, and what other small product brands can take from it.",

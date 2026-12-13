@@ -1,5 +1,5 @@
 import { awardArticlePath } from "@/components/web-design-award";
-import { packagePriceSummary, packageSetupNote, packageSupport } from "@/components/website-packages";
+import { businessPackage, packagePriceSummary, packageSetupNote, packageSupport, shopifyPackage } from "@/components/website-packages";
 import { LocationFaq } from "@/components/location-faq";
 import Link from "next/link";
 import { ContentIllustration } from "@/components/content-illustration";
@@ -12,7 +12,7 @@ import { StructuredData } from "@/components/structured-data";
 
 export const metadata = pageMetadata({
   title: "Website Design in Pretoria & Centurion",
-  description: `${packagePriceSummary} Serving Pretoria and Centurion.`,
+  description: `Website design in Pretoria and Centurion. Business websites from ${businessPackage.price} and Shopify online stores from ${shopifyPackage.price}, planned with you over WhatsApp or in person.`,
   path: "/website-design-pretoria",
 });
 
@@ -36,6 +36,9 @@ const questions = [
   { question: "Can you redesign my existing website?", answer: "Yes. Send us the link and tell us what is not working. We review the content, design and phone layout first, then quote for a redesign or for the specific fixes it needs." },
   { question: "Will my website show up on Google?", answer: "Every package includes a basic search engine optimisation (SEO) setup, so Google can find and understand your pages. We can also review your Google Business Profile and local search details. No company can guarantee a particular ranking." },
   { question: "Can you help after the website launches?", answer: `${packageSupport} We can quote separately for ongoing maintenance, content changes, new pages or local SEO as your business grows.` },
+  { question: "Do I need a Google Business Profile as well as a website?", answer: "They do different jobs, so most local businesses should have both. Your Google Business Profile helps you show up on Google Maps when someone nearby searches for your service. Your website gives them the detail, photos and prices that convince them to get in touch. We can link the two and check that your name, number and area match on both." },
+  { question: "Can customers contact me on WhatsApp from the website?", answer: "Yes. Every package includes a WhatsApp button, and we can add quote forms that open a WhatsApp message with the customer’s details already filled in, so enquiries arrive where you already reply." },
+  { question: "Can you build a website for a business that is just starting?", answer: "Yes. A simple Portfolio or Business website is a good first step. If you still need to register the company or set up a supplier profile, we can help with that too on request." },
   { question: "Do you offer digital tools and training too?", answer: "Yes, on request. We can discuss practical ChatGPT training and digital workflows for your team, online or by appointment. We agree on the task, tools, subscriptions and scope before setup." },
 ] as const;
 
@@ -74,12 +77,26 @@ export default function PretoriaWebsiteDesignPage() {
       <article><ContentIllustration kind="browser" /><h3>Build, review and launch</h3><p>We review the site with you on phones and desktops, check the enquiry or ordering path, and prepare it to go live. Website packages include 14 days of support after launch.</p></article>
     </section>
 
+    <section className="area-grid wrap" aria-labelledby="pretoria-areas">
+      <div><h2 id="pretoria-areas">Areas we cover in Pretoria and Centurion.</h2><p>Meetings are by appointment, and everything else can happen over WhatsApp and online calls.</p></div>
+      <ul>{pretoriaAreas.map(area => <li key={area}>{area}</li>)}</ul>
+    </section>
+
+    <section className="depth-points wrap" aria-label="What a Pretoria business website needs">
+      <article><ContentIllustration kind="chat" /><h3>Fast on mobile data</h3><p>Most visitors arrive on a phone, often on mobile data. We compress images and keep pages light so your site opens quickly and does not cost your customers data.</p></article>
+      <article><ContentIllustration kind="review" /><h3>Clear prices and services</h3><p>People compare a few businesses before they call. Clear services, starting prices and real photos help them choose you without needing to ask the basics first.</p></article>
+      <article><ContentIllustration kind="browser" /><h3>Found on Google</h3><p>We set up page titles, descriptions and location details so Google understands where you work, and we can link your Google Business Profile to the site.</p></article>
+    </section>
+
     <section className="depth-section wrap"><div className="depth-intro"><h2>Some of our website work.</h2></div><div className="depth-prose">
       <p>Snesenzo Security Group’s site explains its services and collects quote enquiries. Legend Black Jesus lets shoppers choose clothing and order on WhatsApp. Friday Consulting presents six service areas and helps visitors prepare a project brief.</p>
       <div className="website-context-links">
         <Link href="/work/snesenzo-security">Snesenzo Security Group <span aria-hidden="true">↗</span></Link>
         <Link href="/work/legend-black-jesus">Legend Black Jesus <span aria-hidden="true">↗</span></Link>
         <Link href="/work/friday-consulting">Friday Consulting <span aria-hidden="true">↗</span></Link>
+        <Link href="/articles/snesenzo-security-company-website-kzn">How we planned the Snesenzo Security website <span aria-hidden="true">↗</span></Link>
+        <Link href="/articles/friday-consulting-website-pietermaritzburg">How we built the Friday Consulting website <span aria-hidden="true">↗</span></Link>
+        <Link href="/articles/get-found-google-ai-search">How local businesses get found on Google <span aria-hidden="true">↗</span></Link>
         <Link href={`${awardArticlePath}#phone-check`}>Check your own website on a phone</Link>
       </div>
     </div></section>

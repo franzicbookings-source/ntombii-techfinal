@@ -12,7 +12,7 @@ const stories = {
   "la-raza": {
     title: "La Raza Restaurant and Cocktail Lounge Website",
     detailLabel: "Hiring", detailSize: [1440, 1000],
-    description: "See the La Raza launch page built by Ntombii Tech for a new Newcastle restaurant and cocktail lounge: a countdown, email and WhatsApp sign-ups and CV applications, with online ordering planned for phase two.",
+    description: "See the La Raza launch page built by Ntombii Tech for a new Newcastle restaurant: a countdown, WhatsApp sign-ups and CV applications, with ordering in phase two.",
     introduction: "A restaurant and cocktail lounge in Newcastle, KwaZulu-Natal. We built the launch page for sign-ups and job applications. The full website will add online ordering.",
     purpose: "Start the guest list before the doors open.",
     paragraphs: [
@@ -30,7 +30,7 @@ const stories = {
   "moyandi-scents": {
     title: "Moyandi Scents E-commerce Website",
     detailLabel: "Gift boxes", detailSize: [1440, 1000],
-    description: "See the Moyandi Scents e-commerce website built by Ntombii Tech: candles, diffusers and linen sprays by scent, a gift box builder, two-step guest checkout and a private store dashboard.",
+    description: "See the Moyandi Scents e-commerce website built by Ntombii Tech: shop candles and diffusers by scent, build a gift box and check out as a guest.",
     introduction: "A home-fragrance brand from Durban, founded by Nokwanda Cele. We built an online shop for its candles, reed diffusers, linen sprays, car diffusers and gift boxes, with a dashboard for running the store.",
     purpose: "Make choosing a scent feel as easy as smelling one.",
     paragraphs: [
@@ -108,7 +108,7 @@ const stories = {
   },
   "fezile-security": {
     "title": "Fezile Security Services Website Project",
-    "description": "Fezile Security Services provides guarding, response, monitoring and specialist protection. We built service pages and branch information around clear contact routes, helping visitors explore their options before requesting a quote or reaching the relevant office.",
+    "description": "See the Fezile Security Services website built by Ntombii Tech: guarding, response and monitoring pages, branch details and clear routes to request a quote.",
     "introduction": "Fezile Security Services offers guarding, response, monitoring and specialist protection. We built a website that explains those services, shows the people doing the work and separates quote enquiries, branch contacts and control-room calls.",
     "purpose": "Make the service clear. Make the right contact easy to find.",
     "paragraphs": [
@@ -146,7 +146,7 @@ const stories = {
   },
   "friday-consulting": {
     "title": "Friday Consulting Website Project",
-    "description": "Friday Consulting provides business advice and specialist project support across six service areas. We built a website that explains each area, presents project experience with the company’s role made clear, and helps visitors prepare a brief for the team.",
+    "description": "See the Friday Consulting website built by Ntombii Tech: six service areas, project experience with the company’s role made clear, and a guided project brief.",
     "introduction": "Friday Consulting works across business advice, project management, property, GIS, environmental management, planning and supply. We organised its services and project experience so visitors can find the right support and send a project brief.",
     "purpose": "Make a broad consulting offer easy to understand.",
     "paragraphs": [

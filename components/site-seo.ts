@@ -9,6 +9,7 @@ export const businessId = `${siteUrl}/#business`;
 export function pageMetadata({ title, description, path, image = "/images/ntombii-tech-preview.jpg", imageAlt = "Ntombii Tech — website design from Newcastle, KZN, and Pretoria, Gauteng" }: {
   title: string; description: string; path: string; image?: string; imageAlt?: string;
 }): Metadata {
+  description = searchDescription(description);
   return {
     title,
     description,
@@ -20,6 +21,21 @@ export function pageMetadata({ title, description, path, image = "/images/ntombi
     },
     twitter: { card: "summary_large_image", title: `${title} | Ntombii Tech`, description, images: [image] },
   };
+}
+
+// Google shows about 155 to 160 characters of a description. Longer page
+// summaries are cut back to whole sentences so the snippet never ends mid-word.
+export function searchDescription(text: string, limit = 160) {
+  if (text.length <= limit) return text;
+  const sentences = text.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [text];
+  let kept = "";
+  for (const sentence of sentences) {
+    if ((kept + sentence).trim().length > limit) break;
+    kept += sentence;
+  }
+  if (kept.trim().length >= 70) return kept.trim();
+  const cut = text.slice(0, limit - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:]$/, "")}…`;
 }
 
 export const businessSchema = {

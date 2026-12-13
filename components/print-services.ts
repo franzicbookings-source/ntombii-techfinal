@@ -27,7 +27,7 @@ export const printServices: readonly PrintService[] = [
   },
   {
     slug: "printing", name: "Business printing", title: "Printing in Newcastle, KZN.",
-    seoTitle: "Printing in Newcastle, KZN | Cards, Flyers & T-shirts",
+    seoTitle: "Printing in Newcastle, KZN | Cards & Flyers",
     description: "Business cards, flyers and T-shirt printing for Newcastle, Osizweni and Madadeni businesses in KZN. Send your artwork and quantity to Ntombii Tech for a quote.",
     intro: "Business-card printing, flyers and branded T-shirts for Newcastle, Osizweni and Madadeni businesses. We prepare your artwork and arrange printing, with the quantity, finish and cost agreed before production.",
     summary: "Business cards, flyers and branded T-shirts. Send the artwork, quantity and required date for a design and printing quote.",
@@ -44,7 +44,7 @@ export const printServices: readonly PrintService[] = [
   },
   {
     slug: "ink-toner", name: "Ink & toner", title: "Printer ink and toner in Newcastle, KZN.",
-    seoTitle: "Printer Ink & Toner in Newcastle, KZN | Cartridges & Supplies",
+    seoTitle: "Printer Ink & Toner in Newcastle, KZN",
     description: "Need toner or printer ink in Newcastle, Osizweni or Madadeni, KZN? Ntombii Tech checks cartridges, compatibility, price and availability for your printer model.",
     intro: "Printer ink cartridges, laser-printer toner and ink bottles for homes and businesses in Newcastle, Osizweni and Madadeni, KZN. Send your printer model so we can check the correct supply, price and availability.",
     summary: "Ink cartridges, toner cartridges and printer ink bottles. We check the exact printer model, suitable supplies, price and availability.",
