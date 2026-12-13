@@ -1,4 +1,6 @@
 import { packagePriceSummary, shopifyCosts } from "./website-packages";
+import { LocationFaq } from "./location-faq";
+import { paymentQuestions } from "./payment-terms";
 import { studioLocation, meetingInformation, regionalWebsiteLinks } from "./locations";
 import { ContentIllustration, illustrationFor } from "./content-illustration";
 import Link from "next/link";
@@ -191,7 +193,7 @@ export function WorkPage() {
 }
 
 export function PricingPage() {
-  return <InnerPage enquiry={{ title: "Have a pricing question?", whatsappHref: whatsapp("Hi Ntombii Tech, I'd like help choosing a website package.") }}><section className="inner-hero-band"><div className="wrap inner-hero-split"><div><h1>Website packages.</h1><p>Compare what each package includes. We confirm what your website needs and send a final quote before any work starts.</p><a className="button button-white" href="#packages">Explore packages <Arrow /></a></div><ProjectMotion project={projectById("friday-consulting")} /></div></section><section id="packages" className="inner-pricing wrap"><h2 className="sr-only">Website packages</h2><PricingComparison headingLevel={2} /></section><p className="website-secondary-note wrap">Need another service? <Link href="/services#additional-services">View additional services <Arrow /></Link></p><PricingDepth /></InnerPage>;
+  return <InnerPage enquiry={{ title: "Have a pricing question?", whatsappHref: whatsapp("Hi Ntombii Tech, I'd like help choosing a website package.") }}><section className="inner-hero-band"><div className="wrap inner-hero-split"><div><h1>Website packages.</h1><p>Compare what each package includes. We confirm what your website needs and send a final quote before any work starts.</p><a className="button button-white" href="#packages">Explore packages <Arrow /></a></div><ProjectMotion project={projectById("friday-consulting")} /></div></section><section id="packages" className="inner-pricing wrap"><h2 className="sr-only">Website packages</h2><PricingComparison headingLevel={2} /></section><p className="website-secondary-note wrap">Need another service? <Link href="/services#additional-services">View additional services <Arrow /></Link></p><PricingDepth /><LocationFaq heading="Paying for your website." path="/pricing" questions={paymentQuestions} /><p className="website-secondary-note wrap">Read the full <Link href="/terms">terms for website projects <Arrow /></Link></p></InnerPage>;
 }
 
 export function ContactPage() {

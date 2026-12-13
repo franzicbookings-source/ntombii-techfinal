@@ -54,6 +54,7 @@ export function StudioFooter({ enquiry, showHours = false }: { enquiry?: FooterE
       </div>
       <div className="studio-footer-base">
         <small>© {new Date().getFullYear()} Ntombii Tech</small>
+        <Link href="/terms">Terms</Link>
         <Link href="/privacy">Privacy</Link>
         <CookieSettingsLink />
         <a className="studio-footer-top" href="#top">Back to top</a>
