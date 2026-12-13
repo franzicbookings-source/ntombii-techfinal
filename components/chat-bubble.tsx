@@ -9,9 +9,11 @@ const dismissedKey = "ntombii-chat-dismissed";
 const scrollShare = 0.35;
 const delayMs = 15000;
 
-function whatsappLink(pathname: string) {
-  const page = pathname === "/" ? "your website" : `your ${pathname.replace(/^\//, "").replace(/[-/]/g, " ")} page`;
-  const message = `Hi Sabelo, I'm on ${page} and I have a question about a website.`;
+function whatsappLink(pathname: string, title: string) {
+  const page = title.replace(/\s*\|\s*Ntombii Tech\s*$/, "").trim();
+  const message = pathname === "/" || !page
+    ? "Hi Sabelo, I'm on your website and I have a question about a website."
+    : `Hi Sabelo, I'm on your "${page}" page and I have a question.`;
   return `https://wa.me/27812360230?text=${encodeURIComponent(message)}`;
 }
 
@@ -57,7 +59,7 @@ export function ChatBubble() {
   }
 
   if (!ready) return null;
-  const href = whatsappLink(pathname);
+  const href = whatsappLink(pathname, "");
 
   return <div className="chat-bubble" data-open={open ? "true" : "false"}>
     {open && <div className="chat-bubble-card" role="dialog" aria-label="Chat with Sabelo">
@@ -67,7 +69,7 @@ export function ChatBubble() {
         <div><strong>Sabelo, Ntombii Tech</strong><span>Usually replies within working hours</span></div>
       </div>
       <p>Hi there! 👋 Thinking about a website, or have a question about prices? Send me a WhatsApp and I&apos;ll help you get started.</p>
-      <a className="chat-bubble-action" href={href} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
+      <a className="chat-bubble-action" href={href} target="_blank" rel="noreferrer" onClick={event => { event.currentTarget.href = whatsappLink(pathname, document.title); }}>Chat on WhatsApp</a>
     </div>}
     <button type="button" className="chat-bubble-toggle" aria-label={open ? "Hide chat message" : "Chat with Sabelo on WhatsApp"} aria-expanded={open}
       onClick={() => open ? close() : setOpen(true)}>
