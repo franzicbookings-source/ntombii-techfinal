@@ -1,5 +1,11 @@
 export const testimonials = [
     {
+      name: "Nokwanda Cele",
+      context: "Moyandi Scents online store",
+      image: "/images/reviews/review-nokwanda-moyandi.webp",
+      quote: "Ntombii Tech's service is exceptional, they helped me build my online store. They are very professional and reliable.",
+    },
+    {
       name: "Thandeka Nkosi",
       context: "AI tools for business",
       image: "/images/reviews/thandeka-testimonial.webp",
