@@ -162,7 +162,7 @@ function Brief({ brief, open, test = false }: { brief: StoredBrief; open: boolea
           const answered = own.filter(step => step.kind === "uploads" ? brief.pictures.length > 0 : answerText(step, answers, brief.pictures.length) !== "");
           const skipped = own.filter(step => !answered.includes(step));
           return <section key={section.id} id={`${anchor}-${section.id}`} className="bx-section">
-            <h2><span>{String(index + 1).padStart(2, "0")}</span>{section.title}</h2>
+            <h2><span className="bx-num">{String(index + 1).padStart(2, "0")}</span>{section.title}</h2>
             <div className="bx-rows">{answered.map(step => <Row key={step.id} step={step} brief={brief} />)}</div>
             {skipped.length > 0 && <p className="bx-skipped">Skipped: {skipped.map(step => step.label).join(", ")}</p>}
           </section>;

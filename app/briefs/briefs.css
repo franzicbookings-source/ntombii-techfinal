@@ -52,8 +52,8 @@
 .bx-jump a:hover{background:var(--pale)}
 
 .bx-section{scroll-margin-top:64px;padding-top:20px}
-.bx-section h2{display:flex;align-items:baseline;gap:10px;font-size:18px;font-weight:500;letter-spacing:-.01em;margin:0 0 6px;color:var(--navy)}
-.bx-section h2 span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bx-section h2{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:500;letter-spacing:-.01em;margin:0 0 6px;color:var(--navy)}
+.bx-section h2 .bx-num{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .bx-rows{display:grid}
 .bx-row{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr);gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
 .bx-row-wide{grid-template-columns:1fr}
