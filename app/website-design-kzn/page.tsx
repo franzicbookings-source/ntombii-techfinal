@@ -1,5 +1,6 @@
 import { awardArticlePath } from "@/components/web-design-award";
-import { packagePriceSummary } from "@/components/website-packages";
+import { packagePriceSummary, packageSetupNote, packageSupport } from "@/components/website-packages";
+import { LocationFaq } from "@/components/location-faq";
 import { ContentIllustration } from "@/components/content-illustration";
 import { pageMetadata } from "@/components/site-seo";
 import Link from "next/link";
@@ -14,6 +15,17 @@ export const metadata = pageMetadata({
 });
 
 const quote = "https://wa.me/27812360230?text=" + encodeURIComponent("Hi Ntombii Tech, I'd like a quote for a website for my business in KZN.");
+
+const questions = [
+  { question: "How much does a website cost in Newcastle?", answer: `${packagePriceSummary} ${packageSetupNote} Domain and hosting costs are confirmed in your quote.` },
+  { question: "Can we meet in person in Newcastle?", answer: "Yes. We are based in Newcastle and meet clients by appointment. Send us a WhatsApp message with your area and what you need, and we will arrange a time. You can also do the whole project over WhatsApp and online calls." },
+  { question: "Do you build websites for businesses in Madadeni, Osizweni, Dundee or Vryheid?", answer: "Yes. We work with businesses in Madadeni, Osizweni, Dundee, Utrecht, eMadlangeni, Vryheid, Nqutu and the rest of KwaZulu-Natal. Businesses further away, such as in Durban or Pietermaritzburg, can follow the whole process online." },
+  { question: "How long does a website take to build?", answer: "It depends on the number of pages, the features and how quickly the content is ready. We agree on the timeline with you in the quote, before any work starts, so you know when to expect each stage." },
+  { question: "Do I need to have the words and photos ready?", answer: "Bring what you have. We help organise it and point out what is missing. Your own photos of your business, products and team work best. Extra writing, photography or paid images are agreed in the quote." },
+  { question: "Will my website show up on Google?", answer: "Every package includes a basic search engine optimisation (SEO) setup, so Google can find and understand your pages. We can also help you set up your Google Business Profile so you appear on Google Maps in Newcastle. No company can guarantee a particular ranking." },
+  { question: "Can customers order from my website?", answer: "Yes. Shopify e-commerce websites take online payments, with products, sizes and stock you can manage yourself. If you prefer, customers can choose products on your site and send the order to you on WhatsApp." },
+  { question: "What happens after the website is live?", answer: `${packageSupport} After that we can quote for updates, new pages, maintenance or local SEO as your business grows.` },
+] as const;
 
 export default function KznWebsiteDesignPage() {
   return <InnerPage>
@@ -33,6 +45,8 @@ export default function KznWebsiteDesignPage() {
 
     <section className="depth-section wrap"><div className="depth-intro"><h2>Websites we’ve built in Newcastle.</h2></div><div className="depth-prose"><p>La Raza, a new restaurant and cocktail lounge in Newcastle, started with a launch page where guests sign up for news and specials and job seekers apply with their CV. Online ordering comes in phase two.</p><p>Keep Newcastle Alive With Possibilities supports families and creates local work in Newcastle. Its website shows residents how to ask for help and lets supporters volunteer or contribute.</p><div className="website-context-links"><Link href="/work/la-raza">La Raza restaurant launch page <span aria-hidden="true">↗</span></Link><Link href="/work/keep-newcastle-alive">Keep Newcastle Alive website <span aria-hidden="true">↗</span></Link><Link href="/articles/website-design-newcastle-business-guide">What a Newcastle business website needs <span aria-hidden="true">↗</span></Link></div></div></section>
 
+    <section className="kzn-coverage wrap"><div><h2>Websites for Newcastle businesses.</h2></div><div><p>Most Newcastle customers find a business on their phone, through Google, Facebook or a WhatsApp link a friend shares. A good website gives them your services, prices, photos and location in one place, with a button to message you.</p><p>We build websites for restaurants and venues that want bookings and specials sign-ups, salons and beauty businesses that want to show their prices, contractors and security companies that want quote requests, and clothing brands that want to sell online.</p><p>We cover Newcastle, Madadeni, Osizweni, Dundee, Utrecht, eMadlangeni, Vryheid and Nqutu. Tell us your area when you enquire.</p></div></section>
+
     <section className="depth-points wrap" aria-label="Website project steps">
       <article><ContentIllustration kind="chat" /><h3>Tell us what you need</h3><p>Share what your business does, your location and what the website should help people do.</p></article>
       <article><ContentIllustration kind="review" /><h3>Agree on a quote</h3><p>We plan the pages and features together. {packagePriceSummary} The final price depends on the scope.</p></article>
@@ -40,6 +54,8 @@ export default function KznWebsiteDesignPage() {
     </section>
 
     <section className="depth-section wrap"><div className="depth-intro"><h2>See the work for yourself.</h2></div><div className="depth-prose"><p>The Legend Black Jesus store lets shoppers browse clothing and order on WhatsApp. Snesenzo Security Group’s website explains its services and helps visitors request a quote. Explore the projects below.</p><div className="website-context-links"><Link href="/work">Explore our website projects <span aria-hidden="true">↗</span></Link><Link href="/work/snesenzo-security">Security company website <span aria-hidden="true">↗</span></Link><Link href="/website-design-pretoria">Website design in Pretoria and Centurion <span aria-hidden="true">↗</span></Link><Link href="/pricing">View website packages <span aria-hidden="true">↗</span></Link><Link href={`${awardArticlePath}#phone-check`}>Check your own website on a phone</Link></div></div></section>
+
+    <LocationFaq heading="Questions Newcastle businesses ask." path="/website-design-kzn" questions={questions} />
 
     <section className="kzn-final"><div className="wrap"><h2>Tell us about your business.</h2><p>Send us your town, what you do and the kind of website you have in mind. We’ll discuss the pages and quote with you.</p><a className="button button-white" href={quote} target="_blank" rel="noreferrer">Request a website quote <span aria-hidden="true">↗</span></a></div></section>
   </InnerPage>;
