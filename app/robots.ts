@@ -5,6 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: ["/briefs"],
     },
     sitemap: "https://ntombii.tech/sitemap.xml",
   };

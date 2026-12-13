@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { activeSteps, answerText, cleanLinks, type Flow } from "@/components/brief/engine";
 import { flows } from "@/components/brief/flows";
 import {
-  adminReady, isSignedIn, listBriefs, passwordMatches, signIn, signOut, storageReady, type StoredBrief,
+  adminReady, briefsOpen, isSignedIn, listBriefs, passwordMatches, signIn, signOut, storageReady, type StoredBrief,
 } from "@/components/brief/server";
 import "./briefs.css";
 
@@ -40,14 +40,14 @@ function waLink(phone: string) {
 export default async function Page({ searchParams }: { searchParams: Promise<{ wrong?: string }> }) {
   const { wrong } = await searchParams;
 
-  if (!adminReady()) {
+  if (!briefsOpen && !adminReady()) {
     return <main className="briefs briefs-gate"><div className="briefs-card">
       <h1>Client briefs</h1>
       <p>This page isn’t open yet.</p>
     </div></main>;
   }
 
-  if (!(await isSignedIn())) {
+  if (!briefsOpen && !(await isSignedIn())) {
     return <main className="briefs briefs-gate">
       <form className="briefs-card" action={login}>
         <img src="/brand/ntombii-logo-dark.svg" alt="Ntombii Tech" width="1200" height="200" className="briefs-logo" />
@@ -63,7 +63,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ w
   return <main className="briefs">
     <header className="briefs-top">
       <img src="/brand/ntombii-logo-dark.svg" alt="Ntombii Tech" width="1200" height="200" className="briefs-logo" />
-      <form action={logout}><button type="submit" className="briefs-link">Sign out</button></form>
+      {!briefsOpen && <form action={logout}><button type="submit" className="briefs-link">Sign out</button></form>}
     </header>
     <h1>Client briefs <span>{briefs.length}</span></h1>
     {!storageReady() && <p className="briefs-warning">Saving isn’t switched on yet, so new briefs only arrive on WhatsApp. Connect a Blob store to this project in Vercel to keep them here.</p>}

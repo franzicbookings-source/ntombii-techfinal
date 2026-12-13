@@ -1,11 +1,11 @@
-import { isSignedIn, readPicture } from "@/components/brief/server";
+import { canView, readPicture } from "@/components/brief/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-/** Streams a client's uploaded picture to the signed-in owner only. */
+/** Streams a client's uploaded picture to whoever may see the briefs. */
 export async function GET(request: Request) {
-  if (!(await isSignedIn())) return new Response("Not found", { status: 404 });
+  if (!(await canView())) return new Response("Not found", { status: 404 });
   const pathname = new URL(request.url).searchParams.get("p") ?? "";
   const result = await readPicture(pathname);
   if (!result) return new Response("Not found", { status: 404 });

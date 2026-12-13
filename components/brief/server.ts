@@ -20,6 +20,10 @@ export const sessionCookie = "ntombii_briefs";
 export const storageReady = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 export const adminReady = () => (process.env.ADMIN_PASSWORD ?? "").length >= 8;
 
+// Temporary, on Sabelo's request (13 Dec 2026): /briefs opens without a password while Mkhosomuhle answers.
+// Set back to false to bring the password back.
+export const briefsOpen: boolean = true;
+
 /** JPEG, PNG or WebP, judged by the file's first bytes rather than its name. */
 function imageType(bytes: Uint8Array) {
   if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return { type: "image/jpeg", ext: "jpg" };
@@ -114,6 +118,11 @@ export async function isSignedIn() {
   if (!adminReady()) return false;
   const value = (await cookies()).get(sessionCookie)?.value ?? "";
   return value.length > 0 && timingSafeEqual(digest(value), digest(sessionValue()));
+}
+
+/** Whether this visitor may see the briefs and their pictures. */
+export async function canView() {
+  return briefsOpen || isSignedIn();
 }
 
 export async function signIn() {
