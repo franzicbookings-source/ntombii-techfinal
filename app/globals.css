@@ -945,3 +945,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .area-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
 .area-grid li{padding:11px 18px;border:1px solid #d2dde4;border-radius:99px;background:#f6f8fa;color:#2f4756;font-size:15px;line-height:1.3}
 @media(max-width:760px){.area-grid{display:block;padding-block:60px 40px}.area-grid h2{font-size:34px}.area-grid>div>p{font-size:16px;margin-bottom:26px}.area-grid li{font-size:14px;padding:9px 15px}}
+/* Proof row under location page heroes */
+.location-proof{list-style:none;margin:34px 0 0;padding:22px 0 0;display:flex;flex-wrap:wrap;gap:16px 40px;border-top:1px solid #ffffff1f;max-width:540px}
+.location-proof li{display:flex;flex-direction:column;gap:2px}
+.location-proof strong{font-size:30px;font-weight:400;letter-spacing:-.05em;line-height:1.1;color:#fff}
+.location-proof a{font-size:13px;color:#b9cad6;text-decoration:underline;text-decoration-color:#ffffff33;text-underline-offset:4px}
+.location-proof a:hover{color:#fff}
+@media(max-width:760px){.location-proof{gap:14px 26px;margin-top:28px}.location-proof strong{font-size:25px}}

@@ -1,3 +1,4 @@
+import { LocationProof } from "@/components/location-proof";
 import { awardArticlePath } from "@/components/web-design-award";
 import { packagePriceSummary, packageSetupNote, packageSupport } from "@/components/website-packages";
 import { LocationFaq } from "@/components/location-faq";
@@ -35,6 +36,7 @@ export default function KznWebsiteDesignPage() {
         <h1>Website design in Newcastle, KZN, and across KwaZulu-Natal.</h1>
         <p className="detail-intro">Ntombii Tech is a website design studio based in Newcastle. We build business and e-commerce websites for Newcastle, Osizweni, Madadeni and the rest of KZN. Show your services or products, and let customers enquire or order from their phones.</p>
         <a className="button button-white" href={quote} target="_blank" rel="noreferrer">Ask for a website quote <span aria-hidden="true">↗</span></a>
+        <LocationProof />
       </div>
       <ProjectMotion project={projectById("snesenzo-security")} />
     </div></section>

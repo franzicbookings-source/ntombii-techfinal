@@ -1,3 +1,4 @@
+import { LocationProof } from "@/components/location-proof";
 import { awardArticlePath } from "@/components/web-design-award";
 import { businessPackage, packagePriceSummary, packageSetupNote, packageSupport, shopifyPackage } from "@/components/website-packages";
 import { LocationFaq } from "@/components/location-faq";
@@ -51,6 +52,7 @@ export default function PretoriaWebsiteDesignPage() {
         <h1>Website design in Pretoria and Centurion.</h1>
         <p className="detail-intro">We build business and e-commerce websites for Pretoria and Centurion. Show your services, share your work and let customers request a quote or place an order from their phones.</p>
         <a className="button button-white" href={quote} target="_blank" rel="noreferrer">Discuss your website <span aria-hidden="true">↗</span></a>
+        <LocationProof />
       </div>
       <ProjectMotion project={projectById("legend-black-jesus")} />
     </div></section>
