@@ -330,6 +330,7 @@ export function ProjectBrief({ flowId = "general" }: { flowId?: string }) {
             <p className="brief-chapter-count">Part {sectionIndex + 1} of {parts.length}</p>
             <h1 tabIndex={-1} ref={headingRef}>{section.title}</h1>
             <p>{section.blurb} {countFor(section.id) === 1 ? "One question." : `${countFor(section.id)} questions.`}</p>
+            {flow.board && sectionIndex > 0 && <div className="brief-chapter-preview"><p>Your store so far</p><StorePreview flow={flow} answers={answers} compact /></div>}
             <ol className="brief-map brief-map-progress" aria-label="Your progress">
               {parts.map((item, position) => {
                 const state = position < sectionIndex ? "done" : position === sectionIndex ? "current" : "next";
@@ -340,7 +341,6 @@ export function ProjectBrief({ flowId = "general" }: { flowId?: string }) {
               })}
             </ol>
             {cheer && <p className="brief-cheer">{cheer} {name ? `Keep going, ${name}.` : "Keep going."}</p>}
-            {flow.board && sectionIndex > 0 && <div className="brief-chapter-preview"><p>Your store so far</p><StorePreview flow={flow} answers={answers} compact /></div>}
           </div>
           <div className="brief-actions">
             <button type="button" className="brief-back" onClick={back} aria-label="Previous question"><Arrow back /></button>
@@ -352,13 +352,13 @@ export function ProjectBrief({ flowId = "general" }: { flowId?: string }) {
           <div className="brief-step" data-direction={direction}>
             <h1 id={`q-${step.id}`} tabIndex={-1} ref={headingRef}>{questionText(step, answers)}</h1>
             {step.aside && <p className="brief-aside">{step.aside}</p>}
+            {step.preview && flow.board && <div className="brief-inline-preview" aria-live="polite"><StorePreview flow={flow} answers={answers} strip /></div>}
             {step.media && <Screen media={step.media} />}
             {step.note && <p className="brief-note">{step.note}</p>}
             {step.link && <a className="brief-ref-link" href={step.link.href} target="_blank" rel="noreferrer">{step.link.label} <span aria-hidden="true">↗</span></a>}
             <QuestionField step={step} answers={answers} update={update} choose={choose}
               pictures={pictures} addPictures={addPictures} removePicture={removePicture} brand={flow.id === "general" ? String(answers.business ?? "").trim() || "Your brand" : flow.intro.logo?.alt ?? "Your brand"} />
             <PickCheer step={step} answers={answers} />
-            {step.preview && flow.board && <div className="brief-inline-preview"><StorePreview flow={flow} answers={answers} compact /></div>}
             {error && <p className="brief-error" role="alert">{error}</p>}
           </div>
           <div className="brief-actions">

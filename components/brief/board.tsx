@@ -29,7 +29,7 @@ export function boardLook(flow: Flow, answers: Answers) {
   };
 }
 
-export function StorePreview({ flow, answers, compact = false }: { flow: Flow; answers: Answers; compact?: boolean }) {
+export function StorePreview({ flow, answers, compact = false, strip = false }: { flow: Flow; answers: Answers; compact?: boolean; strip?: boolean }) {
   const board = flow.board;
   if (!board) return null;
   const look = boardLook(flow, answers);
@@ -41,14 +41,14 @@ export function StorePreview({ flow, answers, compact = false }: { flow: Flow; a
     "--store-paper": look.paper, "--store-soft": look.soft, "--store-accent": look.accent, "--store-ink": look.ink,
     "--store-font": look.font, "--store-weight": look.weight, "--store-case": look.upper ? "uppercase" : "none", "--store-style": look.italic ? "italic" : "normal",
   } as CSSProperties;
-  return <figure className={`store-preview${compact ? " store-preview-compact" : ""}`} style={style} aria-label={`A live sketch of the ${board.brand} store with your colours and lettering`}>
+  return <figure className={`store-preview${compact ? " store-preview-compact" : ""}${strip ? " store-preview-strip" : ""}`} style={style} aria-label={`A live sketch of the ${board.brand} store with your colours and lettering`}>
     <div className="store-preview-bar">{board.topBar}</div>
     <div className="store-preview-head"><span className="store-preview-menu" aria-hidden="true" /><b>{board.brand}</b><span className="store-preview-bag" aria-hidden="true" /></div>
     <div className="store-preview-hero"><span>{headline}</span><i>Shop new in</i></div>
     <div className="store-preview-cats">{categories.map(item => <span key={item}>{item}</span>)}</div>
-    <div className="store-preview-grid">
+    {!strip && <div className="store-preview-grid">
       {board.products.slice(0, compact ? 2 : 4).map(product => <div key={product.name}><span className="store-preview-photo" /><small>{product.name}</small><small>{product.price}</small></div>)}
-    </div>
+    </div>}
   </figure>;
 }
 
