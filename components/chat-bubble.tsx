@@ -60,7 +60,7 @@ export function ChatBubble() {
   }
 
   // The project questions fill the screen and have their own WhatsApp step.
-  if (!ready || pathname.startsWith("/start")) return null;
+  if (!ready || pathname.startsWith("/start") || pathname.startsWith("/briefs")) return null;
   const href = whatsappLink(pathname, "");
 
   return <div className="chat-bubble" data-open={open ? "true" : "false"}>
