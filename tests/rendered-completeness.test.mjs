@@ -16,14 +16,15 @@ test("missing pages keep a 404 response and offer branded recovery links", async
   assert.match(html, /Explore our work/);
 });
 
-test("all eleven reviews have a crawlable reading page without duplicated marquee copies", async () => {
+test("all twelve reviews have a crawlable reading page without duplicated marquee copies", async () => {
   const { response, html } = await render("/reviews");
   assert.equal(response.status, 200);
-  assert.equal((html.match(/class="review-card"/g) ?? []).length, 11);
+  assert.equal((html.match(/class="review-card"/g) ?? []).length, 12);
   assert.match(html, /Thandeka Nkosi/);
   assert.match(html, /Anele Mbatha/);
   assert.match(html, /Nokwanda Cele/);
   assert.match(html, /Snenhlahla Precious/);
+  assert.match(html, /Bluu Page/);
   assert.match(html, /rel="canonical" href="https:\/\/ntombii.tech\/reviews"/);
 });
 
