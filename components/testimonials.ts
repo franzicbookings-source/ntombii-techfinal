@@ -12,6 +12,7 @@ export const testimonials: Testimonial[] = [
       name: "Snenhlahla Precious",
       context: "CIPC company registration",
       image: "/images/reviews/review-snenhlahla.webp",
+      google: "https://goo.gl/maps/LfwNE36quenv7M6BA",
       quote: "Ntombii Tech Company made getting my CIPC registration sorted so easy. I honestly didn't want to deal with the official government admin and paperwork myself, so I let them handle it. They got the company registered and onto the CIPC database way faster than I expected. The team kept me in the loop the whole time and didn't complicate things. Highly recommend them if you want your business registered without the usual headache!",
     },
     {
