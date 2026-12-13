@@ -43,3 +43,15 @@ test("the homepage includes its hero and quote form in main and links to privacy
   assert.match(privacy, /Analytics only starts after you choose/);
   assert.match(privacy, /Advertising tracking is disabled/);
 });
+
+test("the project questions page renders, stays out of search and out of the sitemap", async () => {
+  const { response, html } = await render("/start");
+  assert.equal(response.status, 200);
+  assert.match(html, /Let’s plan your website/);
+  assert.match(html, /<meta name="robots" content="noindex, follow"/);
+  assert.match(html, /rel="canonical" href="https:\/\/ntombii.tech\/start"/);
+  const { html: sitemap } = await render("/sitemap.xml");
+  assert.doesNotMatch(sitemap, /ntombii.tech\/start</);
+  const { html: contact } = await render("/contact");
+  assert.match(contact, /href="\/start"/);
+});

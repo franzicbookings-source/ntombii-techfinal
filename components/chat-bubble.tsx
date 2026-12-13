@@ -59,7 +59,8 @@ export function ChatBubble() {
     try { window.sessionStorage.setItem(dismissedKey, "1"); } catch { /* storage blocked */ }
   }
 
-  if (!ready) return null;
+  // The project questions fill the screen and have their own WhatsApp step.
+  if (!ready || pathname.startsWith("/start")) return null;
   const href = whatsappLink(pathname, "");
 
   return <div className="chat-bubble" data-open={open ? "true" : "false"}>

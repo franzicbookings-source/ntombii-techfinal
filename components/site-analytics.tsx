@@ -17,7 +17,7 @@ export function SiteAnalytics() {
     const click = (event: MouseEvent) => {
       if (event.defaultPrevented || !(event.target instanceof Element)) return;
       const anchor = event.target.closest<HTMLAnchorElement>("a[href]");
-      if (!anchor || anchor.closest(".quote-form, .regional-enquiry-form")) return;
+      if (!anchor || anchor.closest(".quote-form, .regional-enquiry-form, .project-brief")) return;
       let url: URL;
       try { url = new URL(anchor.href); } catch { return; }
       if (url.hostname !== "wa.me" || url.pathname !== "/27812360230") return;

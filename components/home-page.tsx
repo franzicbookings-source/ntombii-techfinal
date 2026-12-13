@@ -121,7 +121,7 @@ export function HomePage() {
           <p className="hero-description">{studioIntroduction}</p>
           <div className="hero-actions">
             <a className="button button-white" href={wa()} target="_blank" rel="noreferrer">Discuss your website <Arrow diagonal /></a>
-            <a className="button button-glass" href="/work">See our work <Arrow /></a>
+            <a className="button button-glass" href="/start">Plan your website <Arrow /></a>
           </div>
           <div className="hero-badges" role="group" aria-label="Design badges">
             <span className="hero-badge-plaque">

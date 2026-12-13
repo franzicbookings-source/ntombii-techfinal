@@ -8,7 +8,7 @@ declare global {
     [key: `ga-disable-${string}`]: boolean | undefined;
   }
 }
-type HandoffForm = "website_quote" | "kzn_print";
+type HandoffForm = "website_quote" | "kzn_print" | "project_brief";
 let initialized = false;
 let active = false;
 let sessionOptOut = false;
