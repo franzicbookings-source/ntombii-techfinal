@@ -43,7 +43,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ w
   if (!adminReady()) {
     return <main className="briefs briefs-gate"><div className="briefs-card">
       <h1>Client briefs</h1>
-      <p>This page needs its own password before it opens. Add one called ADMIN_PASSWORD (at least 8 characters) in Vercel, under Settings, Environment Variables, then redeploy.</p>
+      <p>This page isn’t open yet.</p>
     </div></main>;
   }
 
