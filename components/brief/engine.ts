@@ -9,6 +9,10 @@ export type Option = {
   swatch?: string[];
   /** A font stack used to draw a sample word, for lettering questions. */
   sample?: { font: string; weight?: number; upper?: boolean; italic?: boolean };
+  /** A small drawn picture of the idea (see components/brief/art.tsx). */
+  art?: string;
+  /** A short fun reply shown once this option is picked. */
+  cheer?: string;
 };
 export type Answers = Record<string, string | string[]>;
 export type Section = { id: string; title: string; blurb: string; icon: IllustrationKind };
@@ -23,15 +27,26 @@ type Base = {
   /** Only ask this step when the earlier answers call for it. */
   when?: (answers: Answers) => boolean;
   note?: string;
+  /** A picture shown above the options, such as a screen from the proposal. Tap to see it full size. */
+  media?: Media;
+  /** A link to open in a new tab, such as a reference store. */
+  link?: { href: string; label: string };
+  /** Show the live mini store under this question. */
+  preview?: boolean;
+  /** A short line under the question in a different voice, often a joke. */
+  aside?: string;
 };
 
+export type Media = { src: string; alt: string; width: number; height: number; frame: "phone" | "wide" | "logo"; caption?: string };
+
 /** A small text field under the options, kept under `${id}_extra`. */
-export type Extra = { label: string; placeholder: string; showWhen?: (answers: Answers) => boolean };
+export type Extra = { label: string; placeholder: string; showWhen?: (answers: Answers) => boolean; required?: boolean; long?: boolean };
 
 export type Step =
   | (Base & { kind: "text"; placeholder: string; inputMode?: "text" | "url"; autoComplete?: string; skipLabel?: string })
   | (Base & { kind: "longtext"; placeholder: string })
-  | (Base & { kind: "single"; options: Option[]; extra?: Extra })
+  | (Base & { kind: "single"; options: Option[]; extra?: Extra; layout?: "versus" | "react" })
+  | (Base & { kind: "scale"; stops: Option[] })
   | (Base & { kind: "multi"; options: Option[]; max?: number; exclusive?: string; extra?: Extra })
   | (Base & { kind: "links"; max: number; placeholder: string })
   | (Base & { kind: "uploads"; max: number })
@@ -48,10 +63,33 @@ export type Flow = {
   /** First line of the WhatsApp message. */
   messageIntro: (answers: Answers) => string;
   sheetTitle: (answers: Answers) => string;
+  /** Turns on the mood board and live store preview. */
+  board?: Board;
   sheetNote?: string;
   reviewNote: string;
   consent: string;
   sent: { title: string; lead: string };
+};
+
+/** What the mood board and mini store read from the answers. */
+export type Board = {
+  title: string;
+  brand: string;
+  /** Answer ids that feed the mini store. */
+  colours: string;
+  lettering: string;
+  headline?: { id: string; fallback: string };
+  categories?: string;
+  words?: string;
+  /** Multi-choice steps whose picks show as chips on the board. */
+  chips?: string[];
+  /** Steps whose loved answers pin their picture on the board. */
+  loves: string[];
+  love: string;
+  products: { name: string; price: string }[];
+  topBar: string;
+  fallbackSwatch: string[];
+  fallbackFont: string;
 };
 
 export const limits = { uploads: 6, uploadBytes: 1_500_000, totalBytes: 4_000_000, links: 5, payloadBytes: 60_000 };
@@ -98,8 +136,10 @@ export function isAnswered(step: Step, answers: Answers, uploads = 0) {
   if (step.kind === "uploads") return uploads > 0;
   if (step.kind === "links") return cleanLinks(answers[step.id]).length > 0;
   const raw = answers[step.id];
-  if (step.kind === "multi") return Array.isArray(raw) && raw.length > 0;
-  return String(raw ?? "").trim().length > 0;
+  const main = step.kind === "multi" ? Array.isArray(raw) && raw.length > 0 : String(raw ?? "").trim().length > 0;
+  if (main && (step.kind === "single" || step.kind === "multi") && step.extra?.required && (!step.extra.showWhen || step.extra.showWhen(answers))
+    && !String(answers[`${step.id}_extra`] ?? "").trim()) return false;
+  return main;
 }
 
 export function phoneLooksValid(phone: string) {
@@ -109,7 +149,7 @@ export function phoneLooksValid(phone: string) {
 
 /** Rough minutes left: taps are quick, typing takes longer. */
 export function minutesLeft(steps: Step[]) {
-  const seconds = steps.reduce((total, step) => total + (step.kind === "single" || step.kind === "multi" ? 9 : step.kind === "uploads" ? 30 : 22), 0);
+  const seconds = steps.reduce((total, step) => total + (step.kind === "single" || step.kind === "multi" || step.kind === "scale" ? 9 : step.kind === "uploads" ? 30 : 22), 0);
   return Math.max(1, Math.round(seconds / 60));
 }
 

@@ -1,14 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type CSSProperties, type FormEvent } from "react";
 import { trackQuoteHandoff } from "./analytics";
 import { ContentIllustration } from "./content-illustration";
 import {
   activeSteps, answerText, briefMessage, firstName, isAnswered, limits, minutesLeft, phoneLooksValid, questionText,
-  type Answers, type Flow, type Step,
+  type Answers, type Flow, type Media, type Step,
 } from "./brief/engine";
 import { flows } from "./brief/flows";
+import { Art } from "./brief/art";
+import { MoodBoard, StorePreview, boardPins } from "./brief/board";
 import { generalFlow } from "./brief/flows/general";
 import "./project-brief.css";
 
@@ -71,8 +73,8 @@ export function ProjectBrief({ flowId = "general" }: { flowId?: string }) {
   const [sending, setSending] = useState(false);
   const [stored, setStored] = useState(false);
   const [trap, setTrap] = useState("");
+  const [boardOpen, setBoardOpen] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const advanceTimer = useRef<number | undefined>(undefined);
 
   const list = useMemo(() => activeSteps(flow, answers), [flow, answers]);
   const step: Step | undefined = list[Math.min(index, list.length - 1)];
@@ -98,7 +100,6 @@ export function ProjectBrief({ flowId = "general" }: { flowId?: string }) {
     if (phase !== "question" && phase !== "review" && phase !== "chapter") return;
     try { window.localStorage.setItem(flow.storageKey, JSON.stringify({ answers, index, phase: phase === "chapter" ? "question" : phase })); } catch { /* storage blocked */ }
   }, [flow.storageKey, answers, index, phase]);
-  useEffect(() => () => window.clearTimeout(advanceTimer.current), []);
   useEffect(() => () => pictures.forEach(picture => URL.revokeObjectURL(picture.url)), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Move focus to the new screen so keyboards and screen readers follow along.
@@ -136,11 +137,12 @@ export function ProjectBrief({ flowId = "general" }: { flowId?: string }) {
   }
 
   function next(from = answers) {
-    window.clearTimeout(advanceTimer.current);
     const current = activeSteps(flow, from);
     const here = current[Math.min(index, current.length - 1)];
     if (here && !here.optional && !isAnswered(here, from, pictures.length)) {
-      setError(here.kind === "contact" ? "Add a number I can WhatsApp or call." : here.kind === "text" || here.kind === "longtext" ? "Type an answer to carry on." : "Choose an option to carry on.");
+      const extraMissing = (here.kind === "single" || here.kind === "multi") && here.extra?.required && String(from[here.id] ?? "").length > 0;
+      setError(here.kind === "contact" ? "Add a number I can WhatsApp or call." : here.kind === "text" || here.kind === "longtext" || extraMissing ? "Type an answer to carry on."
+        : here.kind === "scale" ? "Slide or tap to choose." : "Choose an option to carry on.");
       return;
     }
     if (here?.kind === "contact") {
@@ -153,7 +155,6 @@ export function ProjectBrief({ flowId = "general" }: { flowId?: string }) {
   }
 
   function back() {
-    window.clearTimeout(advanceTimer.current);
     setError(""); setDirection("back");
     if (phase === "review") { setIndex(list.length - 1); setPhase("question"); return; }
     if (index === 0) { setSaved({ answers, index: 0, phase: "question" }); setPhase("intro"); return; }
@@ -172,16 +173,8 @@ export function ProjectBrief({ flowId = "general" }: { flowId?: string }) {
 
   function choose(option: string) {
     if (!step) return;
-    if (step.kind === "single") {
-      const nextAnswers = { ...answers, [step.id]: option };
-      setAnswers(nextAnswers); setError("");
-      // Without a follow-up field to fill, a choice moves straight on, like turning a page.
-      if (!step.extra || (step.extra.showWhen && !step.extra.showWhen(nextAnswers))) {
-        window.clearTimeout(advanceTimer.current);
-        advanceTimer.current = window.setTimeout(() => next(nextAnswers), 340);
-      }
-      return;
-    }
+    // A pick only highlights. She moves on herself with Continue, so nothing jumps away mid-thought.
+    if (step.kind === "single" || step.kind === "scale") { update(step.id, option); return; }
     if (step.kind === "multi") {
       const current = Array.isArray(answers[step.id]) ? answers[step.id] as string[] : [];
       let chosen: string[];
@@ -268,6 +261,7 @@ export function ProjectBrief({ flowId = "general" }: { flowId?: string }) {
   }
 
   const filled = list.filter(item => answerText(item, answers, pictures.length));
+  const pins = flow.board ? boardPins(flow, list, answers).length : 0;
   const name = firstName(answers);
   const showTop = phase !== "intro" && phase !== "sent";
   const countFor = (id: string) => list.filter(item => item.section === id).length;
@@ -294,6 +288,17 @@ export function ProjectBrief({ flowId = "general" }: { flowId?: string }) {
         {phase === "review" ? <span>All done</span> : <span>{section?.title}</span>}
         <span>{phase === "review" ? "Ready to send" : `${percent}% · about ${left} min left`}</span>
       </p>
+      {flow.board && phase !== "review" && <button type="button" className="brief-board-pill" onClick={() => setBoardOpen(true)} aria-haspopup="dialog">
+        <span aria-hidden="true">✦</span> {flow.board.title} <b key={pins} aria-label={`${pins} pinned`}>{pins}</b>
+      </button>}
+    </div>}
+
+    {boardOpen && flow.board && <div className="brief-board-overlay" role="dialog" aria-modal="true" aria-label={flow.board.title} onClick={event => { if (event.target === event.currentTarget) setBoardOpen(false); }}
+      onKeyDown={event => { if (event.key === "Escape") setBoardOpen(false); }}>
+      <div className="brief-board-panel">
+        <button type="button" className="brief-board-close" onClick={() => setBoardOpen(false)} aria-label="Close the board" autoFocus>×</button>
+        <MoodBoard flow={flow} steps={list} answers={answers} />
+      </div>
     </div>}
 
     <main id="main" className="brief-stage">
@@ -320,6 +325,7 @@ export function ProjectBrief({ flowId = "general" }: { flowId?: string }) {
 
         {phase === "chapter" && section && <section className="brief-screen brief-chapter">
           <div className="brief-step" data-direction={direction}>
+            {direction === "forward" && sectionIndex > 0 && <span className="brief-confetti" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ "--i": i } as CSSProperties} />)}</span>}
             <ContentIllustration kind={section.icon} className="brief-chapter-icon" />
             <p className="brief-chapter-count">Part {sectionIndex + 1} of {parts.length}</p>
             <h1 tabIndex={-1} ref={headingRef}>{section.title}</h1>
@@ -334,6 +340,7 @@ export function ProjectBrief({ flowId = "general" }: { flowId?: string }) {
               })}
             </ol>
             {cheer && <p className="brief-cheer">{cheer} {name ? `Keep going, ${name}.` : "Keep going."}</p>}
+            {flow.board && sectionIndex > 0 && <div className="brief-chapter-preview"><p>Your store so far</p><StorePreview flow={flow} answers={answers} compact /></div>}
           </div>
           <div className="brief-actions">
             <button type="button" className="brief-back" onClick={back} aria-label="Previous question"><Arrow back /></button>
@@ -344,9 +351,14 @@ export function ProjectBrief({ flowId = "general" }: { flowId?: string }) {
         {phase === "question" && step && <form key={step.id} className="brief-screen" onSubmit={submit} noValidate>
           <div className="brief-step" data-direction={direction}>
             <h1 id={`q-${step.id}`} tabIndex={-1} ref={headingRef}>{questionText(step, answers)}</h1>
+            {step.aside && <p className="brief-aside">{step.aside}</p>}
+            {step.media && <Screen media={step.media} />}
             {step.note && <p className="brief-note">{step.note}</p>}
+            {step.link && <a className="brief-ref-link" href={step.link.href} target="_blank" rel="noreferrer">{step.link.label} <span aria-hidden="true">↗</span></a>}
             <QuestionField step={step} answers={answers} update={update} choose={choose}
               pictures={pictures} addPictures={addPictures} removePicture={removePicture} brand={flow.id === "general" ? String(answers.business ?? "").trim() || "Your brand" : flow.intro.logo?.alt ?? "Your brand"} />
+            <PickCheer step={step} answers={answers} />
+            {step.preview && flow.board && <div className="brief-inline-preview"><StorePreview flow={flow} answers={answers} compact /></div>}
             {error && <p className="brief-error" role="alert">{error}</p>}
           </div>
           <div className="brief-actions">
@@ -407,7 +419,10 @@ export function ProjectBrief({ flowId = "general" }: { flowId?: string }) {
         </section>}
       </div>
 
-      {(phase === "question" || phase === "chapter") && <aside className="brief-sheet" aria-label="Your brief so far">
+      {(phase === "question" || phase === "chapter") && flow.board && <aside className="brief-sheet brief-sheet-board" aria-label={flow.board.title}>
+        <MoodBoard flow={flow} steps={list} answers={answers} />
+      </aside>}
+      {(phase === "question" || phase === "chapter") && !flow.board && <aside className="brief-sheet" aria-label="Your brief so far">
         <div className="brief-sheet-paper">
           {flow.intro.logo && <img className="brief-sheet-logo" src={flow.intro.logo.src} alt="" width={flow.intro.logo.width} height={flow.intro.logo.height} />}
           <h2>{flow.sheetTitle(answers)}</h2>
@@ -420,6 +435,32 @@ export function ProjectBrief({ flowId = "general" }: { flowId?: string }) {
       </aside>}
     </main>
   </div>;
+}
+
+/** A screen from the proposal. Tap it to see it full size. */
+function Screen({ media }: { media: Media }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  return <figure className={`brief-media brief-media-${media.frame}`}>
+    <button type="button" className="brief-media-open" onClick={() => dialog.current?.showModal()} aria-label={`See ${media.alt} full size`}>
+      <img src={media.src} alt={media.alt} width={media.width} height={media.height} loading="eager" decoding="async" />
+      {media.frame !== "logo" && <span className="brief-media-zoom" aria-hidden="true">Tap to look closer</span>}
+    </button>
+    {media.caption && <figcaption>{media.caption}</figcaption>}
+    <dialog ref={dialog} className="brief-lightbox" onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
+      <img src={media.src} alt={media.alt} />
+      <button type="button" onClick={() => dialog.current?.close()} autoFocus>Close</button>
+    </dialog>
+  </figure>;
+}
+
+/** A playful line that answers her pick, so it feels like someone is listening. */
+function PickCheer({ step, answers }: { step: Step; answers: Answers }) {
+  if (step.kind !== "single" && step.kind !== "multi" && step.kind !== "scale") return null;
+  const value = answers[step.id];
+  const options = step.kind === "scale" ? step.stops : step.options;
+  const last = Array.isArray(value) ? value[value.length - 1] : value;
+  const line = options.find(option => option.label === last)?.cheer;
+  return <p className="brief-pick-cheer" role="status" key={line ?? "none"}>{line ?? ""}</p>;
 }
 
 function QuestionField({ step, answers, update, choose, pictures, addPictures, removePicture, brand }: {
@@ -484,17 +525,37 @@ function QuestionField({ step, answers, update, choose, pictures, addPictures, r
       </ul>}
     </div>;
   }
+  if (step.kind === "scale") {
+    const current = step.stops.findIndex(stop => stop.label === answers[step.id]);
+    const position = current < 0 ? Math.floor(step.stops.length / 2) : current;
+    const stop = step.stops[position];
+    return <div className="brief-scale" data-untouched={current < 0 ? "true" : undefined} style={{ "--fill": `${(position / (step.stops.length - 1)) * 100}%` } as CSSProperties}>
+      <div className="brief-scale-face" aria-hidden="true">
+        {stop.art && <Art kind={stop.art} />}
+        <b>{current < 0 ? "Slide to choose" : stop.label}</b>
+        {current >= 0 && stop.detail && <small>{stop.detail}</small>}
+      </div>
+      <input type="range" className="brief-scale-input" min={0} max={step.stops.length - 1} step={1} value={position} aria-labelledby={labelledBy}
+        aria-valuetext={current < 0 ? "Not chosen yet" : stop.label} data-brief-autofocus onChange={event => choose(step.stops[Number(event.target.value)].label)} />
+      <div className="brief-scale-stops">
+        {step.stops.map((item, index) => <button type="button" key={item.label} aria-pressed={index === current} onClick={() => choose(item.label)}>{item.label}</button>)}
+      </div>
+    </div>;
+  }
   const value = answers[step.id];
   const isChosen = (label: string) => Array.isArray(value) ? value.includes(label) : value === label;
   const multi = step.kind === "multi";
   const showExtra = step.extra && (!step.extra.showWhen || step.extra.showWhen(answers));
   const visual = step.options.some(option => option.swatch || option.sample);
+  const drawn = step.options.some(option => option.art);
+  const layout = step.kind === "single" ? step.layout : undefined;
   return <>
-    <div className={`brief-options${step.options.length > 6 ? " brief-options-grid" : ""}${visual ? " brief-options-visual" : ""}`} role="group" aria-labelledby={labelledBy}>
-      {step.options.map(option => {
+    <div className={`brief-options${step.options.length > 6 && !drawn ? " brief-options-grid" : ""}${visual ? " brief-options-visual" : ""}${drawn ? " brief-options-drawn" : ""}${layout ? ` brief-options-${layout}` : ""}`} role="group" aria-labelledby={labelledBy}>
+      {step.options.map((option, index) => {
         const chosen = isChosen(option.label);
         return <button type="button" key={option.label} className="brief-option" aria-pressed={chosen} data-multi={multi ? "true" : undefined}
-          onClick={() => choose(option.label)}>
+          data-or={layout === "versus" && index > 0 ? "or" : undefined} onClick={() => choose(option.label)}>
+          {option.art && <Art kind={option.art} />}
           <span className="brief-option-text">
             {option.swatch && <span className="brief-swatch" aria-hidden="true">{option.swatch.map(colour => <i key={colour} style={{ background: colour }} />)}</span>}
             {option.sample && <span className="brief-sample" aria-hidden="true" style={{
@@ -507,9 +568,12 @@ function QuestionField({ step, answers, update, choose, pictures, addPictures, r
         </button>;
       })}
     </div>
-    {step.extra && showExtra && <label className="brief-field brief-extra">{step.extra.label}
-      <input className="brief-input brief-input-small" value={String(answers[`${step.id}_extra`] ?? "")} maxLength={160}
-        onChange={event => update(`${step.id}_extra`, event.target.value)} placeholder={step.extra.placeholder} enterKeyHint="next" />
+    {step.extra && showExtra && <label className="brief-field brief-extra">{step.extra.label}{!step.extra.required && <span> (optional)</span>}
+      {step.extra.long
+        ? <textarea className="brief-input brief-textarea brief-input-small" value={String(answers[`${step.id}_extra`] ?? "")} maxLength={600} rows={3}
+          onChange={event => update(`${step.id}_extra`, event.target.value)} placeholder={step.extra.placeholder} />
+        : <input className="brief-input brief-input-small" value={String(answers[`${step.id}_extra`] ?? "")} maxLength={160}
+          onChange={event => update(`${step.id}_extra`, event.target.value)} placeholder={step.extra.placeholder} enterKeyHint="next" />}
     </label>}
   </>;
 }

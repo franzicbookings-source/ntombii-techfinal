@@ -111,7 +111,7 @@ export const generalFlow: Flow = {
     {
       id: "timeline", label: "Timeline", section: "money", kind: "single", question: "When do you need it live?",
       options: [{ label: "As soon as possible" }, { label: "Within a month" }, { label: "In 1 to 3 months" }, { label: "No rush" }],
-      extra: { label: "A date it must be live by (if any)", placeholder: "Launch event on 20 February" },
+      extra: { label: "A date it must be live by", placeholder: "Launch event on 20 February" },
     },
     {
       id: "budget", label: "Budget", section: "money", kind: "single", question: "What budget do you have in mind?", note: depositNote,

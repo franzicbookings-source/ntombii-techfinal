@@ -59,7 +59,7 @@ test("the project questions page renders, stays out of search and out of the sit
 test("the Mkhosomuhle brief and the briefs dashboard stay private", async () => {
   const { response, html } = await render("/start/mkhosomuhle");
   assert.equal(response.status, 200);
-  assert.match(html, /Let’s shape the Mkhosomuhle store/);
+  assert.match(html, /Let’s design your store/);
   assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
   const { html: dashboard } = await render("/briefs");
   assert.match(dashboard, /<meta name="robots" content="noindex, nofollow"/);
