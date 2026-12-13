@@ -3,7 +3,8 @@ import { awardArticlePath } from "@/components/web-design-award";
 import { packagePriceSummary, packageSetupNote, packageSupport } from "@/components/website-packages";
 import { LocationFaq } from "@/components/location-faq";
 import { ContentIllustration } from "@/components/content-illustration";
-import { pageMetadata } from "@/components/site-seo";
+import { breadcrumbSchema, businessId, pageMetadata, siteUrl } from "@/components/site-seo";
+import { StructuredData } from "@/components/structured-data";
 import Link from "next/link";
 import { ProjectMotion } from "@/components/project-motion";
 import { projectById } from "@/components/portfolio-projects";
@@ -16,6 +17,17 @@ export const metadata = pageMetadata({
 });
 
 const quote = "https://wa.me/27812360230?text=" + encodeURIComponent("Hi Ntombii Tech, I'd like a quote for a website for my business in KZN.");
+
+const service = {
+  "@context": "https://schema.org", "@type": "Service",
+  "@id": `${siteUrl}/website-design-kzn#service`,
+  name: "Website design in Newcastle and KwaZulu-Natal",
+  url: `${siteUrl}/website-design-kzn`,
+  provider: { "@id": businessId },
+  serviceType: ["Business websites", "E-commerce websites", "Website redesigns", "Website maintenance", "Local SEO"],
+  description: "Website design and development from Newcastle for businesses in Newcastle, Madadeni, Osizweni and across KwaZulu-Natal, with meetings by appointment and remote planning, review and support.",
+  areaServed: ["Newcastle", "Madadeni", "Osizweni", "Dundee", "Utrecht", "eMadlangeni", "Vryheid", "Nqutu", "KwaZulu-Natal"].map(name => ({ "@type": "Place", name })),
+};
 
 const questions = [
   { question: "How much does a website cost in Newcastle?", answer: `${packagePriceSummary} ${packageSetupNote} Domain and hosting costs are confirmed in your quote.` },
@@ -30,6 +42,8 @@ const questions = [
 
 export default function KznWebsiteDesignPage() {
   return <InnerPage>
+    <StructuredData data={service} />
+    <StructuredData data={breadcrumbSchema("/website-design-kzn", [["Home", "/"], ["Web development", "/services/websites"], ["Website design in Newcastle, KZN", "/website-design-kzn"]])} />
     <section className="detail-hero"><div className="wrap detail-hero-grid">
       <div>
         <Link className="inner-back" href="/services/websites">← Website services</Link>

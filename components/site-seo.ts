@@ -104,3 +104,10 @@ export function serviceSchema(service: { slug: string; name: string; intro: stri
     areaServed: { "@type": "Country", name: "South Africa" },
   };
 }
+
+export function breadcrumbSchema(path: string, trail: readonly (readonly [string, string])[]) {
+  return {
+    "@context": "https://schema.org", "@type": "BreadcrumbList", "@id": `${siteUrl}${path}#breadcrumbs`,
+    itemListElement: trail.map(([name, href], index) => ({ "@type": "ListItem", position: index + 1, name, item: `${siteUrl}${href}` })),
+  };
+}

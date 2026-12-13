@@ -8,7 +8,7 @@ import { InnerPage } from "@/components/inner-pages";
 import { meetingInformation, pretoriaAreas } from "@/components/locations";
 import { ProjectMotion } from "@/components/project-motion";
 import { projectById } from "@/components/portfolio-projects";
-import { businessId, pageMetadata, siteUrl } from "@/components/site-seo";
+import { breadcrumbSchema, businessId, pageMetadata, siteUrl } from "@/components/site-seo";
 import { StructuredData } from "@/components/structured-data";
 
 export const metadata = pageMetadata({
@@ -46,6 +46,7 @@ const questions = [
 export default function PretoriaWebsiteDesignPage() {
   return <InnerPage>
     <StructuredData data={service} />
+    <StructuredData data={breadcrumbSchema("/website-design-pretoria", [["Home", "/"], ["Web development", "/services/websites"], ["Website design in Pretoria & Centurion", "/website-design-pretoria"]])} />
     <section className="detail-hero"><div className="wrap detail-hero-grid">
       <div>
         <Link className="inner-back" href="/services/websites">← Website services</Link>

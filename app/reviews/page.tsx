@@ -2,7 +2,7 @@ import { InnerPage } from "@/components/inner-pages";
 import { pageMetadata } from "@/components/site-seo";
 import { testimonials } from "@/components/testimonials";
 
-export const metadata = pageMetadata({ title: "Client Reviews & Testimonials", description: "Read client feedback about Ntombii Tech's business support, applications, AI tools and enquiry workflows.", path: "/reviews" });
+export const metadata = pageMetadata({ title: "Client Reviews & Testimonials", description: "Read what clients say about the websites, online stores, company registrations and applications Ntombii Tech has helped them with.", path: "/reviews" });
 
 export default function ReviewsPage() {
   return <InnerPage enquiry={{ title: "Talk to our studio.", whatsappHref: "https://wa.me/27812360230?text=Hi%20Ntombii%20Tech%2C%20I%27d%20like%20to%20discuss%20a%20project." }}>

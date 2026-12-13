@@ -13,7 +13,7 @@ export function StudioFooter({ enquiry, showHours = false }: { enquiry?: FooterE
   return <footer className="studio-footer">
     <div className="wrap">
       {enquiry && <section id="contact" className="studio-footer-enquiry" aria-labelledby="footer-enquiry-title">
-        <img className="studio-footer-portrait" src="/images/sabelo-portrait.webp" width="1536" height="1536" alt="Sabelo Ndlovu" loading="lazy" />
+        <img className="studio-footer-portrait" src="/images/sabelo-portrait-420.webp" width="420" height="420" alt="Sabelo Ndlovu" loading="lazy" />
         <h2 id="footer-enquiry-title">{enquiry.title}</h2>
         {enquiry.whatsappHref
           ? <a className="studio-footer-action" href={enquiry.whatsappHref} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
