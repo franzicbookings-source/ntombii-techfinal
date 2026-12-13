@@ -6,6 +6,12 @@ export const testimonials = [
       quote: "Ntombii Tech's service is exceptional, they helped me build my online store. They are very professional and reliable.",
     },
     {
+      name: "Snenhlahla Precious",
+      context: "CIPC company registration",
+      image: "/images/reviews/review-snenhlahla.webp",
+      quote: "Ntombii Tech Company made getting my CIPC registration sorted so easy. I honestly didn't want to deal with the official government admin and paperwork myself, so I let them handle it. They got the company registered and onto the CIPC database way faster than I expected. The team kept me in the loop the whole time and didn't complicate things. Highly recommend them if you want your business registered without the usual headache!",
+    },
+    {
       name: "Thandeka Nkosi",
       context: "AI tools for business",
       image: "/images/reviews/thandeka-testimonial.webp",
