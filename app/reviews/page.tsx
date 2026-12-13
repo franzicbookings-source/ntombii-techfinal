@@ -10,6 +10,7 @@ export default function ReviewsPage() {
     <section className="reviews-grid wrap" aria-label="All client reviews">{testimonials.map(story => <figure className="review-card" key={story.name}>
       <figcaption><img src={story.image} width="56" height="56" alt="" loading="lazy" /><div><h2>{story.name}</h2><p>{story.context}</p></div></figcaption>
       <blockquote><p>{story.quote}</p></blockquote>
+      {story.google && <a className="review-google" href={story.google} target="_blank" rel="noreferrer">★★★★★ Read on Google <span aria-hidden="true">↗</span></a>}
     </figure>)}</section>
   </InnerPage>;
 }

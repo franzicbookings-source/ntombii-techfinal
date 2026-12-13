@@ -1,8 +1,11 @@
-export const testimonials = [
+type Testimonial = { name: string; context: string; image: string; quote: string; google?: string };
+
+export const testimonials: Testimonial[] = [
     {
       name: "Nokwanda Cele",
       context: "Moyandi Scents online store",
       image: "/images/reviews/review-nokwanda-moyandi.webp",
+      google: "https://goo.gl/maps/XktZNNMEcsrxr6R4A",
       quote: "Ntombii Tech's service is exceptional, they helped me build my online store. They are very professional and reliable.",
     },
     {

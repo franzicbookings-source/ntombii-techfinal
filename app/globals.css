@@ -952,3 +952,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .location-proof a{font-size:13px;color:#b9cad6;text-decoration:underline;text-decoration-color:#ffffff33;text-underline-offset:4px}
 .location-proof a:hover{color:#fff}
 @media(max-width:760px){.location-proof{gap:14px 26px;margin-top:28px}.location-proof strong{font-size:25px}}
+/* Link from a review card to the original Google review */
+.testimonial-google,.review-google{display:inline-flex;gap:6px;align-items:center;margin-top:14px;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.testimonial-google{color:#b9cad6;text-decoration-color:#ffffff33}
+.testimonial-google:hover{color:#fff}
+.review-google{color:inherit;opacity:.75}
+.review-google:hover{opacity:1}

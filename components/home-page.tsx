@@ -76,6 +76,7 @@ export function Testimonials() {
   </div><div className="testimonial-rows" id="review-cards" role="group" aria-label="Client testimonials">{rows.map((row, index) => <div className={`testimonial-lane ${index ? "testimonial-lane-reverse" : ""}`} key={index} role="region" tabIndex={0} aria-label={`Client reviews, row ${index + 1}`}><div className="testimonial-track">{[0, 1].map(copy => <div className="testimonial-set" key={copy} aria-hidden={copy === 1}>{row.map(story => <figure className="testimonial" key={story.name}>
       <figcaption><TestimonialPhoto src={story.image} /><span><strong>{story.name}</strong><small>{story.context}</small></span></figcaption>
       <blockquote><p>{story.quote}</p></blockquote>
+      {story.google && <a className="testimonial-google" href={story.google} target="_blank" rel="noreferrer" tabIndex={copy === 1 ? -1 : undefined}>★★★★★ Read on Google <span aria-hidden="true">↗</span></a>}
     </figure>)}</div>)}</div></div>)}</div><div className="testimonial-bottom"><div className="testimonial-avatars" aria-hidden="true">{stories.slice(0, 3).map(story => <TestimonialPhoto key={story.name} src={story.image} small />)}</div><a href={wa("Hi Ntombii Tech, I'd like to request a quote.")} target="_blank" rel="noreferrer">Request a quote <Arrow diagonal /></a></div></section>;
 }
 export function QuoteForm() {
