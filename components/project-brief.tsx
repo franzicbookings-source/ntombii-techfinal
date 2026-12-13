@@ -202,11 +202,13 @@ export function ProjectBrief() {
           </div>
         </section>}
 
-        {phase === "question" && step && <form key={step.id} className="brief-step" data-direction={direction} onSubmit={submit} noValidate>
+        {phase === "question" && step && <form key={step.id} className="brief-screen" onSubmit={submit} noValidate>
+          <div className="brief-step" data-direction={direction}>
           <h1 id={`q-${step.id}`} tabIndex={-1} ref={headingRef}>{questionText(step, answers)}</h1>
           {step.note && <p className="brief-note">{step.note}</p>}
           <QuestionField step={step} answers={answers} update={update} choose={choose} />
           {error && <p className="brief-error" role="alert">{error}</p>}
+          </div>
           <div className="brief-actions">
             <button type="button" className="brief-back" onClick={back} aria-label="Previous question"><Arrow back /></button>
             {step.optional && !isAnswered(step, answers) && !String(answers[`${step.id}_extra`] ?? "").trim()
@@ -215,7 +217,8 @@ export function ProjectBrief() {
           </div>
         </form>}
 
-        {phase === "review" && <section className="brief-step brief-review" data-direction={direction}>
+        {phase === "review" && <section className="brief-screen brief-review">
+          <div className="brief-step" data-direction={direction}>
           <h1 tabIndex={-1} ref={headingRef}>Here’s your brief{answers.name ? `, ${String(answers.name).trim().split(/\s+/)[0]}` : ""}.</h1>
           <p className="brief-note">Check it, then send it to me on WhatsApp. You’ll see the message before it goes.</p>
           <dl className="brief-summary">
@@ -230,6 +233,7 @@ export function ProjectBrief() {
           </dl>
           <p className="brief-consent">By sending, you agree that Ntombii Tech may use these answers to reply to you and prepare a quote. <Link href="/privacy">Privacy policy</Link></p>
           {error && <p className="brief-error" role="alert">{error}</p>}
+          </div>
           <div className="brief-actions brief-actions-review">
             <button type="button" className="brief-back" onClick={back} aria-label="Previous question"><Arrow back /></button>
             <a className="brief-primary brief-whatsapp" href={whatsappHref} target="_blank" rel="noreferrer" onClick={sent}>Send on WhatsApp <Arrow /></a>

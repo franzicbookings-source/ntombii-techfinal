@@ -18,14 +18,14 @@
 
 .brief-stage{flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:56px;width:min(1180px,100%);margin-inline:auto;padding:clamp(28px,7vh,72px) clamp(20px,5vw,56px) 40px;align-items:start}
 .brief-main{width:min(640px,100%)}
-.brief-step{animation:brief-rise .5s cubic-bezier(.2,.7,.2,1) both}
+.brief-step{animation:brief-rise .5s cubic-bezier(.2,.7,.2,1) backwards}
 .brief-step[data-direction="back"]{animation-name:brief-fall}
 @keyframes brief-rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes brief-fall{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
 
 .brief-step h1{font-size:clamp(2rem,5.4vw,3.15rem);line-height:1.12;letter-spacing:-.045em;max-width:16ch}
 .brief-intro h1{font-size:clamp(2.7rem,8vw,4.6rem);max-width:11ch}
-.brief-step>p,.brief-note{color:#c3d1db;font-size:16px;line-height:1.65;margin-top:16px;max-width:46ch}
+.brief-step>p,.brief-note,.brief-review .brief-step>p{color:#c3d1db;font-size:16px;line-height:1.65;margin-top:16px;max-width:46ch}
 .brief-note{font-size:14px;color:#a9bccb}
 
 .brief-person{display:flex;align-items:center;gap:12px;margin-bottom:28px;font-size:15px;line-height:1.25}
@@ -114,7 +114,7 @@
   .brief-stage{padding-bottom:120px}
   .brief-options-grid{grid-template-columns:minmax(0,1fr)}
   .brief-option{min-height:54px}
-  form.brief-step .brief-actions,.brief-actions-review{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#1b262f00,#1b262fef 28%)}
+  .brief-screen>.brief-actions{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#1b262f00,#1b262fef 28%)}
   .brief-actions .brief-primary{max-width:none}
   .brief-whatsapp{max-width:none!important}
   .brief-copy{max-width:none}
