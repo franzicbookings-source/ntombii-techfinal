@@ -6,8 +6,8 @@ import { consentEvent } from "./analytics-consent";
 import "./chat-bubble.css";
 
 const dismissedKey = "ntombii-chat-dismissed";
-const scrollShare = 0.35;
-const delayMs = 15000;
+const scrollShare = 0.2;
+const delayMs = 5000;
 
 function whatsappLink(pathname: string, title: string) {
   const page = title.replace(/\s*\|\s*Ntombii Tech\s*$/, "").trim();
@@ -28,12 +28,13 @@ export function ChatBubble() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    // The round chat button shows straight away; the message card pops up a few seconds later.
+    setReady(true);
     let shown = false;
     let waited = false;
     const show = () => {
       if (shown || !cookieChoiceMade()) return;
       shown = true;
-      setReady(true);
       let dismissed = false;
       try { dismissed = window.sessionStorage.getItem(dismissedKey) === "1"; } catch { /* storage blocked */ }
       if (!dismissed) setOpen(true);
