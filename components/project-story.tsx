@@ -244,7 +244,13 @@ export function ProjectStory({ id }: { id: ProjectStoryId }) {
             ? <Link href="/articles/la-raza-restaurant-website-in-phases">How we’re building the La Raza restaurant website</Link>
             : id === "moyandi-scents"
               ? <Link href="/articles/moyandi-scents-ecommerce-website-durban">How we built the Moyandi Scents shop</Link>
-              : <Link href="/articles/website-design-newcastle-business-guide">What your business website needs</Link>}
+              : id === "snesenzo-security"
+                ? <Link href="/articles/snesenzo-security-company-website-kzn">How we built the Snesenzo Security website</Link>
+                : id === "friday-consulting"
+                  ? <Link href="/articles/friday-consulting-website-pietermaritzburg">How we built the Friday Consulting website</Link>
+                  : id === "keep-newcastle-alive"
+                    ? <Link href="/articles/keep-newcastle-alive-community-website">How we built the Keep Newcastle Alive website</Link>
+                    : <Link href="/articles/website-design-newcastle-business-guide">What your business website needs</Link>}
           <Link href="/services/websites">Website design and development</Link>
           <Link href="/pricing">View website prices</Link>
         </nav>

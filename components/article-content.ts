@@ -1,4 +1,4 @@
-import { awardStory, laRazaStory, type ArticleSummary } from "./article-summaries";
+import { awardStory, laRazaStory, snesenzoStory, fridayStory, keepNewcastleAliveStory, type ArticleSummary } from "./article-summaries";
 import { awardVerificationUrl } from "./web-design-award";
 export type Article = ArticleSummary & {
   sections: readonly {
@@ -254,6 +254,307 @@ export const articles: readonly Article[] = [
     "relatedprojectIDs": [
       "moyandi-scents",
       "legend-black-jesus"
+    ],
+    "relatedArticleSlug": "website-design-newcastle-business-guide"
+  },
+  {
+    ...snesenzoStory,
+    "sections": [
+      {
+        "id": "the-brief",
+        "heading": "Security is sold on trust",
+        "paragraphs": [
+          "Snesenzo Security Group is a youth-led, 100% black-owned security company founded by Senzo Ndlovu, an entrepreneur and community leader born in Amajuba. From its base in Utrecht, KwaZulu-Natal, the company protects businesses, farms, events and people across three provinces.",
+          "Nobody hires a security company on a whim. A farm owner, a petrol station manager or a municipal official is trusting someone with their people and property, so before they pick up the phone they want proof. Is this company registered? Is it real? Does it cover my area? The website had to answer those questions in the first few seconds."
+        ]
+      },
+      {
+        "id": "proof-first",
+        "heading": "Proof before promises",
+        "paragraphs": [
+          "The homepage opens on the Snesenzo team standing in front of their own branded response vehicles. It’s a real photograph, not a stock image, and it says more than any headline could: these officers exist, and they’re ready.",
+          "Right under the opening line sits a strip of facts that most security websites hide away on an About page. A buyer can check each one against the official records before they call:"
+        ],
+        "bullets": [
+          "The company’s CIPC registration number.",
+          "Its PSIRA registration, from South Africa’s private security regulator.",
+          "The CEO’s Grade A registration number.",
+          "The three provinces it covers: KwaZulu-Natal, Mpumalanga and Gauteng."
+        ]
+      },
+      {
+        "id": "founder",
+        "heading": "A face behind the company",
+        "paragraphs": [
+          "Security is personal, so the founder has a section of his own near the top of the homepage. Senzo Ndlovu’s portrait sits beside a short story: an Amajuba-born entrepreneur who built Snesenzo to protect the communities he knows, and who is personally accountable for the work.",
+          "For a young company up against national brands, this is an advantage. A big firm can’t offer a buyer the name and face of the person who answers for the job."
+        ]
+      },
+      {
+        "id": "services",
+        "heading": "Ten services, each with its own quote button",
+        "paragraphs": [
+          "Snesenzo offers far more than guarding, and the website shows the full range: VIP protection, event security, CCTV with armed response, commercial and industrial sites, hospitality, petroleum, oil and gas sites, highway patrol, property and farm watch, fire safety, and cleaning and hygiene.",
+          "Every service has two buttons, one to read more and one to get a quote. The quote button carries the service with it, so the form opens with that service already chosen. A hotel manager who taps Get a quote under hospitality security never has to explain from scratch what they’re asking about."
+        ]
+      },
+      {
+        "id": "quote-form",
+        "heading": "A quote request in three short steps",
+        "paragraphs": [
+          "Long forms put people off, especially on a phone. So the quote request is split into three steps: choose the service, describe your needs, then leave your contact details. Each step asks only for the essentials, and a town or area is enough to get started.",
+          "One small line matters a lot for a security company. The needs box asks people to leave out access codes and sensitive security details. A website form is no place for a gate code, and saying so shows clients that Snesenzo takes their safety seriously from the very first message.",
+          "People who would rather talk it through can ask for a callback, and the 24/7 control room number sits at the top of every page, one tap away on a phone."
+        ]
+      },
+      {
+        "id": "in-the-field",
+        "heading": "Showing the work on the ground",
+        "paragraphs": [
+          "Claims are easy to make. Photographs are harder to argue with. The In the field section shows real deployments: VIP escort, retail and commercial sites, construction and industrial work, and farm patrols.",
+          "The homepage also tells one real story. On a client farm, a Snesenzo patrol spotted unusual movement, intercepted the suspects and secured the livestock until SAPS arrived. Identifying details are withheld in the photograph, which protects the people involved while still showing what the company does.",
+          "Logos of organisations Snesenzo has protected, a downloadable company profile and ready-made quotation forms give procurement teams what they need to put the company on a shortlist."
+        ]
+      },
+      {
+        "id": "coverage",
+        "heading": "Three provinces on one map",
+        "paragraphs": [
+          "Every buyer asks the same question early on: do you work in my area? A coverage page with a simple map answers it, with a section for each province, so visitors know quickly whether to call. A careers page rounds out the site for people who want to join the team."
+        ]
+      },
+      {
+        "id": "real-work-examples",
+        "heading": "See the work",
+        "paragraphs": [
+          "The project page shows the Snesenzo website on a computer and a phone. For another security company website we built, see Fezile Security Services."
+        ]
+      },
+      {
+        "id": "for-your-business",
+        "heading": "What any service business can take from this",
+        "paragraphs": [
+          "These ideas work for any business that sells trust, from builders and electricians to transport companies and accountants:"
+        ],
+        "bullets": [
+          "Put your registrations and accreditations on the homepage, not on a page nobody opens.",
+          "Use real photos of your team and your work.",
+          "Give every service its own quote button that remembers which service it was.",
+          "Break long forms into short steps.",
+          "Keep your phone number visible on every page."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Snesenzo Security Group website",
+        "url": "https://www.snesenzosecuritygroup.co.za/"
+      },
+      {
+        "label": "Snesenzo Security Group: request a security quote",
+        "url": "https://www.snesenzosecuritygroup.co.za/contact/"
+      }
+    ],
+    "relatedprojectIDs": [
+      "snesenzo-security",
+      "fezile-security"
+    ],
+    "relatedArticleSlug": "friday-consulting-website-pietermaritzburg"
+  },
+  {
+    ...fridayStory,
+    "sections": [
+      {
+        "id": "the-challenge",
+        "heading": "When one firm does many things",
+        "paragraphs": [
+          "Friday Consulting (Pty) Ltd was established in 2024 and is based in Pietermaritzburg, KwaZulu-Natal. The team covers a wide range of skills: business consulting and project management, property development and land advice, GIS mapping, environmental management, town and regional planning, and general supply and delivery.",
+          "That range is a strength, but it’s also a website problem. Show visitors six services at once and they may miss the one they came for. Explain too little and a municipal official won’t know whether Friday can handle their project. Our job was to make a broad firm feel clear and focused."
+        ]
+      },
+      {
+        "id": "first-impression",
+        "heading": "A calm, confident first impression",
+        "paragraphs": [
+          "Consulting clients are often municipalities and developers making careful, expensive decisions. So the design is calm and confident: a deep green, plenty of space and a large serif headline that says simply, Consulting. Practical solutions.",
+          "Underneath, a handwritten line says the company is built around your needs, which adds a human touch. A round Discuss your project button sits on the opening photo, so the next step is never hidden.",
+          "The photography gives the site a sense of place. The section on how Friday works uses images of the Drakensberg and the Tugela Valley, so the website feels rooted in KwaZulu-Natal rather than borrowed from an overseas template."
+        ]
+      },
+      {
+        "id": "services",
+        "heading": "Six service areas, one page each",
+        "paragraphs": [
+          "The homepage introduces the six service areas in one short line each, and every one links to its own page with the detail. A visitor scans six lines, finds their need and goes deeper only where it matters to them.",
+          "The website also answers questions many clients have but don’t always ask. A short Before we start section explains what to send, confirms that services can be combined, and tells people what to do if their project is still taking shape."
+        ]
+      },
+      {
+        "id": "project-experience",
+        "heading": "Project experience, told honestly",
+        "paragraphs": [
+          "Track record wins consulting work, so the Our work section leads with real municipal projects, each with its crest, location and type of work. They include spatial development frameworks for Winnie Madikizela-Mandela, Dannhauser, Dr Nkosazana Dlamini Zuma and KuGqebenya in Emalahleni, satellite imagery and an online portal for Amajuba, and a software licence and dataset renewal for Umvoti.",
+          "We were careful with one detail that matters in this industry. Every project states Friday’s role: either subconsultant to Inguquko Development Planning, or direct work. Overstating a role can cost a consulting firm its credibility with the very clients it wants. Being precise builds trust instead.",
+          "The planning maps shown are public maps, and images that are only illustrative are described that way."
+        ]
+      },
+      {
+        "id": "the-team",
+        "heading": "Real people in real roles",
+        "paragraphs": [
+          "Clients want to know who they’ll be working with. The Who we are section introduces the team by name and role: the director, the chief town planner, a professional architect, a GIS specialist and an IT specialist.",
+          "The company’s four values, integrity, innovation, sustainability and client focus, each get one short line instead of a paragraph of buzzwords."
+        ]
+      },
+      {
+        "id": "enquiry",
+        "heading": "An enquiry form that writes the email for you",
+        "paragraphs": [
+          "Consultants need a proper brief, not a vague hello. So the enquiry form asks for the essentials: your name and email, which service you need, and a description of the project with its location, the support needed and the timescales.",
+          "When the visitor taps Open email draft, the form prepares the full email in their own email app, ready to check and send. There’s also a button to copy the enquiry text, for anyone who would rather paste it somewhere else. The visitor keeps a copy of exactly what they sent, and Friday receives a brief it can act on straight away."
+        ]
+      },
+      {
+        "id": "small-touches",
+        "heading": "Small touches that make it memorable",
+        "paragraphs": [
+          "A company profile to download in the footer saves procurement teams from having to ask for one. The office address links straight to directions. And the footer signs off with a line only this company could use: See you on Friday."
+        ]
+      },
+      {
+        "id": "real-work-examples",
+        "heading": "See the work",
+        "paragraphs": [
+          "The project page shows the Friday Consulting website on a computer and a phone. For another professional services website, see Snesenzo Security Group."
+        ]
+      },
+      {
+        "id": "for-your-business",
+        "heading": "Lessons for professional firms",
+        "paragraphs": [
+          "If your firm offers several services, these ideas will help your website do its job:"
+        ],
+        "bullets": [
+          "Give each service one clear line on the homepage and its own page for the detail.",
+          "Show real projects, and state your exact role on each one.",
+          "Ask for the brief you need, not just a name and number.",
+          "Introduce your team by name and role.",
+          "Keep your company profile one tap away."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Friday Consulting website",
+        "url": "https://www.fridayconsulting.co.za/"
+      }
+    ],
+    "relatedprojectIDs": [
+      "friday-consulting",
+      "snesenzo-security"
+    ],
+    "relatedArticleSlug": "website-design-newcastle-business-guide"
+  },
+  {
+    ...keepNewcastleAliveStory,
+    "sections": [
+      {
+        "id": "two-audiences",
+        "heading": "One website, two kinds of visitor",
+        "paragraphs": [
+          "Keep Newcastle Alive With Possibilities, known as KNAWP, works across Newcastle and its townships, from Madadeni to Osizweni. It delivers school shoes, warm clothing and household essentials, runs skills training such as farming for young people in Madadeni, and hosts community events that create paid work for local people.",
+          "A community organisation’s website has two very different visitors. One is a resident going through a hard time, often on a phone with little data, who wants to know whether they can get help. The other is a business, church or individual who wants to support the work and needs to trust that their help will make a difference. We designed every page with both of them in mind."
+        ]
+      },
+      {
+        "id": "stories",
+        "heading": "Lead with real people, not slogans",
+        "paragraphs": [
+          "The homepage opens with a photograph of a grandmother surrounded by neighbours, volunteers and partners outside her home in Newcastle. Then it goes straight into a story. On a first visit to Lindelani Care Center, the team heard what the children needed for winter, and came back with mattresses, heaters and a stove. A short film shows the return visit.",
+          "Starting with one specific story does what a mission statement can’t. Visitors see what the organisation actually does, who it helps, and that it keeps its promises.",
+          "News stories, a photo gallery and an event timeline keep the site fresh between campaigns, so supporters always have something new to read and share."
+        ]
+      },
+      {
+        "id": "programmes",
+        "heading": "Programmes people can picture",
+        "paragraphs": [
+          "The work is grouped into three areas, each with a real photograph: community care, skills and training, and events and local work. The descriptions are specific. Twenty young people learning to grow food in Madadeni. Three editions of Sphe D & Friends, the third of which created 331 paid opportunities for local people.",
+          "Specific numbers do more for a supporter’s confidence than words like impact or empowerment ever could."
+        ]
+      },
+      {
+        "id": "get-help",
+        "heading": "Asking for help, with dignity",
+        "paragraphs": [
+          "The Get help page was the most important page to get right. Asking for help is hard, so the page speaks plainly and warmly, starting with its heading: Need a hand? Reach out.",
+          "It lists six kinds of support, from food parcels and winter blankets to yard help for elders, CV and job help, and support after a sudden loss. A five-step timeline shows exactly what happens after someone reaches out: a WhatsApp follow-up within 48 hours, a short visit where needed, the delivery, and a check-in afterwards.",
+          "We also built in details that matter for this community:"
+        ],
+        "bullets": [
+          "An urgent WhatsApp number at the top, so nobody in a crisis has to fill in a form first.",
+          "Voice notes welcome in isiZulu, English or any language, for people who find forms hard.",
+          "A list of local areas such as Madadeni, Osizweni and Blaauwbosch, so the team knows where to go.",
+          "Clear rules on who can apply, and when someone may apply for an elderly or disabled neighbour.",
+          "A promise that every message is read by a real person and kept confidential."
+        ]
+      },
+      {
+        "id": "get-involved",
+        "heading": "Three ways to give, in one place",
+        "paragraphs": [
+          "Supporters don’t all give in the same way, so the Get involved page offers three paths side by side. Organisations can sponsor a programme with funding, goods, transport, venues or skills. Individuals can volunteer in an area that suits them, such as events, youth programmes, welfare drives or marketing. And anyone can donate, starting from a suggested amount between R100 and R1,000, or any amount they choose.",
+          "The sponsorship form sends the enquiry straight to WhatsApp, with an email option for anyone who prefers it. That matches how the team really works: most conversations in Newcastle happen on WhatsApp, so that’s where enquiries land.",
+          "A Donate button stays in the header on every page, phones included, so a supporter who has just read a moving story never has to look for it."
+        ]
+      },
+      {
+        "id": "phones",
+        "heading": "Made for phones, and respectful of visitors",
+        "paragraphs": [
+          "Most visitors arrive on a phone, often on prepaid data. Paragraphs are short, buttons are big enough to tap with a thumb, and the WhatsApp number is written out in full so it can be tapped or saved.",
+          "The site also asks before switching on analytics cookies. For an organisation that handles people’s hardest moments, asking first is the right default."
+        ]
+      },
+      {
+        "id": "real-work-examples",
+        "heading": "See the work",
+        "paragraphs": [
+          "The project page shows the Keep Newcastle Alive website on a computer and a phone. For another Newcastle project, see the La Raza restaurant launch page."
+        ]
+      },
+      {
+        "id": "for-your-business",
+        "heading": "What NPOs and community groups can take from this",
+        "paragraphs": [
+          "If you run a non-profit, a church project or a community group, these ideas will help your website work harder:"
+        ],
+        "bullets": [
+          "Open with one real story instead of a mission statement.",
+          "Make asking for help simple, private and possible on WhatsApp.",
+          "Give supporters clear choices: give time, give goods or give money.",
+          "Use real numbers and real photos to show your work.",
+          "Keep your Donate button visible on every page."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Keep Newcastle Alive With Possibilities website",
+        "url": "https://www.keepnnalive.org.za/"
+      },
+      {
+        "label": "KNAWP: get help",
+        "url": "https://www.keepnnalive.org.za/help"
+      },
+      {
+        "label": "KNAWP: get involved",
+        "url": "https://www.keepnnalive.org.za/get-involved"
+      }
+    ],
+    "relatedprojectIDs": [
+      "keep-newcastle-alive",
+      "la-raza"
     ],
     "relatedArticleSlug": "website-design-newcastle-business-guide"
   },
