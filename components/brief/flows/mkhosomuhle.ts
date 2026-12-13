@@ -127,6 +127,21 @@ export const mkhosomuhleFlow: Flow = {
       ],
     },
     {
+      id: "persona", label: "Brand as a person", section: "look", kind: "longtext",
+      question: `If ${brand} walked into a room, how would people describe her?`,
+      aside: "There’s no wrong answer. Think about how she dresses, talks and carries herself.",
+      placeholder: "Calm and confident. Everyone wants to know where she got her dress.",
+    },
+    {
+      id: "first_feel", label: "First five seconds", section: "look", kind: "multi", max: 2,
+      question: "When someone opens your store, what should she feel in the first five seconds?", aside: "Pick up to two.",
+      options: [
+        { label: "Wow, this is classy" }, { label: "Calm and relaxed" }, { label: "Excited to shop" },
+        { label: "This was made for me" }, { label: "Proud, it feels local" }, { label: "I can trust this store" },
+      ],
+      extra: { label: "Or say it in your own words", placeholder: "Like walking into a boutique where they know your name" },
+    },
+    {
       id: "colours", label: "Colours", section: "look", kind: "single", preview: true,
       question: "Which colours feel like your brand? Tap one and the little store changes.",
       options: [
@@ -335,8 +350,14 @@ export const mkhosomuhleFlow: Flow = {
       question: "Do you have photos of your clothes, or looks you like? Add them here.", note: "Up to six pictures. Screenshots are fine.",
     },
     {
-      id: "links", label: "Other stores she loves", section: "pieces", kind: "links", optional: true, max: 5,
-      question: "Apart from Ayana, are there other online stores you like?", placeholder: "store.co.za",
+      id: "links", label: "Websites she loves", section: "pieces", kind: "links", optional: true, max: 3,
+      question: "Share three websites you love. Ayana counts.", note: "Any websites, not only clothing stores. Paste the links.", placeholder: "store.co.za",
+    },
+    {
+      id: "site_dislike", label: "A website she can’t stand", section: "pieces", kind: "longtext", optional: true,
+      question: "And one website you can’t stand? Tell me what puts you off.",
+      aside: "This helps just as much. Now I know what to stay away from.",
+      placeholder: "somestore.co.za. Too many pop-ups and I can’t find my size.",
     },
 
     // Last bits
