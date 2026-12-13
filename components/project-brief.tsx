@@ -405,6 +405,7 @@ export function ProjectBrief({ flowId = "general" }: { flowId?: string }) {
         </section>}
 
         {phase === "sent" && <section className="brief-step brief-sent" data-direction="forward">
+          {stored && <span className="brief-confetti brief-confetti-big" aria-hidden="true">{Array.from({ length: 28 }, (_, i) => <i key={i} style={{ "--i": i } as CSSProperties} />)}</span>}
           <span className="brief-sent-mark" aria-hidden="true"><Tick /></span>
           <h1 tabIndex={-1} ref={headingRef}>{stored ? flow.sent.title : "Almost there. Send it on WhatsApp."}</h1>
           <p>{stored ? flow.sent.lead : "Your brief couldn’t be saved online just now. Send it on WhatsApp instead so nothing gets lost."}</p>
@@ -415,6 +416,7 @@ export function ProjectBrief({ flowId = "general" }: { flowId?: string }) {
           <p className="sr-only" role="status">{copied ? "Your answers are copied." : ""}</p>
           {!stored && pictures.length > 0 && <p className="brief-note">Attach your {pictures.length === 1 ? "picture" : "pictures"} in the chat too.</p>}
           {error && <p className="brief-error" role="alert">{error}</p>}
+          {stored && flow.board && <div className="brief-sent-store"><p>Here’s where we start</p><StorePreview flow={flow} answers={answers} compact /></div>}
           <Link className="brief-home" href="/work">See websites I’ve built</Link>
         </section>}
       </div>

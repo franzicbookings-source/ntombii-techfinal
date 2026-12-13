@@ -218,9 +218,9 @@
 .brief-media-logo .brief-media-open img{width:min(260px,62vw)}
 .brief-media-zoom{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;font-size:12px;padding:6px 11px;border-radius:99px;background:#1b1715d9;color:#f6ece5;backdrop-filter:blur(6px)}
 .brief-media figcaption{font-size:14px;line-height:1.5;color:#c9b8ad;max-width:44ch}
-.brief-lightbox{border:0;padding:0;background:none;max-width:min(92vw,900px);max-height:92vh}
+.brief-lightbox{position:fixed;inset:0;margin:auto;border:0;padding:0;background:none;width:fit-content;height:fit-content;max-width:min(92vw,900px);max-height:94vh;overflow:visible}
 .brief-lightbox::backdrop{background:#0d0b0ae6;backdrop-filter:blur(4px)}
-.brief-lightbox img{display:block;max-width:100%;max-height:82vh;height:auto;border-radius:18px;margin:0 auto}
+.brief-lightbox img{display:block;width:auto;height:auto;max-width:min(92vw,900px);max-height:min(82vh,82dvh);border-radius:18px;margin:0 auto;object-fit:contain}
 .brief-lightbox button{display:block;margin:14px auto 0;padding:10px 22px;border-radius:99px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;font-size:15px}
 
 /* Drawn options: a sketch above the words, two to a row. */
@@ -326,3 +326,87 @@
 .store-preview-strip .store-preview-cats{padding:10px 10px 12px}
 .brief-chapter-preview{margin:6px 0 26px}
 .project-brief[data-flow="mkhosomuhle"]:before{background:radial-gradient(120% 70% at 100% 0%,#5a433766,transparent 60%),linear-gradient(180deg,#1b1715b3,#1b1715f0 70%)}
+
+/* ---------- Motion: clean, calm, and only for people who haven't asked for less ---------- */
+.brief-sent{position:relative}
+.store-preview{position:relative}
+.store-preview-sweep{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0}
+.brief-sent-store{margin:34px 0 8px}
+.brief-sent-store p{font-size:13px;color:#c9b8ad;margin:0 0 12px}
+.brief-confetti-big{top:36px;left:36px}
+
+@media(prefers-reduced-motion:no-preference){
+  /* A slow drifting glow behind everything */
+  .project-brief:after{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(28% 22% at 30% 30%,#c49a8224,transparent 70%),radial-gradient(26% 24% at 72% 68%,#88a8bd1c,transparent 70%);animation:brief-drift 26s ease-in-out infinite alternate;will-change:transform}
+  .project-brief[data-flow="mkhosomuhle"]:after{background:radial-gradient(28% 22% at 30% 30%,#c49a822e,transparent 70%),radial-gradient(26% 24% at 72% 68%,#efe2d812,transparent 70%)}
+  @keyframes brief-drift{0%{transform:translate3d(-4%,-3%,0) rotate(0)}100%{transform:translate3d(5%,4%,0) rotate(8deg)}}
+
+  /* Each new screen glides in from soft focus */
+  @keyframes brief-rise{from{opacity:0;transform:translateY(28px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+  @keyframes brief-fall{from{opacity:0;transform:translateY(-28px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+  .brief-step h1{animation:brief-head .75s cubic-bezier(.2,.7,.2,1) .05s both}
+  @keyframes brief-head{from{opacity:0;transform:translateY(14px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(-10% -5% -20% -5%)}}
+  .brief-aside,.brief-note,.brief-ref-link,.brief-media,.brief-inline-preview,.brief-extra,.brief-scale{animation:brief-card-in .6s cubic-bezier(.2,.7,.2,1) .16s both}
+
+  /* Picks arrive one after another */
+  .brief-options>*{animation:brief-card-in .55s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(.2s + var(--d,0) * 45ms)}
+  .brief-options>:nth-child(2){--d:1}.brief-options>:nth-child(3){--d:2}.brief-options>:nth-child(4){--d:3}.brief-options>:nth-child(5){--d:4}.brief-options>:nth-child(6){--d:5}
+  .brief-options>:nth-child(7){--d:6}.brief-options>:nth-child(8){--d:7}.brief-options>:nth-child(9){--d:8}.brief-options>:nth-child(10){--d:9}.brief-options>:nth-child(n+11){--d:10}
+  @keyframes brief-card-in{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+
+  /* Picks answer the finger */
+  .brief-option{transition:background .2s,border-color .2s,color .2s,transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+  .brief-option:hover{transform:translateY(-2px)}
+  .brief-option:active{transform:scale(.96);transition-duration:.08s}
+  .brief-option[aria-pressed="true"]{box-shadow:0 12px 30px #0000004d;animation:brief-chosen .5s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes brief-chosen{0%{transform:scale(.96)}55%{transform:scale(1.025)}100%{transform:none}}
+  .brief-swatch i{transition:margin .35s cubic-bezier(.2,1.4,.4,1),transform .35s cubic-bezier(.2,1.4,.4,1)}
+  .brief-option:hover .brief-swatch i,.brief-option[aria-pressed="true"] .brief-swatch i{margin-right:4px}
+  .brief-option[aria-pressed="true"] .brief-swatch i{animation:brief-dot .5s cubic-bezier(.2,1.6,.4,1) both}
+  .brief-option[aria-pressed="true"] .brief-swatch i:nth-child(2){animation-delay:.05s}.brief-option[aria-pressed="true"] .brief-swatch i:nth-child(3){animation-delay:.1s}.brief-option[aria-pressed="true"] .brief-swatch i:nth-child(4){animation-delay:.15s}
+  @keyframes brief-dot{0%{transform:translateY(0)}40%{transform:translateY(-7px)}100%{transform:none}}
+  .brief-art{transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+  .brief-option:hover .brief-art{transform:translateY(-3px) rotate(-1deg)}
+  .brief-option[aria-pressed="true"] .brief-art{transform:scale(1.04)}
+
+  /* The progress bar has a soft shine on the part she's in */
+  .brief-rail-bars>span[data-current] i{background-image:linear-gradient(90deg,#c49a82,#efe2d8 40%,#fff 50%,#efe2d8 60%,#c49a82);background-size:250% 100%;animation:brief-shine 2.8s linear infinite}
+  .project-brief:not([data-flow="mkhosomuhle"]) .brief-rail-bars>span[data-current] i{background-image:linear-gradient(90deg,#88a8bd,#dbe7ef 40%,#fff 50%,#dbe7ef 60%,#88a8bd)}
+  @keyframes brief-shine{from{background-position:100% 0}to{background-position:-150% 0}}
+
+  /* The mini store reacts: a light sweep, the headline settles in, the chips pop */
+  .store-preview-sweep{background:linear-gradient(105deg,transparent 30%,#ffffff66 48%,#ffffff22 56%,transparent 70%);animation:store-sweep 1s cubic-bezier(.3,.6,.2,1) .05s both}
+  @keyframes store-sweep{0%{opacity:1;transform:translateX(-110%)}100%{opacity:1;transform:translateX(110%)}}
+  .store-preview-hero span{animation:store-head .6s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes store-head{from{opacity:0;transform:translateY(10px);letter-spacing:.08em}to{opacity:1;transform:none}}
+  .store-preview-cats span{animation:store-chip .45s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--n,0) * 60ms)}
+  @keyframes store-chip{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+  .store-preview-photo{background-size:100% 200%;animation:store-breathe 7s ease-in-out infinite alternate}
+  @keyframes store-breathe{from{background-position:0 0}to{background-position:0 100%}}
+
+  /* Proposal screens arrive with a little tilt */
+  .brief-media-phone .brief-media-open{animation:brief-phone-in .8s cubic-bezier(.2,.7,.2,1) .2s backwards}
+  @keyframes brief-phone-in{from{opacity:0;transform:translateY(30px) rotate(-5deg) scale(.94)}to{opacity:1;transform:none}}
+
+  /* Chapters: the icon pops, the steps light up in order */
+  .brief-chapter-icon{animation:brief-icon .7s cubic-bezier(.2,1.5,.4,1) .1s both}
+  @keyframes brief-icon{from{opacity:0;transform:scale(.5) rotate(-12deg)}to{opacity:1;transform:none}}
+  .brief-map li{animation:brief-line-in .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.25s + var(--d,0) * 50ms)}
+  .brief-map li:nth-child(2){--d:1}.brief-map li:nth-child(3){--d:2}.brief-map li:nth-child(4){--d:3}.brief-map li:nth-child(5){--d:4}.brief-map li:nth-child(6){--d:5}.brief-map li:nth-child(7){--d:6}.brief-map li:nth-child(8){--d:7}.brief-map li:nth-child(n+9){--d:8}
+  .brief-chapter-preview,.brief-sent-store{animation:brief-card-in .7s cubic-bezier(.2,.7,.2,1) .45s both}
+
+  /* Intro: the logo eases into focus */
+  .brief-client-logo{animation:brief-logo 1.1s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes brief-logo{from{opacity:0;filter:blur(8px);transform:scale(1.06)}to{opacity:1;filter:none;transform:none}}
+  .brief-intro .brief-primary{animation:brief-card-in .6s cubic-bezier(.2,.7,.2,1) .7s backwards,brief-glow 2.6s ease-in-out 1.6s 2}
+  @keyframes brief-glow{0%,100%{box-shadow:0 10px 30px #0000002e}50%{box-shadow:0 10px 30px #0000002e,0 0 0 8px #efe2d81f}}
+
+  /* The finale */
+  .brief-sent-mark{position:relative;animation:brief-mark .7s cubic-bezier(.2,1.5,.4,1) both}
+  .brief-sent-mark:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--brief-pale);animation:brief-ripple 1.4s cubic-bezier(.2,.7,.2,1) .3s 2 both}
+  @keyframes brief-mark{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+  @keyframes brief-ripple{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.2)}}
+  .brief-confetti-big i{width:9px;height:14px;animation-duration:1.6s;animation-delay:calc(var(--i) * 12ms)}
+  .brief-confetti-big i:nth-child(2n){--a:calc(var(--i) * 12.9deg + 6deg);animation-name:brief-confetti-far}
+  @keyframes brief-confetti-far{0%{transform:rotate(var(--a)) translateY(0) scale(.4);opacity:1}100%{transform:rotate(var(--a)) translateY(-190px) rotate(320deg) scale(1);opacity:0}}
+}

@@ -217,7 +217,7 @@ export const mkhosomuhleFlow: Flow = {
     },
     {
       id: "pay_ways", label: "Ways to pay", section: "shopping", kind: "multi",
-      question: "You chose PayFast. Which ways to pay should we switch on?",
+      question: "Payments run through PayFast. Which ways to pay should we switch on?",
       media: { src: screen("05-payment"), alt: "The PayFast payment page from the proposal", width: 520, height: 1011, frame: "phone", caption: "Card details go straight to PayFast, never to the store." },
       note: "Some of these need turning on in your PayFast account first. We’ll help with that.",
       options: [
