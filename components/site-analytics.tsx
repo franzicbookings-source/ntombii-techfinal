@@ -25,6 +25,7 @@ export function SiteAnalytics() {
         : anchor.closest(".hero") ? "hero"
         : anchor.closest(".pricing-comparison, #pricing, .detail-price") ? "pricing"
         : anchor.closest(".founder-intro") ? "founder_intro"
+        : anchor.closest(".chat-bubble") ? "chat_bubble"
         : anchor.closest("#contact, .inner-contact") ? "contact" : "content";
       trackWhatsAppClick(placement);
     };
