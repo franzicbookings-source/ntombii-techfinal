@@ -15,6 +15,8 @@ export function SiteMotion() {
   const pathname = usePathname();
 
   useEffect(() => {
+    // The private briefs page is a working tool, so it keeps still.
+    if (pathname?.startsWith("/briefs")) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const cleanups: (() => void)[] = [];

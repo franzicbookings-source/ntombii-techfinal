@@ -1,10 +1,10 @@
 "use client";
 import { awardArticlePath, awardVerificationUrl } from "./web-design-award";
-import { packagePriceSummary, shopifyPackage, shopifyCosts, portfolioPackage } from "./website-packages";
-import { studioIntroduction, meetingInformation } from "./locations";
+import { portfolioPackage } from "./website-packages";
+import { studioIntroduction } from "./locations";
 import { trackQuoteHandoff } from "./analytics";
 import { testimonials } from "./testimonials";
-import { FloatingContact } from "./floating-contact";
+import { homeFaqs as faqs } from "./home-faqs";
 import { InnerNavigation } from "./inner-navigation";
 import { PricingComparison } from "./pricing-comparison";
 import { NewsletterSection, SocialLinks } from "./studio-sections";
@@ -15,17 +15,6 @@ import { ProcessShowcase } from "./process-showcase";
 import { StudioFooter } from "./studio-footer";
 import { useEffect, useState, type FormEvent } from "react";
 const wa = (message = "Hi Ntombii Tech, I'd like to discuss a website project.") => `https://wa.me/27812360230?text=${encodeURIComponent(message)}`;
-const faqs = [
-  ["How much does a website cost?", `${packagePriceSummary} You pay these once, for the design and setup. Your final quote depends on how many pages you need, your content and any extra features. Ongoing costs, such as hosting or a Shopify subscription, are separate and we confirm them in your quote.`],
-  ["What do I need to get started?", "Tell us what your business does and what you want the website to do. Send your logo, photos and any words you already have, plus a few websites you like. We’ll help you plan the pages."],
-  ["How long does a website take?", "It depends on the number of pages, the features and how much of your content is ready. We agree on a timeline before we start and keep you updated along the way."],
-  ["Can you redesign my current website?", "Yes. Send us the link and tell us what isn’t working. We’ll look at the layout, the words and how it works on phones, then send you a quote for the changes."],
-  ["Do you build e-commerce websites?", `Yes. Our Shopify e-commerce package starts at ${shopifyPackage.price}. It includes up to 10 products to start with, a payment provider so customers can pay online, and standard delivery settings. ${shopifyCosts}`],
-  ["Can I update the website myself?", "With the Business package, yes. It includes a content management system (CMS): a simple editor where you change your services, projects, photos and contact details. We show you how to use it. Portfolio websites are static, so we quote for changes. Shopify has its own dashboard for products, stock and orders. Custom operational dashboards are quoted separately."],
-  ["Where are you based, and can we meet?", meetingInformation],
-  ["Will my website work on phones and show up on Google?", "Yes. Every website we build works on phones. We also set up basic search engine optimisation (SEO), which helps Google understand what your business does. We offer local SEO in Newcastle, KZN, Pretoria and Centurion too. Nobody can guarantee a top position on Google, so we don’t promise one."],
-  ["What happens after my website launches?", "Every package includes 14 days of support after your website goes live. After that, updates, new pages and ongoing maintenance are quoted separately."],
-];
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <svg aria-hidden="true" className={`arrow ${diagonal ? "diagonal" : ""}`} viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
@@ -77,6 +66,7 @@ export function Testimonials() {
   </div><div className="testimonial-rows" id="review-cards" role="group" aria-label="Client testimonials">{rows.map((row, index) => <div className={`testimonial-lane ${index ? "testimonial-lane-reverse" : ""}`} key={index} role="region" tabIndex={0} aria-label={`Client reviews, row ${index + 1}`}><div className="testimonial-track">{[0, 1].map(copy => <div className="testimonial-set" key={copy} aria-hidden={copy === 1}>{row.map(story => <figure className="testimonial" key={story.name}>
       <figcaption><TestimonialPhoto src={story.image} /><span><strong>{story.name}</strong><small>{story.context}</small></span></figcaption>
       <blockquote><p>{story.quote}</p></blockquote>
+      {story.google && <a className="testimonial-google" href={story.google} target="_blank" rel="noreferrer" tabIndex={copy === 1 ? -1 : undefined}>★★★★★ Read on Google <span aria-hidden="true">↗</span></a>}
     </figure>)}</div>)}</div></div>)}</div><div className="testimonial-bottom"><div className="testimonial-avatars" aria-hidden="true">{stories.slice(0, 3).map(story => <TestimonialPhoto key={story.name} src={story.image} small />)}</div><a href={wa("Hi Ntombii Tech, I'd like to request a quote.")} target="_blank" rel="noreferrer">Request a quote <Arrow diagonal /></a></div></section>;
 }
 export function QuoteForm() {
@@ -131,7 +121,7 @@ export function HomePage() {
           <p className="hero-description">{studioIntroduction}</p>
           <div className="hero-actions">
             <a className="button button-white" href={wa()} target="_blank" rel="noreferrer">Discuss your website <Arrow diagonal /></a>
-            <a className="button button-glass" href="/work">See our work <Arrow /></a>
+            <a className="button button-glass" href="/start">Plan your website <Arrow /></a>
           </div>
           <div className="hero-badges" role="group" aria-label="Design badges">
             <span className="hero-badge-plaque">
@@ -151,7 +141,17 @@ export function HomePage() {
     </div>
       <ToolMarquee />
       <ProcessShowcase startingPrice={portfolioPackage.price} />
-      <section id="about" className="about-section section wrap"><div className="about-copy" data-reveal><h2>Hi, I'm Sabelo.<br />I build websites.</h2><p>I'm a self-taught digital product developer and the founder of Ntombii Tech.</p><p>Before tech, I managed artists and bookings in the music industry. I started experimenting with AI tools, taught myself web development and began building websites for businesses.</p><p>You work directly with me, from planning the pages to checking the finished website. You can see some of those decisions in <a className="award-story-link" href={awardArticlePath}>the story behind our 2026 Web Design Award</a>.</p><a className="text-link" href={wa("Hi Sabelo, I'd like to talk about a project.")} target="_blank" rel="noreferrer">Tell me about your business <Arrow diagonal /></a><SocialLinks /></div><FounderIntro /></section>
+      <section id="about" className="about-section section wrap" aria-labelledby="about-title">
+        <div className="about-heading about-copy"><h2 id="about-title">Hi, I'm Sabelo.<br />I build websites.</h2></div>
+        <FounderIntro whatsappHref={wa("Hi Sabelo, I saw your intro and I’d like to talk about a website.")} />
+        <div className="about-story about-copy" data-reveal>
+          <p>I'm a self-taught digital product developer and the founder of Ntombii Tech.</p>
+          <p>Before tech, I managed artists and bookings in the music industry. I started experimenting with AI tools, taught myself web development and began building websites for businesses.</p>
+          <p>You work directly with me, from planning the pages to checking the finished website. You can see some of those decisions in <a className="award-story-link" href={awardArticlePath}>the story behind our 2026 Web Design Award</a>.</p>
+          <a className="text-link" href={wa("Hi Sabelo, I'd like to talk about a project.")} target="_blank" rel="noreferrer">Tell me about your business <Arrow diagonal /></a>
+          <SocialLinks />
+        </div>
+      </section>
       <WorkShowcase />
       <section id="pricing" className="pricing-section section"><div className="wrap"><div className="section-heading" data-reveal><h2>Website packages.</h2><a className="text-link" href="/pricing">Compare in detail <Arrow diagonal /></a></div><PricingComparison /></div></section>
       <Testimonials />
@@ -160,6 +160,5 @@ export function HomePage() {
       <NewsletterSection />
     </main>
     <StudioFooter enquiry={{ title: "Let’s talk websites.", whatsappHref: wa() }} showHours />
-    <FloatingContact href={wa()} />
   </div>;
 }

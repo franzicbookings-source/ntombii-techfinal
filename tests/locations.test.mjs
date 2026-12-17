@@ -58,3 +58,34 @@ test("both regions remain discoverable and physical service areas stay in KZN", 
   const printService = linkedData(printing).find(item => item["@type"] === "Service");
   assert.equal(printService.areaServed.name, "KwaZulu-Natal");
 });
+
+test("old town, area and article URLs still listed by search engines redirect to a live page", async () => {
+  const request = path => worker.fetch(new Request(`https://ntombii.tech${path}`, { headers: { accept: "text/html" } }), {
+    ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) },
+  }, { waitUntil() {}, passThroughOnException() {} });
+  for (const [path, destination] of [["/dundee", "/website-design-kzn"], ["/areas/dannhauser", "/website-design-kzn"], ["/newcastle", "/website-design-kzn"], ["/pretoria", "/website-design-pretoria"], ["/process", "/services/websites"], ["/what-a-website-really-costs-small-business-kzn", "/pricing"]]) {
+    const response = await request(path);
+    assert.equal(response.status, 301, path);
+    assert.equal(new URL(response.headers.get("location")).pathname, destination);
+    assert.equal((await page(destination)).status, 200, destination);
+  }
+});
+
+test("the Newcastle landing page leads with Newcastle and links real Newcastle projects", async () => {
+  const { status, html } = await page("/website-design-kzn");
+  assert.equal(status, 200);
+  assert.match(html, /<title>Website Design in Newcastle, KZN/);
+  assert.match(html, /<h1[^>]*>Website design in Newcastle, KZN/);
+  for (const path of ["/work/la-raza", "/work/keep-newcastle-alive", "/articles/website-design-newcastle-business-guide"]) assert.ok(html.includes(`href="${path}"`), path);
+});
+
+test("a missing page is noindex once and never claims the homepage as its canonical", async () => {
+  const { status, html } = await page("/this-page-does-not-exist");
+  assert.equal(status, 404);
+  const robots = [...html.matchAll(/<meta[^>]*name="robots"[^>]*>/g)].map(match => match[0]);
+  assert.equal(robots.length, 1);
+  assert.match(robots[0], /noindex/);
+  assert.doesNotMatch(html, /rel="canonical"/);
+  const { html: home } = await page("/");
+  assert.match(home, /rel="canonical" href="https:\/\/ntombii.tech\/?"/);
+});

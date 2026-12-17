@@ -42,13 +42,64 @@ export const laRazaStory: ArticleSummary = {
   "readingMinutes": 4
 };
 
+export const snesenzoStory: ArticleSummary = {
+  "slug": "snesenzo-security-company-website-kzn",
+  "title": "A security company website built on trust: Snesenzo Security Group",
+  "seoTitle": "Security Company Website in KZN | Snesenzo",
+  "description": "How we built the Snesenzo Security Group website: proof of registration up front, ten services with their own quote buttons, a three-step quote request and a 24/7 number on every page.",
+  "category": "Web development",
+  "summary": "Snesenzo Security Group protects people, property and operations across KwaZulu-Natal, Mpumalanga and Gauteng from its base in Utrecht. Here’s how we built a website that earns a buyer’s trust before the first phone call.",
+  "datePublished": "2026-12-13",
+  "author": "Ntombii Tech",
+  "image": "/images/work-security-detail.jpg",
+  "imageAlt": "Snesenzo Security Group service page presenting its protection services",
+  "imageProjectID": "snesenzo-security",
+  "imageWidth": 1440,
+  "imageHeight": 1000,
+  "readingMinutes": 5
+};
+
+export const fridayStory: ArticleSummary = {
+  "slug": "friday-consulting-website-pietermaritzburg",
+  "title": "A consulting website that explains itself: Friday Consulting",
+  "seoTitle": "Consulting Website in Pietermaritzburg | Friday",
+  "description": "How we built the Friday Consulting website in Pietermaritzburg: six clear service areas, project experience with the company’s role named, and an enquiry form that drafts the email for you.",
+  "category": "Web development",
+  "summary": "Friday Consulting is a Pietermaritzburg company working in business advice, project management, town planning, GIS and more. We built a website that makes a wide-ranging firm easy to understand and easy to brief.",
+  "datePublished": "2026-12-13",
+  "author": "Ntombii Tech",
+  "image": "/images/work-new/friday-consulting-detail.webp",
+  "imageAlt": "Friday Consulting service areas and specialist support",
+  "imageProjectID": "friday-consulting",
+  "imageWidth": 1440,
+  "imageHeight": 973,
+  "readingMinutes": 5
+};
+
+export const keepNewcastleAliveStory: ArticleSummary = {
+  "slug": "keep-newcastle-alive-community-website",
+  "title": "A community website for Newcastle: Keep Newcastle Alive With Possibilities",
+  "seoTitle": "Community Website in Newcastle, KZN | KNAWP",
+  "description": "How we built the Keep Newcastle Alive website in Newcastle, KZN: real community stories, a respectful way to ask for help, and simple ways to volunteer, sponsor or donate.",
+  "category": "Web development",
+  "summary": "Keep Newcastle Alive With Possibilities brings neighbours together to support families, teach skills and create paid local work. Here’s how we built a website for two very different visitors: people who need help, and people who want to give it.",
+  "datePublished": "2026-12-13",
+  "author": "Ntombii Tech",
+  "image": "/images/work-new/keep-newcastle-alive-detail.webp",
+  "imageAlt": "Keep Newcastle Alive’s Get involved page with links to sponsor, volunteer or donate and a sponsorship enquiry form",
+  "imageProjectID": "keep-newcastle-alive",
+  "imageWidth": 1440,
+  "imageHeight": 1000,
+  "readingMinutes": 6
+};
+
 export const articleSummaries: readonly ArticleSummary[] = [
   awardStory,
   laRazaStory,
   {
     "slug": "moyandi-scents-ecommerce-website-durban",
     "title": "Building an online shop for a Durban candle brand: Moyandi Scents",
-    "seoTitle": "E-commerce Website for a Durban Candle Brand | Moyandi",
+    "seoTitle": "Durban Candle Brand E-commerce Website | Moyandi",
     "description": "How we built the Moyandi Scents e-commerce website in Durban: shopping by scent, a gift box builder, two-step guest checkout, courier delivery and a private store dashboard.",
     "category": "E-commerce",
     "summary": "Moyandi Scents sells candles, reed diffusers, linen sprays and car diffusers from Durban. Here’s what went into its online shop, and what other small product brands can take from it.",
@@ -61,6 +112,7 @@ export const articleSummaries: readonly ArticleSummary[] = [
     "imageHeight": 1000,
     "readingMinutes": 4
   },
+  snesenzoStory, fridayStory, keepNewcastleAliveStory,
   {
     "slug": "website-design-newcastle-business-guide",
     "title": "Website design in Newcastle, KZN: pages, features and quotes",

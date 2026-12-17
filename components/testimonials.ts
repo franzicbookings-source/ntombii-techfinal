@@ -1,4 +1,27 @@
-export const testimonials = [
+type Testimonial = { name: string; context: string; image: string; quote: string; google?: string };
+
+export const testimonials: Testimonial[] = [
+    {
+      name: "Nokwanda Cele",
+      context: "Moyandi Scents online store",
+      image: "/images/reviews/review-nokwanda-moyandi.webp",
+      google: "https://goo.gl/maps/XktZNNMEcsrxr6R4A",
+      quote: "Ntombii Tech's service is exceptional, they helped me build my online store. They are very professional and reliable.",
+    },
+    {
+      name: "Snenhlahla Precious",
+      context: "CIPC company registration",
+      image: "/images/reviews/review-snenhlahla.webp",
+      google: "https://goo.gl/maps/UDuLzwsLSyDPQ3sr7",
+      quote: "Ntombii Tech Company made getting my CIPC registration sorted so easy. I honestly didn't want to deal with the official government admin and paperwork myself, so I let them handle it. They got the company registered and onto the CIPC database way faster than I expected. The team kept me in the loop the whole time and didn't complicate things. Highly recommend them if you want your business registered without the usual headache!",
+    },
+    {
+      name: "Bluu Page",
+      context: "Website rebuild with admin dashboard",
+      image: "/images/reviews/review-bluu-page.webp",
+      google: "https://share.google/Ng0S1Mx6nWDnYBK9m",
+      quote: "I needed my website redone because the person who built it before didn't give me an admin dashboard, so I couldn't manage anything myself. Every time I needed to make changes, I had to contact them, and sometimes they wouldn't even respond. I decided to try Ntombii Tech, and I'm so glad I did. They were fast, easy to work with, and really helpful. Now I can finally manage my own website without having to depend on anyone. Really happy with their service!",
+    },
     {
       name: "Thandeka Nkosi",
       context: "AI tools for business",

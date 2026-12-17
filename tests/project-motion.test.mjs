@@ -39,7 +39,7 @@ test("the homepage shows every project clip and keeps the refreshed structure", 
   assert.match(html, /class="studio-progress"/);
   assert.equal((html.match(/<video[^>]*class="project-motion-video"[^>]*\sloop=""/g) ?? []).length, ids.length - 1);
   // Sabelo's intro waits for a press: no download or sound before it, captions included.
-  assert.match(html, /class="founder-intro-button"[^>]*>.*?Watch my intro/);
+  assert.match(html, /class="founder-intro-button"[^>]*aria-label="Watch my intro"/);
   assert.match(html, /<video[^>]*class="founder-intro-video"[^>]*preload="none"/);
   assert.match(html, /<track kind="captions" src="\/videos\/sabelo-intro\.vtt"/);
   for (const file of ["sabelo-intro.mp4", "sabelo-intro-poster.webp", "sabelo-intro.vtt"]) await access(new URL(`../public/videos/${file}`, import.meta.url));
@@ -63,5 +63,13 @@ test("every case study links to the next project in portfolio order, including t
     assert.equal(story.status, 200);
     assert.deepEqual(clips(story.html), [id]);
     assert.match(story.html, new RegExp(`<a[^>]*class="case-next"[^>]*href="/work/${nextId}"|<a[^>]*href="/work/${nextId}"[^>]*class="case-next"`), id);
+  }
+});
+
+test("the floating WhatsApp launcher is absent across pages and the intro invite starts hidden", async () => {
+  for (const path of ["/", "/work", "/pricing", "/contact"]) {
+    const response = await page(path);
+    assert.equal(response.status, 200);
+    assert.doesNotMatch(response.html, /class="(?:floating-contact|founder-intro-whatsapp)"/);
   }
 });

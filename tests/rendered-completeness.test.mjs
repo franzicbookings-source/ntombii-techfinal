@@ -16,12 +16,15 @@ test("missing pages keep a 404 response and offer branded recovery links", async
   assert.match(html, /Explore our work/);
 });
 
-test("all nine reviews have a crawlable reading page without duplicated marquee copies", async () => {
+test("all twelve reviews have a crawlable reading page without duplicated marquee copies", async () => {
   const { response, html } = await render("/reviews");
   assert.equal(response.status, 200);
-  assert.equal((html.match(/class="review-card"/g) ?? []).length, 9);
+  assert.equal((html.match(/class="review-card"/g) ?? []).length, 12);
   assert.match(html, /Thandeka Nkosi/);
   assert.match(html, /Anele Mbatha/);
+  assert.match(html, /Nokwanda Cele/);
+  assert.match(html, /Snenhlahla Precious/);
+  assert.match(html, /Bluu Page/);
   assert.match(html, /rel="canonical" href="https:\/\/ntombii.tech\/reviews"/);
 });
 
@@ -39,4 +42,28 @@ test("the homepage includes its hero and quote form in main and links to privacy
   assert.match(privacy, /Optional analytics/);
   assert.match(privacy, /Analytics only starts after you choose/);
   assert.match(privacy, /Advertising tracking is disabled/);
+});
+
+test("the project questions page renders, stays out of search and out of the sitemap", async () => {
+  const { response, html } = await render("/start");
+  assert.equal(response.status, 200);
+  assert.match(html, /Let’s plan your website/);
+  assert.match(html, /<meta name="robots" content="noindex, follow"/);
+  assert.match(html, /rel="canonical" href="https:\/\/ntombii.tech\/start"/);
+  const { html: sitemap } = await render("/sitemap.xml");
+  assert.doesNotMatch(sitemap, /ntombii.tech\/start</);
+  const { html: contact } = await render("/contact");
+  assert.match(contact, /href="\/start"/);
+});
+
+test("the Mkhosomuhle brief and the briefs dashboard stay private", async () => {
+  const { response, html } = await render("/start/mkhosomuhle");
+  assert.equal(response.status, 200);
+  assert.match(html, /Let’s design your store/);
+  assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
+  const { html: dashboard } = await render("/briefs");
+  assert.match(dashboard, /<meta name="robots" content="noindex, nofollow"/);
+  assert.doesNotMatch(dashboard, /brief-entry/);
+  const { html: sitemap } = await render("/sitemap.xml");
+  assert.doesNotMatch(sitemap, /briefs|mkhosomuhle/);
 });
