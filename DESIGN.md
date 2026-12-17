@@ -12,6 +12,20 @@ November 2026 refresh of the restored original site. The studio uses Aeonik, nav
 - **Homepage.** Same order and format. The fake design/code editor showcase is replaced by three plain steps (with `ContentIllustration` icons), the spinning "Let's build something" badge and the heading's selection-box decoration are removed, the articles preview is removed (articles remain at `/articles`), and the "Have a website question?" band is light so it no longer merges with the dark contact section. The homepage now uses the shared `InnerNavigation` header.
 - **Copy.** Plainer wording for non-technical readers, keeping professional terms with short explanations (for example "Content management system (CMS): an editor to change…"). Prices, conditions, approved headings and client quotes are unchanged.
 
+## Festive season
+
+From 1 December to 6 January the site dresses up by itself and goes back to normal on 7 January; nothing has to be switched on or removed. `components/festive-season.ts` holds the dates (Christmas until 26 December, then the new year) and a small script in `<head>` that marks `<html data-festive="christmas|new-year">` before the page paints, so nothing flickers or shifts. Preview any time with `?festive=christmas`, `?festive=new-year` or `?festive=off`.
+
+- The logo mark and the favicon wear a Santa hat, with the pompom where the blue dot sits (`public/brand/festive/`). The hat wiggles when the logo is hovered.
+- A red greeting bar above the header ("Merry Christmas from Ntombii Tech", then "Happy new year…") links to WhatsApp, with a button to switch the snow off and one to hide the bar; both choices are remembered in the browser.
+- String lights hang from the bottom of the header and twinkle; they fade once the visitor scrolls.
+- Light snow falls over the dark areas (the header, the homepage hero and the inner-page hero bands), only while they are on screen. It never runs for visitors who prefer reduced motion. A snowdrift edges the bottom of the homepage hero.
+- Sabelo's cartoon portrait (About section and chat bubble) wears a Santa hat, and the chat message opens with "Merry Christmas!" or "Happy new year!".
+- After the reviews, the homepage has a greeting card that opens: a thank-you from Sabelo and Sthembile with the WhatsApp button. It swings open like a book on wider screens and lifts away on phones.
+- The footer adds "Merry Christmas and a happy new year".
+
+Styles live in `components/festive.css`, the snow in `components/festive.tsx`, the card in `components/festive-card.tsx`, and the artwork notes in `scripts/festive/README.md`.
+
 ## Motion
 
 `components/site-motion.tsx` (mounted once in `app/layout.tsx`) with `components/site-motion.css`. No animation library; one IntersectionObserver and one scroll loop. Nothing runs for visitors who prefer reduced motion, and nothing hides content that is already on screen.

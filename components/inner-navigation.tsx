@@ -6,8 +6,28 @@ import { usePathname } from "next/navigation";
 import { serviceNavigationLinks } from "./navigation-links";
 import { WorkNavigation } from "./work-navigation";
 import { useEffect, useRef, useState } from "react";
+import { hideFestiveBanner, setSnow, snowEvent } from "./festive";
 
 const whatsapp = "https://wa.me/27812360230?text=Hi%20Ntombii%20Tech%2C%20I'd%20like%20a%20website%20quote.";
+const newYearWhatsapp = `https://wa.me/27812360230?text=${encodeURIComponent("Hi Sabelo, I’d like to plan a website for the new year.")}`;
+
+// Shown only in the festive season (CSS reads data-festive on <html>; see festive-season.ts).
+function FestiveBanner() {
+  const [snow, setSnowState] = useState(true);
+  useEffect(() => {
+    const sync = () => setSnowState(document.documentElement.dataset.snow !== "off");
+    sync();
+    window.addEventListener(snowEvent, sync);
+    return () => window.removeEventListener(snowEvent, sync);
+  }, []);
+  return <div className="festive-banner" role="region" aria-label="Season’s greetings">
+    <p><span className="festive-when-christmas">Merry Christmas from Ntombii Tech.</span><span className="festive-when-new-year">Happy new year from Ntombii Tech.</span> <a href={newYearWhatsapp} target="_blank" rel="noreferrer"><span className="festive-banner-extra">Planning a website for the new year? </span>Let’s chat <span aria-hidden="true">↗</span></a></p>
+    <div className="festive-banner-actions">
+      <button type="button" className="festive-snow-toggle" aria-pressed={snow} aria-label="Falling snow" title={snow ? "Turn the snow off" : "Turn the snow on"} onClick={() => setSnow(!snow)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M4.2 10.3l3.4-.4-.6-3.4M16.9 6.5l-.6 3.4 3.4.4M4.2 13.7l3.4.4-.6 3.4M16.9 17.5l-.6-3.4 3.4-.4" /></svg></button>
+      <button type="button" aria-label="Hide the holiday message" onClick={hideFestiveBanner}>×</button>
+    </div>
+  </div>;
+}
 
 export function InnerNavigation() {
   const pathname = usePathname() ?? "/";
@@ -45,6 +65,7 @@ export function InnerNavigation() {
   }, [open]);
 
   return <header className="inner-header">
+    <FestiveBanner />
     <div className="site-header wrap">
       <Link href="/" className="brand brand-light" aria-label="Ntombii Tech home"><img src="/brand/ntombii-logo-light.svg" width="1200" height="200" alt="Ntombii Tech" /></Link>
       <nav className="desktop-nav" aria-label="Main navigation">
@@ -71,5 +92,6 @@ export function InnerNavigation() {
       </nav>
       <p>{studioLocation}</p>
     </div>
+    <div className="festive-lights" aria-hidden="true" />
   </header>;
 }

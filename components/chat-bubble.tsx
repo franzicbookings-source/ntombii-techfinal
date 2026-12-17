@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { consentEvent } from "./analytics-consent";
+import { currentFestiveMode, festivePortrait, type FestiveMode } from "./festive-season";
 import "./chat-bubble.css";
 
 const dismissedKey = "ntombii-chat-dismissed";
@@ -26,10 +27,12 @@ export function ChatBubble() {
   const pathname = usePathname() ?? "/";
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
+  const [festive, setFestive] = useState<FestiveMode | null>(null);
 
   useEffect(() => {
     // The round chat button shows straight away; the message card pops up a few seconds later.
     setReady(true);
+    setFestive(currentFestiveMode());
     let shown = false;
     let waited = false;
     const show = () => {
@@ -62,20 +65,22 @@ export function ChatBubble() {
   // The project questions fill the screen and have their own WhatsApp step.
   if (!ready || pathname.startsWith("/start") || pathname.startsWith("/briefs")) return null;
   const href = whatsappLink(pathname, "");
+  const portrait = festive ? festivePortrait : "/videos/sabelo-intro-poster.webp";
+  const greeting = festive === "christmas" ? "Merry Christmas!" : festive === "new-year" ? "Happy new year!" : "Hi there! 👋";
 
   return <div className="chat-bubble" data-open={open ? "true" : "false"}>
     {open && <div className="chat-bubble-card" role="dialog" aria-label="Chat with Sabelo">
       <button type="button" className="chat-bubble-close" aria-label="Close chat message" onClick={close}>×</button>
       <div className="chat-bubble-person">
-        <img src="/videos/sabelo-intro-poster.webp" alt="" width={44} height={44} />
+        <img src={portrait} alt="" width={44} height={44} />
         <div><strong>Sabelo, Ntombii Tech</strong><span>Usually replies within working hours</span></div>
       </div>
-      <p>Hi there! 👋 Thinking about a website, or have a question about prices? Send me a WhatsApp and I&apos;ll help you get started.</p>
+      <p>{greeting} Thinking about a website, or have a question about prices? Send me a WhatsApp and I&apos;ll help you get started.</p>
       <a className="chat-bubble-action" href={href} target="_blank" rel="noreferrer" onClick={event => { event.currentTarget.href = whatsappLink(pathname, document.title); }}>Chat on WhatsApp</a>
     </div>}
     <button type="button" className="chat-bubble-toggle" aria-label={open ? "Hide chat message" : "Chat with Sabelo on WhatsApp"} aria-expanded={open}
       onClick={() => open ? close() : setOpen(true)}>
-      <img src="/videos/sabelo-intro-poster.webp" alt="" width={56} height={56} />
+      <img src={portrait} alt="" width={56} height={56} />
       {!open && <span className="chat-bubble-badge" aria-hidden="true">1</span>}
     </button>
   </div>;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { currentFestiveMode, festivePortrait } from "./festive-season";
 import "./founder-intro.css";
 
 type State = "idle" | "playing" | "paused" | "ended";
@@ -15,6 +16,9 @@ export function FounderIntro({ whatsappHref }: { whatsappHref: string }) {
   const [state, setState] = useState<State>("idle");
   const [atInvitation, setAtInvitation] = useState(false);
   const [line, setLine] = useState("");
+  // In the festive season the portrait wears a Santa hat.
+  const [portrait, setPortrait] = useState("/videos/sabelo-intro-poster.webp");
+  useEffect(() => { if (currentFestiveMode()) setPortrait(festivePortrait); }, []);
 
   useEffect(() => {
     const track = video.current?.textTracks[0];
@@ -41,7 +45,7 @@ export function FounderIntro({ whatsappHref }: { whatsappHref: string }) {
   }
 
   return <figure className="founder-photo founder-intro" data-state={state} data-reveal>
-    <img className="founder-intro-portrait" src="/videos/sabelo-intro-poster.webp" width={720} height={720} alt="Cartoon portrait of Sabelo Ndlovu" loading="lazy" />
+    <img className="founder-intro-portrait" src={portrait} width={720} height={720} alt="Cartoon portrait of Sabelo Ndlovu" loading="lazy" />
     <video
       ref={video}
       className="founder-intro-video"

@@ -1,0 +1,29 @@
+<html><body style="margin:0;width:720px;height:720px;overflow:hidden">
+<div style="position:relative;width:720px;height:720px">
+<img src="../../public/videos/sabelo-intro-poster.webp" style="position:absolute;inset:0;width:720px;height:720px">
+<svg width="720" height="720" viewBox="0 0 720 720" style="position:absolute;inset:0">
+<defs>
+  <linearGradient id="red" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ff6a62"/><stop offset=".55" stop-color="#e1293d"/><stop offset="1" stop-color="#b9172e"/></linearGradient>
+  <radialGradient id="shine" cx=".35" cy=".35" r=".6"><stop offset="0" stop-color="#ff9b8f" stop-opacity=".7"/><stop offset="1" stop-color="#ff9b8f" stop-opacity="0"/></radialGradient>
+  <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f1f5f8"/><stop offset="1" stop-color="#cfdbe4"/></linearGradient>
+  <radialGradient id="pom" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#eef3f7"/><stop offset="1" stop-color="#c9d6e0"/></radialGradient>
+  <filter id="fuzz" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="6" result="d"/><feGaussianBlur in="d" stdDeviation=".7"/></filter><linearGradient id="ao" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#5a0614" stop-opacity="0"/><stop offset="1" stop-color="#5a0614" stop-opacity=".45"/></linearGradient>
+  <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
+  <filter id="soft2"><feGaussianBlur stdDeviation="2.5"/></filter>
+</defs>
+<!-- the hat's shadow on his head -->
+<ellipse cx="340" cy="186" rx="112" ry="14" fill="#2a160c" opacity=".28" filter="url(#soft)"/>
+<!-- cone -->
+<path d="M238 154 C 246 94, 300 42, 372 36 C 430 31, 478 58, 500 102 L 481 112 C 466 88, 447 76, 427 80 C 419 100, 431 124, 447 148 Z" fill="url(#red)"/>
+<path d="M238 154 C 246 94, 300 42, 372 36 C 430 31, 478 58, 500 102 L 481 112 C 466 88, 447 76, 427 80 C 419 100, 431 124, 447 148 Z" fill="url(#shine)"/>
+<path d="M238 154 C 246 94, 300 42, 372 36 C 430 31, 478 58, 500 102 L 481 112 C 466 88, 447 76, 427 80 C 419 100, 431 124, 447 148 Z" fill="url(#ao)"/>
+<path d="M427 80 C 419 100, 431 124, 447 148 L 428 150 C 412 126, 407 101, 427 80 Z" fill="#8f1024" opacity=".85"/>
+<path d="M270 124 C 292 88, 328 62, 368 54" fill="none" stroke="#ffb3a8" stroke-width="7" stroke-linecap="round" opacity=".55" filter="url(#soft2)"/>
+<!-- fur brim -->
+<g filter="url(#fuzz)">
+  <path d="M222 162 C 221 142, 238 133, 262 131 C 310 125, 374 123, 432 131 C 454 134, 465 144, 463 160 C 461 178, 448 185, 431 182 C 373 174, 307 174, 259 184 C 238 188, 223 182, 222 162 Z" fill="url(#fur)"/>
+</g>
+<path d="M240 140 C 300 128, 380 126, 444 136" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".8" filter="url(#soft2)"/>
+<!-- pompom -->
+<g filter="url(#fuzz)"><circle cx="503" cy="118" r="29" fill="url(#pom)"/></g>
+</svg></div></body></html>

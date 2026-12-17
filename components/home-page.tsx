@@ -5,6 +5,7 @@ import { studioIntroduction } from "./locations";
 import { trackQuoteHandoff } from "./analytics";
 import { testimonials } from "./testimonials";
 import { homeFaqs as faqs } from "./home-faqs";
+import { FestiveCard } from "./festive-card";
 import { InnerNavigation } from "./inner-navigation";
 import { PricingComparison } from "./pricing-comparison";
 import { NewsletterSection, SocialLinks } from "./studio-sections";
@@ -155,6 +156,7 @@ export function HomePage() {
       <WorkShowcase />
       <section id="pricing" className="pricing-section section"><div className="wrap"><div className="section-heading" data-reveal><h2>Website packages.</h2><a className="text-link" href="/pricing">Compare in detail <Arrow diagonal /></a></div><PricingComparison /></div></section>
       <Testimonials />
+      <FestiveCard />
       <section id="faq" className="faq-section section"><div className="wrap faq-layout"><div data-reveal><h2>Frequently asked questions.</h2><a className="button button-blue" href={wa("Hi Ntombii Tech, I have a question about working with you.")} target="_blank" rel="noreferrer">Ask on WhatsApp <Arrow diagonal /></a></div><div className="faq-list" data-reveal>{faqs.map(([question, answer], index) => <div className={`faq-item ${activeFaq === index ? "faq-open" : ""}`} key={question}><h3><button type="button" aria-expanded={activeFaq === index} aria-controls={`faq-answer-${index}`} onClick={() => setActiveFaq(activeFaq === index ? null : index)}>{question}<span className="faq-icon" aria-hidden="true" /></button></h3><div id={`faq-answer-${index}`} hidden={activeFaq !== index}><p>{answer}</p></div></div>)}</div></div></section>
       <AdditionalServices />
       <NewsletterSection />

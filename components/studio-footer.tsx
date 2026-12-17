@@ -53,7 +53,7 @@ export function StudioFooter({ enquiry, showHours = false }: { enquiry?: FooterE
         </nav>
       </div>
       <div className="studio-footer-base">
-        <small>© {new Date().getFullYear()} Ntombii Tech</small>
+        <small>© {new Date().getFullYear()} Ntombii Tech<span className="festive-greeting"> · Merry Christmas and a happy new year</span></small>
         <Link href="/terms">Terms</Link>
         <Link href="/privacy">Privacy</Link>
         <CookieSettingsLink />

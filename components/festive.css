@@ -1,0 +1,119 @@
+/* Festive season (see festive-season.ts). Nothing here shows unless <html> carries data-festive,
+   which the head script sets from 1 December to 6 January. */
+
+/* Santa hat on the logo mark: the pompom sits where the blue dot is. The mark is the first 160 x 160 of the 1200 x 200 logo. */
+html[data-festive] :is(.brand, .studio-footer-logo) { position: relative; }
+html[data-festive] :is(.brand, .studio-footer-logo)::after {
+  content: ""; position: absolute; left: 0; top: 10%; width: 13.333%; aspect-ratio: 1;
+  background: url("/brand/festive/logo-hat.svg") 0 0 / 100% 100% no-repeat; pointer-events: none;
+  transform-origin: 40% 60%;
+}
+html[data-festive] :is(.brand, .studio-footer-logo):hover::after { animation: festive-hat-wiggle .7s ease-in-out; }
+@keyframes festive-hat-wiggle { 0%, 100% { transform: none; } 30% { transform: rotate(-9deg); } 65% { transform: rotate(6deg); } }
+
+/* Greeting bar above the header */
+.festive-banner { display: none; }
+html[data-festive]:not([data-festive-banner="hidden"]) .festive-banner {
+  position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 14px;
+  min-height: 42px; padding: 7px 56px; background: linear-gradient(90deg, #8f1d2c, #b8283a 50%, #8f1d2c); color: #fff; font-size: 13.5px; line-height: 1.45; text-align: center;
+}
+.festive-banner p { margin: 0; color: #fff; }
+.festive-banner a { color: #fff; text-decoration: underline; text-decoration-color: #ffffff80; text-underline-offset: 3px; white-space: nowrap; }
+.festive-banner a:hover { text-decoration-color: #fff; }
+.festive-banner .festive-when-new-year { display: none; }
+html[data-festive="new-year"] .festive-banner .festive-when-new-year { display: inline; }
+html[data-festive="new-year"] .festive-banner .festive-when-christmas { display: none; }
+html[data-festive="new-year"] .festive-banner { background: linear-gradient(90deg, #2b4254, #3d5d73 50%, #2b4254); }
+.festive-banner-actions { position: absolute; right: 12px; top: 50%; translate: 0 -50%; display: flex; gap: 6px; }
+.festive-banner button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: #ffffff1f; color: #fff; font-size: 18px; line-height: 1; }
+.festive-banner button:hover { background: #ffffff38; }
+.festive-banner button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.festive-banner .festive-snow-toggle svg { width: 17px; height: 17px; }
+.festive-banner .festive-snow-toggle[aria-pressed="false"] { opacity: .55; }
+@media (prefers-reduced-motion: reduce) { .festive-banner .festive-snow-toggle { display: none; } }
+@media (max-width: 760px) {
+  html[data-festive]:not([data-festive-banner="hidden"]) .festive-banner { justify-content: flex-start; padding: 7px 84px 7px 16px; font-size: 12.5px; text-align: left; }
+  .festive-banner .festive-banner-extra { display: none; }
+}
+
+/* String lights hanging from the bottom of the header; the two glow layers twinkle in turn */
+.festive-lights { display: none; }
+html[data-festive] .festive-lights {
+  display: block; position: absolute; left: 0; right: 0; top: 100%; height: 46px; z-index: 3; pointer-events: none;
+  background: url("/brand/festive/lights.svg") 0 0 / 276px 46px repeat-x;
+}
+html[data-festive] .festive-lights::before, html[data-festive] .festive-lights::after {
+  content: ""; position: absolute; inset: 0; background: url("/brand/festive/lights-glow-a.svg") 0 0 / 276px 46px repeat-x;
+  animation: festive-twinkle 1.9s ease-in-out infinite alternate;
+}
+html[data-festive] .festive-lights::after { background-image: url("/brand/festive/lights-glow-b.svg"); animation-delay: -.95s; }
+@keyframes festive-twinkle { from { opacity: 1; } to { opacity: .18; } }
+/* The lights belong to the top of the page: they fade once the visitor scrolls and the header becomes a sticky bar. */
+html[data-festive] .festive-lights { transition: opacity .3s ease; }
+html[data-festive] .inner-header.is-scrolled .festive-lights { opacity: 0; }
+@media (max-width: 760px) { html[data-festive] .festive-lights, html[data-festive] .festive-lights::before, html[data-festive] .festive-lights::after { background-size: 216px 36px; height: 36px; } }
+
+/* Falling snow (canvas added by festive.tsx) */
+html[data-festive] :is(.inner-hero-band, .detail-hero) { position: relative; }
+.festive-snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+
+/* A snowdrift along the bottom of the homepage hero, melting into the white section below */
+html[data-festive] .hero-shell::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 30px; z-index: 3; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='30' viewBox='0 0 720 30'%3E%3Cpath d='M0 30V18C60 8 120 8 180 16S300 26 360 18 480 6 540 14 660 24 720 18V30Z' fill='%23fff'/%3E%3Cpath d='M0 18C60 8 120 8 180 16S300 26 360 18 480 6 540 14 660 24 720 18' fill='none' stroke='%23dfe8ef' stroke-width='2'/%3E%3C/svg%3E") 0 100% / 720px 30px repeat-x;
+}
+
+/* Footer greeting */
+.festive-greeting { display: none; }
+html[data-festive] .festive-greeting { display: inline; color: #b8283a; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-festive] .festive-lights::before, html[data-festive] .festive-lights::after { animation: none; opacity: .75; }
+  html[data-festive] :is(.brand, .studio-footer-logo):hover::after { animation: none; }
+}
+@media print { .festive-banner, .festive-lights, .festive-snow { display: none !important; } }
+
+/* Homepage greeting card (festive-card.tsx): a navy cover that swings open like a book on wider screens and lifts away on phones */
+.festive-card-section { display: none; }
+html[data-festive] .festive-card-section { display: block; padding: 96px 20px; background: radial-gradient(ellipse 60% 70% at 50% 50%, #ffffff, #eef2f5 75%); overflow: hidden; }
+.festive-card { position: relative; width: 760px; max-width: 100%; height: 480px; margin: 0 auto; perspective: 1800px; }
+.festive-card-inside, .festive-card-cover { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; border-radius: 0 18px 18px 0; }
+.festive-card-inside { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 40px 38px; background: #fbf8f3; border-top: 6px solid #b8283a; color: #2a3640; box-shadow: 0 30px 60px #10202b26; }
+.festive-card-inside p { margin: 0; font-size: 16.5px; line-height: 1.65; color: #3b4a55; }
+.festive-card-inside .festive-card-signature { margin-top: 4px; font-size: 22px; letter-spacing: -.03em; color: #202c36; }
+.festive-card-inside .button { align-self: flex-start; margin-top: 8px; }
+.festive-card-cover { transform-origin: left center; transform-style: preserve-3d; transition: transform 1.1s cubic-bezier(.2,.75,.25,1); cursor: pointer; z-index: 2; }
+.festive-card-front, .festive-card-back { position: absolute; inset: 0; border-radius: inherit; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden;
+  background: radial-gradient(circle at 18% 22%, #ffffffd9 0 1.6px, transparent 2.2px) 0 0 / 61px 67px, radial-gradient(circle at 64% 70%, #ffffff99 0 1.1px, transparent 1.7px) 0 0 / 43px 47px, radial-gradient(circle at 40% 55%, #ffffffb3 0 2px, transparent 2.6px) 13px 29px / 89px 79px, radial-gradient(circle at 80% 30%, #ffffff80 0 .9px, transparent 1.4px) 7px 3px / 29px 37px, linear-gradient(160deg, #2c4152, #1b252d); }
+.festive-card-front { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 30px; text-align: center; box-shadow: 0 30px 60px #10202b40; }
+.festive-card-front img { width: 84px; height: 84px; filter: drop-shadow(0 10px 20px #0006); }
+.festive-card-front h2 { margin: 0; font-size: 48px; line-height: 1.02; letter-spacing: -.05em; color: #fff; }
+.festive-card-front h2 .festive-when-new-year { display: none; }
+html[data-festive="new-year"] .festive-card-front h2 .festive-when-new-year { display: inline; }
+html[data-festive="new-year"] .festive-card-front h2 .festive-when-christmas { display: none; }
+.festive-card-front button { min-height: 44px; padding: 0 22px; border: 1px solid #ffffff40; border-radius: 99px; background: #ffffff14; color: #fff; font-size: 14px; }
+.festive-card-front button:hover { background: #ffffff26; }
+.festive-card-front button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.festive-card-back { transform: rotateY(180deg); border-radius: 18px 0 0 18px; display: grid; place-items: center; }
+.festive-card-back img { width: 62%; height: auto; opacity: .9; }
+/* Closed, the card sits in the middle; open, the cover swings left and the pair is centred */
+.festive-card[data-open="false"] .festive-card-inside, .festive-card[data-open="false"] .festive-card-cover { translate: -50% 0; }
+.festive-card-inside, .festive-card-cover { transition: transform 1.1s cubic-bezier(.2,.75,.25,1), translate .9s cubic-bezier(.2,.75,.25,1); }
+.festive-card[data-open="true"] .festive-card-cover { transform: rotateY(-180deg); }
+.festive-card[data-open="false"] .festive-card-cover:hover { transform: rotateY(-14deg); }
+@media (max-width: 760px) {
+  html[data-festive] .festive-card-section { padding: 64px 16px; }
+  .festive-card { height: 460px; }
+  .festive-card-inside, .festive-card-cover { left: 0; width: 100%; border-radius: 18px; translate: none !important; }
+  .festive-card-inside { padding: 34px 26px; }
+  .festive-card-cover { transform-origin: center top; }
+  .festive-card[data-open="true"] .festive-card-cover { transform: translateY(-105%) rotateX(8deg); opacity: 0; pointer-events: none; transition: transform .8s cubic-bezier(.2,.75,.25,1), opacity .5s .25s; }
+  .festive-card[data-open="false"] .festive-card-cover:hover { transform: none; }
+  .festive-card-back { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .festive-card-cover, .festive-card-inside { transition: none !important; }
+  .festive-card[data-open="true"] .festive-card-cover { transform: none; opacity: 0; pointer-events: none; }
+  .festive-card[data-open="true"] .festive-card-inside { translate: -50% 0; }
+  .festive-card[data-open="false"] .festive-card-cover:hover { transform: none; }
+}
