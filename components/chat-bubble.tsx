@@ -28,14 +28,23 @@ export function ChatBubble() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    // The round chat button shows straight away; the message card pops up a few seconds later.
-    setReady(true);
-    // On the landing page the quote form already offers WhatsApp.
-    // Keep the launcher available without opening a card over the form.
+    // The homepage hero already has two WhatsApp actions. Leave its form clear.
     if (pathname === "/") {
       setOpen(false);
-      return;
+      const hero = document.querySelector(".landing .hero");
+      if (!hero || !("IntersectionObserver" in window)) {
+        setReady(true);
+        return;
+      }
+      setReady(false);
+      const observer = new IntersectionObserver(([entry]) => {
+        setReady(!entry.isIntersecting);
+        if (entry.isIntersecting) setOpen(false);
+      });
+      observer.observe(hero);
+      return () => observer.disconnect();
     }
+    setReady(true);
     let shown = false;
     let waited = false;
     const show = () => {

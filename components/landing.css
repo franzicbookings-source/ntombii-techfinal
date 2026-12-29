@@ -79,7 +79,7 @@
 .landing .pricing-comparison-featured { border-radius: 1rem; background: #405e72; }
 .landing .pricing-comparison-price { font-variant-numeric: tabular-nums; }
 .landing .pricing-comparison-description { font-size: 1rem; line-height: 1.5; }
-.landing .pricing-comparison-scope { margin-top: .6rem; font-size: .95rem; }
+.landing .pricing-comparison-scope { margin-top: .6rem; font-size: .95rem; color: inherit; }
 .landing .pricing-comparison-details summary {
   display: flex;
   justify-content: space-between;
