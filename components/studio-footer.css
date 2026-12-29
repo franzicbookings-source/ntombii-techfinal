@@ -63,6 +63,8 @@
   line-height: 1.4;
 }
 .studio-footer-identity p { margin-top: 9px; color: #4c616c; font-size: .875rem; line-height: 1.55; }
+.studio-footer-identity p a { display: inline-block; margin: -11px -6px; padding: 11px 6px; color: #275b75; text-decoration: underline; text-underline-offset: .22em; }
+.studio-footer-identity p a:hover { color: #182f3b; }
 .studio-footer-nav { display: grid; grid-template-columns: 1fr 1.15fr 1.2fr; gap: clamp(18px, 3.6vw, 60px); }
 .studio-footer-nav > div { display: flex; flex-direction: column; align-items: flex-start; }
 .studio-footer-nav h2 { font-size: 1rem; font-weight: 600; letter-spacing: -.02em; margin: 0 0 10px; }

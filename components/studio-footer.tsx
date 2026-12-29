@@ -29,6 +29,7 @@ export function StudioFooter({ enquiry, showHours = false }: { enquiry?: FooterE
             <a href="https://wa.me/27812360230" target="_blank" rel="noreferrer" aria-label="WhatsApp on 081 236 0230">081 236 0230</a>
           </address>
           {showHours && <p>Monday–Friday · 09:00–17:00 SAST<br />Meetings by appointment.</p>}
+          <p>WhatsApp AI assistants by our sister company, <a href="https://finiro.co.za/" target="_blank" rel="noopener">Finiro</a>.</p>
         </div>
         <nav className="studio-footer-nav" aria-label="Footer navigation">
           <div>
