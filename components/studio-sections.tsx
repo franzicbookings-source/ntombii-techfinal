@@ -24,9 +24,9 @@ export function NewsletterSection() {
     { project: projectById("la-raza"), className: "newsletter-screen-right" },
   ] as const;
   return <section className="newsletter-section section" id="tips">
-    <div className="newsletter-layout wrap">
-      <div className="newsletter-copy" data-reveal><h2>Have a website question?</h2><p>Not sure which pages you need, or what to change on your current site? Ask us on WhatsApp.</p>
-        <div className="newsletter-form"><a className="button button-blue" href={whatsapp("Hi Ntombii Tech, I have a question about my website.")} target="_blank" rel="noreferrer">Ask on WhatsApp <span aria-hidden="true">↗</span></a></div>
+    <div className="newsletter-layout wrap" id="contact">
+      <div className="newsletter-copy" data-reveal><h2>Let’s talk websites.</h2><p>What should customers be able to do on your site? Tell us on WhatsApp or work through a few questions to plan your project.</p>
+        <div className="newsletter-form"><a className="button button-blue" href={whatsapp("Hi Ntombii Tech, I have a question about my website.")} target="_blank" rel="noreferrer">Chat on WhatsApp</a><a className="text-link" href="/start">Plan your website</a></div>
       </div>
       <div className="newsletter-art" aria-hidden="true">
         {screens.map(({ project, className }) => <div className={`newsletter-screen ${className}`} key={project.id}><span className="newsletter-screen-bar"><i /><i /><i /><b>{project.desktop.label}</b></span><img src={project.desktop.src} alt="" loading="lazy" width="1440" height="1000" /></div>)}

@@ -33,6 +33,13 @@ test("the homepage includes its hero and quote form in main and links to privacy
   const main = html.slice(html.indexOf('<main id="main">'), html.indexOf('</main>'));
   assert.match(main, /<h1/);
   assert.match(main, /class="quote-form"/);
+  assert.match(main, /<h2>Request a quote<\/h2>/);
+  for (const section of ["work", "pricing"]) {
+    assert.ok(main.includes(`href="#${section}"`));
+    assert.ok(main.includes(`id="${section}"`));
+  }
+  assert.equal((main.match(/class="pricing-comparison-scope"/g) ?? []).length, 3);
+  assert.equal((html.match(/id="contact"/g) ?? []).length, 1);
   assert.match(html, /href="\/reviews"/);
   assert.match(html, /href="\/privacy"/);
   const { response, html: privacy } = await render("/privacy");
@@ -59,7 +66,7 @@ test("the project questions page renders, stays out of search and out of the sit
 test("the Mkhosomuhle brief and the briefs dashboard stay private", async () => {
   const { response, html } = await render("/start/mkhosomuhle");
   assert.equal(response.status, 200);
-  assert.match(html, /Let’s design your store/);
+  assert.match(html, /<h1[^>]*>Sawubona, Mkhosomuhle\.<\/h1>/);
   assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
   const { html: dashboard } = await render("/briefs");
   assert.match(dashboard, /<meta name="robots" content="noindex, nofollow"/);

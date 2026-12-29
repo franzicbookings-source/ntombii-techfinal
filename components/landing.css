@@ -1,0 +1,172 @@
+/* Keep the landing page refinements separate from the shared inner pages. */
+.landing .hero {
+  align-items: center;
+  min-height: auto;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3rem, 5vw, 5rem) clamp(4rem, 6vw, 6rem);
+}
+.landing .hero-copy { padding: 0; min-width: 0; }
+.landing .header-cta { white-space: nowrap; }
+.landing .hero-copy h1 {
+  font-size: clamp(2.15rem, 4.22vw, 4.2rem);
+  line-height: 1.13;
+  letter-spacing: -.041em;
+  text-wrap: balance;
+}
+.landing .hero-description {
+  font-size: clamp(1rem, 1.24vw, 1.125rem);
+  max-width: 49ch;
+  line-height: 1.6;
+  margin-top: 1.6rem;
+  text-wrap: pretty;
+}
+.landing .hero-actions { flex-direction: row; align-items: center; }
+.landing .hero-actions .button-glass { border-color: #e6f5ff61; background: #18263566; }
+.landing .hero-actions .button-glass:hover { background: #385568; }
+.hero-pricing {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1rem;
+  min-height: 44px;
+  margin-top: .65rem;
+  font-size: .9375rem;
+  color: #d7e4ed;
+}
+.hero-pricing span { text-decoration: underline; text-underline-offset: .32em; color: white; }
+.landing .hero-badges {
+  margin-top: 1.6rem;
+  border-top: 1px solid #deefff36;
+  padding-top: 1.6rem;
+  gap: .95rem;
+}
+.landing .hero-badge-plaque { border: none; background: transparent; padding: 0; }
+.landing .hero-badge-plaque img { object-position: center; }
+.landing .hero-form { width: 100%; max-width: 33rem; justify-self: end; }
+.landing .quote-form {
+  padding: clamp(1.5rem, 2.4vw, 2.125rem);
+  border-radius: 1.25rem;
+  box-shadow: 0 22px 65px #06131f3b;
+}
+.quote-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+.quote-title h2 { font-size: 1.75rem; color: #203746; letter-spacing: -.035em; }
+.quote-title svg { color: #506f82; width: 2.25rem; height: 2.25rem; }
+.landing .quote-form label { gap: .375rem; margin-bottom: 1rem; font-size: .9rem; }
+.landing .quote-form :is(input,select,textarea) {
+  border-radius: .55rem;
+  padding: .72rem .85rem;
+  background-color: #f6f8fa;
+  border-color: #d6dfe5;
+  line-height: 1.45;
+  min-height: 46px;
+}
+.landing .quote-form :is(input,textarea)::placeholder { color: #617381; }
+.landing .quote-form :is(input,select,textarea):focus { background-color:white; border-color: #506f82; box-shadow:0 0 0 3px #506f8226; }
+.landing .quote-form textarea { min-height: 6.5rem; }
+.landing .quote-form .form-submit { margin-top: .3rem; font-size: .95rem; }
+.landing .tools-section { padding-block: 2.6rem; border-bottom: 1px solid var(--line); }
+.landing .tools-title { margin-bottom: 1rem; }
+.landing .tool-track { animation-duration: 64s; }
+.landing .tool-group .tool { height: 3.5rem; width: clamp(10rem, 14vw, 14rem); font-size: 1.55rem; }
+.landing .process-showcase { border-bottom: 1px solid var(--line); }
+.landing .process-showcase[data-playing=true] .process-list li { opacity: 1; }
+.landing .process-list li[data-active=true] h3 { color: var(--blue); }
+.landing .process-list p, .landing .about-story p { color: #516370; }
+.landing .about-story > p { max-width: 54ch; text-wrap: pretty; }
+.landing .studio-showcase-heading h2 { font-size: clamp(2.25rem, 4.7vw, 4.625rem); letter-spacing: -.045em; }
+.landing .pricing-section .section-heading { margin-bottom: 1rem; }
+.landing .pricing-comparison-row { gap: 2rem; grid-template-columns: 1.15fr 1fr auto; }
+.landing .pricing-comparison-featured { border-radius: 1rem; background: #405e72; }
+.landing .pricing-comparison-price { font-variant-numeric: tabular-nums; }
+.landing .pricing-comparison-description { font-size: 1rem; line-height: 1.5; }
+.landing .pricing-comparison-scope { margin-top: .6rem; font-size: .95rem; }
+.landing .pricing-comparison-details summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: .75rem;
+  border-bottom: 1px solid #8299a966;
+  cursor: pointer;
+  list-style: none;
+}
+.landing summary::-webkit-details-marker { display: none; }
+.landing .pricing-comparison-details summary::after { content: "+"; font-size: 1.4rem; line-height: 1; }
+.landing details[open] summary::after { content: "−"; }
+.landing .pricing-comparison-details ul { margin-top: 1rem; }
+.landing .pricing-comparison-details li::before {
+  width: 9px; height: 5px; border-radius: 0; background: none; border: solid currentColor;
+  border-width: 0 0 1.5px 1.5px; transform: rotate(-45deg); top: .5em;
+}
+.landing .pricing-comparison-details li { padding-left: 1.25rem; }
+.landing .pricing-shopify-costs { margin-top: .85rem; }
+.landing .pricing-package-terms p, .landing .pricing-shopify-costs { font-size: .9rem; line-height: 1.55; }
+.landing .testimonial-lane:focus-within .testimonial-track { animation-play-state: paused; }
+.landing .testimonial { background: #26333e; border-color: #d6edff1a; }
+.landing .testimonials-section { background: var(--navy); }
+.landing .testimonial-bottom > a { font-size: .875rem; min-height: 44px; padding-inline: 1.25rem; }
+.landing .faq-open button, .landing .faq-item button:hover { color: #355e77; }
+.landing .faq-open .faq-icon { border-radius: 50%; background: #dce8ef; }
+.landing .faq-open .faq-icon::before { background: #294454; left: 5px; right: 5px; }
+.landing .faq-item p { max-width: 64ch; color: #516370; }
+.landing .additional-services-grid > a:hover { color: var(--blue-dark); background: #f4f8fa; }
+.landing .newsletter-form { display: flex; align-items: center; justify-content: center; gap: 1.5rem; }
+.landing .newsletter-form .text-link { margin: 0; }
+.landing .newsletter-copy > p { max-width: 52ch; text-wrap: pretty; }
+.landing .newsletter-section { background: linear-gradient(#f4f8fa, #eaf0f3); }
+.landing .studio-footer-directory { border-top: 1px solid #c6d2d9; }
+@media (min-width: 901px) {
+  .landing :is(.process-showcase,.about-section,.pricing-section,.testimonials-section,.faq-section) {
+    padding-block: clamp(4rem, 6vw, 6rem);
+  }
+  .landing .newsletter-layout { display: grid; grid-template-columns: .86fr 1.14fr; align-items: center; gap: 4%; }
+  .landing .newsletter-section { padding-block: 4rem; }
+  .landing .newsletter-copy { text-align: left; margin: 0; }
+  .landing .newsletter-form { justify-content: flex-start; flex-wrap: wrap; }
+  .landing .newsletter-art { height: auto; aspect-ratio: 2 / 1; }
+  .landing .newsletter-screen { height: auto; aspect-ratio: 1.4; top: 17%; }
+  .landing .newsletter-screen-middle { top: 10%; }
+}
+@media (min-width: 901px) and (max-width: 1000px) {
+  .landing .site-header .brand { width: 9rem; }
+  .landing .site-header { gap: .75rem; }
+  .landing .site-header .header-cta { padding-inline: 1rem; }
+}
+@media (max-width: 1050px) {
+  .landing .hero { gap: 2rem; }
+  .landing .pricing-comparison-row { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .landing .pricing-comparison-row > .button { grid-column: 1/-1; justify-self: start; }
+}
+@media (max-width: 900px) {
+  .landing .hero { display: flex; flex-direction: column; padding-block: 4rem 2.5rem; }
+  .landing .hero-copy, .landing .hero-form { width: 100%; max-width: 36rem; }
+  .landing .hero-copy h1 { font-size: clamp(1.8rem, 8.7vw, 3.5rem); line-height: 1.26; }
+  .landing .hero-description { margin-top: 1.25rem; }
+  .landing .hero-actions .button { font-size: .875rem; gap: .5rem; padding-inline: 1rem; }
+  .landing .hero-badges { margin-top: .875rem; padding-top: 1.125rem; gap: .75rem; }
+  .landing .tools-section { padding-block: 2rem; }
+  .landing .tool-group .tool { font-size: 1.35rem; width: 9.5rem; }
+  .landing .newsletter-form { flex-wrap: wrap; gap: 1rem; }
+  .landing .newsletter-form .button { width: auto; }
+}
+@media (max-width: 640px) {
+  .landing .quote-form { padding: 1.25rem; }
+  .quote-title h2 { font-size: 1.5rem; }
+  .landing .pricing-comparison-row { grid-template-columns: minmax(0, 1fr); padding: 1.65rem 1rem; gap: .85rem; }
+  .landing .pricing-comparison-row > .button { width: 100%; margin-top: .35rem; }
+  .landing .pricing-comparison-summary h3 { font-size: 1.5rem; }
+  .landing .pricing-comparison-price { margin-top: .5rem; }
+  .landing .pricing-comparison-description { margin-top: .65rem; font-size: .95rem; }
+  .landing .pricing-custom { padding-inline: 1rem; }
+  .landing .pricing-section .section-heading { gap: .65rem; }
+  .landing .testimonials-section .section-heading { align-items: start; flex-direction: column; gap: .9rem; }
+  .landing .testimonial-view-all { min-width: 0; height: auto; border: 0; background: none; padding: 0; text-decoration: underline; text-underline-offset: .3rem; font-size: .95rem; }
+  .landing .testimonial-lane { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 5vw; padding-inline: 5vw; mask-image: none; }
+  .landing .testimonial-track { animation: none; }
+  .landing .testimonial-set[aria-hidden=true] { display: none; }
+  .landing .testimonial { width: min(84vw, 25rem); padding: 1.25rem; height: fit-content; }
+}
+@media (max-width: 359px) {
+  .landing .hero-actions .button { font-size: .8125rem; padding-inline: .8rem; }
+  .hero-pricing { gap: .5rem; font-size: .875rem; }
+}
+body:has(.landing .quote-form:focus-within) .chat-bubble { display: none; }

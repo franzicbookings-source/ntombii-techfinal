@@ -2,10 +2,11 @@
 import { awardArticlePath, awardVerificationUrl } from "./web-design-award";
 import { portfolioPackage } from "./website-packages";
 import { studioIntroduction } from "./locations";
+import { ContentIllustration } from "./content-illustration";
+import "./landing.css";
 import { trackQuoteHandoff } from "./analytics";
 import { testimonials } from "./testimonials";
 import { homeFaqs as faqs } from "./home-faqs";
-import { FestiveCard } from "./festive-card";
 import { InnerNavigation } from "./inner-navigation";
 import { PricingComparison } from "./pricing-comparison";
 import { NewsletterSection, SocialLinks } from "./studio-sections";
@@ -36,19 +37,18 @@ const designTools = [
   { name: "Perplexity", icon: "perplexity" },
 ];
 function ToolMarquee() {
-  const rows = [designTools.slice(0, 7), designTools.slice(7)];
   return <section className="tools-section" aria-labelledby="tools-title" data-reveal>
     <h2 className="tools-title" id="tools-title">The tools we design and build with</h2>
     <p className="sr-only">{designTools.map(tool => tool.name).join(", ")}.</p>
     <div className="tool-marquees" role="region" tabIndex={0} aria-label="Moving tool logos. Focus here to pause the animation.">
-      {rows.map((row, index) => <div className={`tool-marquee ${index === 1 ? "tool-marquee-reverse" : ""}`} key={index} aria-hidden="true">
+      <div className="tool-marquee" aria-hidden="true">
         <div className="tool-track">{[0, 1].map(copy => <div className="tool-group" key={copy}>
-          {row.map(tool => <div className={`tool ${tool.name === "Paper" ? "paper-wordmark" : ""} ${tool.name === "Canva" ? "canva-wordmark" : ""}`} key={tool.name}>
+          {designTools.map(tool => <div className={`tool ${tool.name === "Paper" ? "paper-wordmark" : ""} ${tool.name === "Canva" ? "canva-wordmark" : ""}`} key={tool.name}>
             {tool.icon && <img src={`/tools/${tool.icon}.svg`} alt="" />}
             {tool.name !== "Canva" && <span>{tool.name}</span>}
           </div>)}
         </div>)}</div>
-      </div>)}
+      </div>
     </div>
   </section>;
 }
@@ -70,7 +70,7 @@ export function Testimonials() {
       {story.google && <a className="testimonial-google" href={story.google} target="_blank" rel="noreferrer" tabIndex={copy === 1 ? -1 : undefined}>★★★★★ Read on Google <span aria-hidden="true">↗</span></a>}
     </figure>)}</div>)}</div></div>)}</div><div className="testimonial-bottom"><div className="testimonial-avatars" aria-hidden="true">{stories.slice(0, 3).map(story => <TestimonialPhoto key={story.name} src={story.image} small />)}</div><a href={wa("Hi Ntombii Tech, I'd like to request a quote.")} target="_blank" rel="noreferrer">Request a quote <Arrow diagonal /></a></div></section>;
 }
-export function QuoteForm() {
+export function QuoteForm({ showHeading = false }: { showHeading?: boolean }) {
   const [messageUrl, setMessageUrl] = useState("");
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -83,6 +83,7 @@ export function QuoteForm() {
     window.open(url, "_blank", "noopener,noreferrer");
   }
   return <form className="quote-form" aria-label="Website quote" onSubmit={submit}>
+    {showHeading && <div className="quote-title"><h2>Request a quote</h2><ContentIllustration kind="chat" /></div>}
     <div className="form-row"><label>Your name<input name="name" autoComplete="name" placeholder="First and last name" maxLength={100} required /></label><label>Business name (if any)<input name="business" autoComplete="organization" placeholder="Your business" maxLength={150} /></label></div>
     <label>What do you need?<select name="service" defaultValue="" required><option value="" disabled>Choose one</option><optgroup label="Web development">{["New website", "Website redesign", "E-commerce website", "Website maintenance & support", "Search engine optimisation (SEO)"].map(service => <option key={service}>{service}</option>)}</optgroup><optgroup label="Additional services · availability on request"><option>Additional service enquiry</option></optgroup></select></label>
     <label>Tell us about your project<textarea name="message" placeholder="What does your business do, and what should the website help with?" rows={4} maxLength={2000} required /></label>
@@ -112,7 +113,7 @@ export function HomePage() {
       elements.forEach(el => el.classList.remove("reveal-ready"));
     };
   }, []);
-  return <div id="top">
+  return <div id="top" className="landing">
     <a className="skip-link" href="#main">Skip to content</a>
     <InnerNavigation />
     <main id="main"><div className="hero-shell">
@@ -121,9 +122,10 @@ export function HomePage() {
           <h1 id="hero-title"><span className="hero-line">Websites that work.</span><br /><span className="hero-line hero-accent">Built for your business.</span></h1>
           <p className="hero-description">{studioIntroduction}</p>
           <div className="hero-actions">
-            <a className="button button-white" href={wa()} target="_blank" rel="noreferrer">Discuss your website <Arrow diagonal /></a>
-            <a className="button button-glass" href="/start">Plan your website <Arrow /></a>
+            <a className="button button-white" href={wa()} target="_blank" rel="noreferrer">Chat on WhatsApp <Arrow diagonal /></a>
+            <a className="button button-glass" href="#work">See our work</a>
           </div>
+          <a className="hero-pricing" href="#pricing">Websites from {portfolioPackage.price} <span>View packages</span></a>
           <div className="hero-badges" role="group" aria-label="Design badges">
             <span className="hero-badge-plaque">
               <img src="/images/badges/web-guru-awards.svg" width="186" height="100" alt="Web Guru Awards" />
@@ -137,7 +139,7 @@ export function HomePage() {
             </a>
           </div>
         </div>
-        <div className="hero-form"><QuoteForm /></div>
+        <div className="hero-form"><QuoteForm showHeading /></div>
       </section>
     </div>
       <ToolMarquee />
@@ -154,13 +156,12 @@ export function HomePage() {
         </div>
       </section>
       <WorkShowcase />
-      <section id="pricing" className="pricing-section section"><div className="wrap"><div className="section-heading" data-reveal><h2>Website packages.</h2><a className="text-link" href="/pricing">Compare in detail <Arrow diagonal /></a></div><PricingComparison /></div></section>
+      <section id="pricing" className="pricing-section section"><div className="wrap"><div className="section-heading" data-reveal><h2>Website packages.</h2><a className="text-link" href="/pricing">Compare in detail <Arrow diagonal /></a></div><PricingComparison compact /></div></section>
       <Testimonials />
-      <FestiveCard />
       <section id="faq" className="faq-section section"><div className="wrap faq-layout"><div data-reveal><h2>Frequently asked questions.</h2><a className="button button-blue" href={wa("Hi Ntombii Tech, I have a question about working with you.")} target="_blank" rel="noreferrer">Ask on WhatsApp <Arrow diagonal /></a></div><div className="faq-list" data-reveal>{faqs.map(([question, answer], index) => <div className={`faq-item ${activeFaq === index ? "faq-open" : ""}`} key={question}><h3><button type="button" aria-expanded={activeFaq === index} aria-controls={`faq-answer-${index}`} onClick={() => setActiveFaq(activeFaq === index ? null : index)}>{question}<span className="faq-icon" aria-hidden="true" /></button></h3><div id={`faq-answer-${index}`} hidden={activeFaq !== index}><p>{answer}</p></div></div>)}</div></div></section>
       <AdditionalServices />
       <NewsletterSection />
     </main>
-    <StudioFooter enquiry={{ title: "Let’s talk websites.", whatsappHref: wa() }} showHours />
+    <StudioFooter showHours />
   </div>;
 }
